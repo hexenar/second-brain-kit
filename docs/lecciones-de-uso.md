@@ -11,3 +11,8 @@ Lo que se aprendió usando el kit a diario. No son reglas del vault (esas viven 
 7. **Un error que se repite se vuelve regla, y la regla nace con su chequeo** (regla MAESTRO 9).
 8. **Cierra cada sesión.** Antes de terminar: que actualice lo que cambió, registre en el log y te deje un prompt para retomar en una ventana nueva. La siguiente sesión arranca sin depender de la memoria.
 9. **Ubica cada operación en la matriz de decisiones** antes de automatizarla (ver `derechos-de-decision.md`).
+10. **El script propone, tú decides, el script aplica.** Un script que escribe corre primero en ensayo y enseña qué cambiaría; solo escribe con una opción explícita (p. ej. `--ejecutar`) y deja copia de lo que toca.
+11. **Coteja primero la identidad de la fuente, después la cifra.** Antes de comprobar un número, comprueba que el documento es el que dice ser (título y autor, o DOI). Una cifra exacta tomada del documento equivocado pasa cualquier revisión.
+12. **Los conteos se recuentan en disco.** Cuántas páginas, fuentes o pendientes hay se mide con un comando en el momento; no se toma de la memoria, del chat ni de un documento que lo decía ayer.
+13. **Una corrección deja rastro.** Cuando una cifra de la wiki no coincide con su fuente, se anota qué decía y qué dice la fuente (sección «Divergencias»); no se sobrescribe en silencio.
+14. **Las decisiones largas se contestan con opción múltiple.** Para validar una tabla larga: la tabla completa y pocas preguntas con opciones a/b/c, donde «a» deja todo como está. Un «ok» significa todo «a».

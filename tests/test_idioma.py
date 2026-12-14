@@ -47,7 +47,12 @@ def escribir(vault: Path, rel: str, cuerpo: str, meta=None, **cambios) -> None:
     lineas = [f"{clave}: {valor}" for clave, valor in datos.items() if valor is not None]
     ruta = vault / rel
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text("---\n" + "\n".join(lineas) + "\n---\n\n" + cuerpo, encoding="utf-8")
+    en = "type" in datos
+    esceptico = ("\n## Skeptical pass\n\n- **Verified**: none detected.\n" if datos.get("type") == "source"
+                 else "\n## Paso escéptico\n\n- **Verificado**: ninguno detectado.\n" if datos.get("tipo") == "fuente"
+                 else "")
+    cierre = "\n**Confidence:** 0.5 — test.\n" if en else "\n**Confianza:** 0.5 — prueba.\n"
+    ruta.write_text("---\n" + "\n".join(lineas) + "\n---\n\n" + cuerpo + esceptico + cierre, encoding="utf-8")
 
 
 def indice(vault: Path, *nombres: str) -> None:
@@ -294,6 +299,27 @@ def test_en_aviso_wiki_larger_than_raw(vault_en):
 
 
 # --- vault de ejemplo en inglés -----------------------------------------------------------
+
+def test_en_avisos_de_forma(vault_en):
+    """Los cinco avisos de forma, con sus ids en inglés; no cambian el veredicto."""
+    fuente = vault_en / "wiki/sources/beta.md"
+    fuente.write_text(fuente.read_text(encoding="utf-8").split("\n## Skeptical pass")[0], encoding="utf-8")
+    escribir(vault_en, "wiki/concepts/alpha.md", "# Alpha\n\nSee [[beta]].\n", confidence="0.9")
+    (vault_en / "raw/article.md").write_text("x\n", encoding="utf-8")
+    escribir(vault_en, "wiki/concepts/Gamma_Page.md", "# Gamma\n\nSee [[alpha]].\n")
+    escribir(vault_en, "wiki/concepts/alpha.md", "# Alpha\n\nSee [[beta]] and [[Gamma_Page]].\n", confidence="0.9")
+    indice(vault_en, "alpha", "beta", "Gamma_Page")
+    codigo, datos = lint(vault_en)
+    assert (codigo, datos["status"], datos["failures"]) == (0, "GREEN", [])
+    assert sorted((a["type"], a["file"]) for a in datos["warnings"]) == [
+        ("high_confidence_single_source", "wiki/concepts/alpha.md"),
+        ("name_not_kebab", "wiki/concepts/Gamma_Page.md"),
+        ("no_closing_confidence", "wiki/sources/beta.md"),
+        ("no_skeptical_pass", "wiki/sources/beta.md"),
+        ("raw_undated", "raw/article.md"),
+        ("raw_unhashed", "raw/article.md"),
+    ]
+
 
 def test_vault_example_en_verde():
     r = correr(LINT, EJEMPLO_EN, "--hoy", HOY)

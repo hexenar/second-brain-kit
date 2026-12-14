@@ -39,6 +39,7 @@ Para cada fallo: explica qué significa en esa página y **propón el arreglo co
 
 Los **avisos** (`raw_sin_hash`) indican fuentes en `raw/` que aún no se han ingerido: lístalas como candidatas a `/ingest`.
 El aviso `comando_sin_cuadrante` señala un comando de `.claude/commands/` sin su línea `Cuadrante:` (regla MAESTRO 11): propón añadirla como diff.
+Los avisos de forma se arreglan como cualquier fallo, con diff y OK: `sin_paso_esceptico` (añadir la sección a la página de fuente), `sin_confianza_final` (añadir la última línea `**Confianza:** X — motivo`), `confianza_alta_fuente_unica` (bajar la confianza, sumar una segunda fuente o dejar escrito el intento de refutación) y `nombre_no_kebab` (proponer el nombre correcto; renombrar una página es decisión del usuario, y hay que actualizar sus enlaces). `raw_sin_fecha`: pide al usuario que renombre la fuente **antes** de ingerirla; tú no tocas `raw/`.
 El aviso `wiki_mayor_que_raw` (solo con ≥ 100 KB en `raw/`) señala una wiki que pesa más que sus fuentes: busca las páginas que copian la fuente y propón resumirlas.
 
 ## 3. Revisión a juicio (no programática)
@@ -48,7 +49,7 @@ Revisa y reporta, con propuesta concreta para cada hallazgo:
 - **Contradicciones** entre páginas (misma afirmación con datos distintos): cítalas lado a lado con sus fuentes.
 - **Afirmaciones caducas**: páginas con `fecha` antigua en temas que cambian rápido, o con `caducidad` próxima.
 - **Huecos**: `[[pendiente:x]]` que ya podrían promoverse (búscalos con `grep -rn "pendiente:" wiki/`); conceptos o entidades mencionados en varias páginas sin página propia.
-- **Reglas sin chequeo automático**: sección «Paso escéptico» en cada página de fuente; cita `raw/` en las afirmaciones; línea final de confianza; claims > 0.7 sin intento de refutación; prefijo `AAAA-MM-DD-` en `raw/`; nombres kebab-case sin acentos.
+- **Reglas sin chequeo automático**: cita `raw/` en las afirmaciones; en las páginas con el aviso `confianza_alta_fuente_unica`, si consta el intento de refutación o la fuente primaria (regla MAESTRO 4).
 
 ## 4. Registrar
 

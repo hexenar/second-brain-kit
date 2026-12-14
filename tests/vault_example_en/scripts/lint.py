@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
-caducidad, índice, integridad de raw/, cuadrante declarado en cada comando y
-tamaño de la wiki frente a sus fuentes.
+caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
+tamaño de la wiki frente a sus fuentes y forma de las páginas (paso escéptico,
+confianza al final, nombres).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -47,6 +48,9 @@ UMBRAL_TAMANO_WIKI = 1.0
 # Con menos de ~100 KB de fuentes la razón no informa: las páginas de concepto y
 # entidad agregan varias fuentes, así que una wiki pequeña suele pesar más que raw/.
 MINIMO_RAW_KB = 100
+# Regla MAESTRO 4: por encima de esta confianza, una página con una sola fuente
+# debe dejar constancia del intento de refutarla o de hallar la fuente primaria.
+CONFIANZA_ALTA = 0.7
 # -----------------------------------------------------------------------------
 
 IDIOMAS = ("es", "en")
@@ -66,6 +70,9 @@ IDS_EN = {
     "raw_modificado": "raw_modified", "raw_desaparecido": "raw_missing",
     "fuente_inexistente": "missing_source", "raw_sin_hash": "raw_unhashed",
     "comando_sin_cuadrante": "command_without_quadrant", "wiki_mayor_que_raw": "wiki_larger_than_raw",
+    "sin_paso_esceptico": "no_skeptical_pass", "sin_confianza_final": "no_closing_confidence",
+    "confianza_alta_fuente_unica": "high_confidence_single_source",
+    "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -105,6 +112,14 @@ TEXTOS = {
                          "(regla MAESTRO 11)",
         "wiki_mayor_que_raw": "la wiki pesa {wiki:.1f} KB y sus fuentes {raw:.1f} KB ({ratio:.2f}×): "
                               "una wiki debería destilar, no copiar; revisa páginas que repiten la fuente",
+        "tipo_fuente": "fuente", "seccion_esceptica": "Paso escéptico", "prefijo_confianza": "**Confianza:**",
+        "sin_paso_esceptico": "página de fuente sin la sección «## Paso escéptico»",
+        "sin_confianza_final": "la última línea no declara la confianza («**Confianza:** X — motivo»)",
+        "confianza_alta_fuente_unica": "confianza {valor} con una sola fuente: por encima de {umbral} debe constar "
+                                       "el intento de refutarla o la fuente primaria (regla MAESTRO 4)",
+        "nombre_no_kebab": "el nombre no es kebab-case sin acentos (minúsculas, números y guiones)",
+        "raw_sin_fecha": "el nombre no empieza por la fecha de entrada AAAA-MM-DD-; lo renombra el usuario, "
+                         "antes de ingerirla",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -142,6 +157,14 @@ TEXTOS = {
                          "(MAESTRO rule 11)",
         "wiki_mayor_que_raw": "the wiki weighs {wiki:.1f} KB and its sources {raw:.1f} KB ({ratio:.2f}×): "
                               "a wiki should distill, not copy; review pages that repeat their source",
+        "tipo_fuente": "source", "seccion_esceptica": "Skeptical pass", "prefijo_confianza": "**Confidence:**",
+        "sin_paso_esceptico": "source page without the \"## Skeptical pass\" section",
+        "sin_confianza_final": "the last line does not state the confidence (\"**Confidence:** X — reason\")",
+        "confianza_alta_fuente_unica": "confidence {valor} with a single source: above {umbral} the attempt to "
+                                       "refute it or the primary source must be on record (MAESTRO rule 4)",
+        "nombre_no_kebab": "the name is not kebab-case without accents (lowercase, digits and hyphens)",
+        "raw_sin_fecha": "the name does not start with the entry date YYYY-MM-DD-; the user renames it, "
+                         "before ingesting it",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -157,6 +180,8 @@ RE_CODIGO = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.S)
 # Se aceptan las dos formas en cualquier idioma: una página copiada de un vault
 # del otro idioma no debe llenarse de enlaces rotos falsos.
 PREFIJOS_PENDIENTE = ("pendiente:", "pending:")
+RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
 
 
 class ErrorLint(Exception):
@@ -241,17 +266,19 @@ def una_linea(texto) -> str:
     return " ".join(str(texto).split())
 
 
-def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma: str) -> None:
-    """Chequeos que dependen del frontmatter de una página, con los campos del idioma del vault."""
+def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma: str):
+    """Chequeos que dependen del frontmatter de una página, con los campos del idioma del vault.
+
+    Devuelve el frontmatter como dict, o None si no se pudo leer."""
     T = TEXTOS[idioma]
     try:
         meta = yaml.safe_load(bloque)
     except Exception as e:  # yaml.YAMLError, o ValueError por fechas imposibles
         fallo("frontmatter", rel, T["yaml_invalido"].format(e=una_linea(e)))
-        return
+        return None
     if not isinstance(meta, dict):
         fallo("frontmatter", rel, T["no_es_mapa"])
-        return
+        return None
 
     obligatorios = CAMPOS_OBLIGATORIOS[idioma]
     _, c_tipo, c_categoria, c_fuentes, c_fecha, c_confianza, c_caducidad = obligatorios
@@ -292,6 +319,29 @@ def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma
             for fuente in sorted({f.strip() for f in fuentes if isinstance(f, str)}):
                 if fuente.startswith("raw/") and not (vault / fuente).exists():
                     fallo("fuente_inexistente", rel, T["fuente_inexistente"].format(fuente=fuente))
+    return meta
+
+
+def avisos_de_forma(meta: dict, cuerpo: str, nombre: str, rel: str, idioma: str) -> list:
+    """Reglas de forma de una página que antes se revisaban a juicio. Son avisos: no cambian el resultado."""
+    T = TEXTOS[idioma]
+    _, c_tipo, _, c_fuentes, _, c_confianza, _ = CAMPOS_OBLIGATORIOS[idioma]
+    tipos = []
+    lineas = [linea.strip() for linea in RE_CODIGO.sub("", cuerpo).splitlines() if linea.strip()]
+    if meta.get(c_tipo) == T["tipo_fuente"]:
+        titulo = T["seccion_esceptica"].casefold()
+        if not any(l.startswith("##") and l.lstrip("#").strip().casefold() == titulo for l in lineas):
+            tipos.append(("sin_paso_esceptico", T["sin_paso_esceptico"]))
+    if not lineas or not lineas[-1].startswith(T["prefijo_confianza"]):
+        tipos.append(("sin_confianza_final", T["sin_confianza_final"]))
+    confianza, fuentes = meta.get(c_confianza), meta.get(c_fuentes)
+    if (isinstance(confianza, (int, float)) and not isinstance(confianza, bool) and confianza > CONFIANZA_ALTA
+            and isinstance(fuentes, list) and len(set(map(str, fuentes))) == 1):
+        tipos.append(("confianza_alta_fuente_unica",
+                      T["confianza_alta_fuente_unica"].format(valor=confianza, umbral=CONFIANZA_ALTA)))
+    if not RE_KEBAB.fullmatch(nombre):
+        tipos.append(("nombre_no_kebab", T["nombre_no_kebab"]))
+    return [{"tipo": tipo, "archivo": rel, "detalle": detalle} for tipo, detalle in tipos]
 
 
 def comandos_sin_cuadrante(vault: Path, idioma: str) -> list:
@@ -328,7 +378,7 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallos.append({"tipo": tipo, "archivo": archivo, "detalle": detalle})
 
     # 1) Páginas: todo .md de wiki/ salvo wiki/index.md y wiki/log.md.
-    paginas, salientes = {}, {}
+    paginas, salientes, forma = {}, {}, []
     tam_wiki = 0
     for ruta in sorted(wiki.rglob("*.md")):
         rel_wiki = ruta.relative_to(wiki)
@@ -343,7 +393,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallo("frontmatter", rel, T["sin_frontmatter"])
         else:
             enlaces |= destinos(bloque)  # los enlaces del frontmatter también cuentan
-            revisar_meta(bloque, rel, vault, hoy, fallo, idioma)
+            meta = revisar_meta(bloque, rel, vault, hoy, fallo, idioma)
+            if meta is not None:
+                forma += avisos_de_forma(meta, cuerpo, ruta.stem, rel, idioma)
         paginas[ruta.stem] = rel
         salientes[ruta.stem] = enlaces - {ruta.stem}
 
@@ -401,6 +453,8 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
                 rel = ruta.relative_to(vault).as_posix()
                 if rel not in hashes:
                     avisos.append({"tipo": "raw_sin_hash", "archivo": rel, "detalle": T["raw_sin_hash"]})
+                if not RE_PREFIJO_FECHA.match(ruta.name):
+                    forma.append({"tipo": "raw_sin_fecha", "archivo": rel, "detalle": T["raw_sin_fecha"]})
 
     # 5) Tamaño: es aviso, no cambia el resultado.
     if tam_raw >= MINIMO_RAW_KB * 1024 and tam_wiki / tam_raw > UMBRAL_TAMANO_WIKI:
@@ -410,6 +464,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 6) Cuadrante declarado en cada comando: es aviso, no cambia el resultado.
     avisos += comandos_sin_cuadrante(vault, idioma)
+
+    # 7) Forma de las páginas y nombres: son avisos, no cambian el resultado.
+    avisos += forma
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:

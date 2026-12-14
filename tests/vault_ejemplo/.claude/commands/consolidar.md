@@ -35,6 +35,7 @@ Por página, lista lo que encuentres (o «nada que corregir»):
 ## 3. Proponer correcciones
 
 - Cada corrección va como **diff**, con la cita `(raw/...)` que la justifica. Si cambia el contenido, actualiza también `fecha` y, si aplica, `confianza` y `caducidad`.
+- **Deja el rastro de lo que cambia**: cada cifra o afirmación corregida añade un renglón a la sección `## Divergencias` de la página (antes de la línea de confianza): `- AAAA-MM-DD: decía «X»; la fuente dice «Y» (raw/...)`. El renglón va en el mismo diff.
 - **No apliques nada sin el OK del usuario.** Aplica solo lo aprobado.
 
 ## 4. Lint

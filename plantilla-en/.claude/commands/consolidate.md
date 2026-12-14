@@ -35,6 +35,7 @@ Per page, list what you find (or "nothing to correct"):
 ## 3. Propose corrections
 
 - Each correction goes as a **diff**, with the `(raw/...)` citation that justifies it. If the content changes, also update `date` and, if it applies, `confidence` and `expires`.
+- **Leave a trail of what changes**: every corrected figure or claim adds a line to the page's `## Divergences` section (before the confidence line): `- YYYY-MM-DD: it said "X"; the source says "Y" (raw/...)`. The line goes in the same diff.
 - **Apply nothing without the user's OK.** Apply only what was approved.
 
 ## 4. Lint
