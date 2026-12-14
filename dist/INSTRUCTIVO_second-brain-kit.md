@@ -37,6 +37,14 @@ English: [README.en.md](README.en.md)
 
 Kit para montar un «second brain» con Claude Code y Obsidian siguiendo el patrón **LLM Wiki** de Andrej Karpathy, más un conjunto de reglas propias (**Reglas MAESTRO**) y dos scripts que las vigilan (`lint.py` y `log.py`).
 
+## Novedades · v1.1.0 (14-dic-2026)
+
+- **El lint revisa más cosas solo.** Ocho avisos nuevos, que no cambian el resultado VERDE/ROJO: página de fuente sin «Paso escéptico», página sin línea final de confianza, confianza mayor a 0.7 con una sola fuente, nombre de página que no es kebab-case, fuente de `raw/` sin fecha, `[[pendiente:x]]` cuando `x` ya tiene página, enlace a una sección que no existe y tabla con filas de distinto ancho.
+- **Las correcciones dejan rastro.** Cuando `/consolidar` corrige una cifra, anota en la sección «Divergencias» de la página qué decía y qué dice la fuente.
+- **Cinco lecciones de uso nuevas** (10 a 14) en `docs/lecciones-de-uso.md`.
+
+**Si ya tenías una wiki creada con el kit**, no se actualiza sola. Baja esta versión y copia a tu wiki tres cosas: `scripts/lint.py`, los comandos de `plantilla/.claude/commands/` (a tu `.claude/commands/`) y las secciones «Cambios a páginas existentes» y «Qué se chequea y cómo» de `plantilla/CLAUDE.md` (a tu `CLAUDE.md`, sin pisar tus propias reglas). Después corre `python3 scripts/lint.py .`: los avisos que salgan son tareas pendientes, no errores.
+
 ## Qué es y la idea central
 
 Gist original: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
@@ -301,8 +309,8 @@ Dr. Jorge Montoya · Cardiólogo. Licencia MIT (ver LICENSE).
 |---|---|---|
 | `.gitignore` | 59 | `817f6f8d6fc45986f43837684ed624010c05a47886bc5dae4c52ac665490bb5c` |
 | `LICENSE` | 1085 | `3a1e5065f163182fb0092bc5728694615650b8d512b74c6d0d432af1bebcbe74` |
-| `README.en.md` | 17380 | `1ab9ebe8694f56103a85f2fdc1d443f4c3ba6742c9314370479c10cf0a0af012` |
-| `README.md` | 17961 | `7f52c551aa324bcddb343e966e14744ea5cd5797c64ca6bfd3de0a33fb478ed3` |
+| `README.en.md` | 18568 | `093d8e502c904c46f64ebb11aee3101d1d3cfd2c47f1e9f0b45ba042cc62aec3` |
+| `README.md` | 19118 | `1e0cc8aa78cf5e3301ede9cdc78620992a1486bfd24000ef616e7484fbdbdad0` |
 | `docs/decision-rights.md` | 3702 | `c6970c2b721256ad106547ae7a69cdea819e77cf5d2d23b13b7d2918d140465c` |
 | `docs/derechos-de-decision.md` | 3857 | `e1d5afc79edc155cea46b26ed052b70dd3e173e53dec340b5f926808cd7ec585` |
 | `docs/lecciones-de-uso.md` | 2524 | `5fc729437b7681872bbc6c6af30a716aeb97c61a098922166d2a1690a849bd95` |
@@ -418,6 +426,14 @@ Español: [README.md](README.md)
 # Second brain kit
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
+
+## What's new · v1.1.0 (2026-12-14)
+
+- **The lint checks more on its own.** Eight new warnings, which do not change the GREEN/RED result: a source page without a "Skeptical pass", a page without a closing confidence line, confidence above 0.7 with a single source, a page name that is not kebab-case, a `raw/` source without a date, a `[[pending:x]]` when `x` already has a page, a link to a section that does not exist, and a table with rows of different widths.
+- **Corrections leave a trail.** When `/consolidate` corrects a figure, it records in the page's "Divergences" section what it said and what the source says.
+- **Five new lessons from use** (10 to 14) in `docs/lessons.md`.
+
+**If you already had a wiki created with the kit**, it does not update itself. Download this version and copy three things into your wiki: `scripts/lint.py`, the commands in `plantilla-en/.claude/commands/` (into your `.claude/commands/`) and the "Changes to existing pages" and "What is checked and how" sections of `plantilla-en/CLAUDE.md` (into your `CLAUDE.md`, without overwriting your own rules). Then run `python3 scripts/lint.py .`: any warnings that show up are pending tasks, not errors.
 
 ## What it is and the core idea
 
@@ -682,6 +698,14 @@ English: [README.en.md](README.en.md)
 # Second brain kit
 
 Kit para montar un «second brain» con Claude Code y Obsidian siguiendo el patrón **LLM Wiki** de Andrej Karpathy, más un conjunto de reglas propias (**Reglas MAESTRO**) y dos scripts que las vigilan (`lint.py` y `log.py`).
+
+## Novedades · v1.1.0 (14-dic-2026)
+
+- **El lint revisa más cosas solo.** Ocho avisos nuevos, que no cambian el resultado VERDE/ROJO: página de fuente sin «Paso escéptico», página sin línea final de confianza, confianza mayor a 0.7 con una sola fuente, nombre de página que no es kebab-case, fuente de `raw/` sin fecha, `[[pendiente:x]]` cuando `x` ya tiene página, enlace a una sección que no existe y tabla con filas de distinto ancho.
+- **Las correcciones dejan rastro.** Cuando `/consolidar` corrige una cifra, anota en la sección «Divergencias» de la página qué decía y qué dice la fuente.
+- **Cinco lecciones de uso nuevas** (10 a 14) en `docs/lecciones-de-uso.md`.
+
+**Si ya tenías una wiki creada con el kit**, no se actualiza sola. Baja esta versión y copia a tu wiki tres cosas: `scripts/lint.py`, los comandos de `plantilla/.claude/commands/` (a tu `.claude/commands/`) y las secciones «Cambios a páginas existentes» y «Qué se chequea y cómo» de `plantilla/CLAUDE.md` (a tu `CLAUDE.md`, sin pisar tus propias reglas). Después corre `python3 scripts/lint.py .`: los avisos que salgan son tareas pendientes, no errores.
 
 ## Qué es y la idea central
 

@@ -4,6 +4,14 @@ Español: [README.md](README.md)
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
 
+## What's new · v1.1.0 (2026-12-14)
+
+- **The lint checks more on its own.** Eight new warnings, which do not change the GREEN/RED result: a source page without a "Skeptical pass", a page without a closing confidence line, confidence above 0.7 with a single source, a page name that is not kebab-case, a `raw/` source without a date, a `[[pending:x]]` when `x` already has a page, a link to a section that does not exist, and a table with rows of different widths.
+- **Corrections leave a trail.** When `/consolidate` corrects a figure, it records in the page's "Divergences" section what it said and what the source says.
+- **Five new lessons from use** (10 to 14) in `docs/lessons.md`.
+
+**If you already had a wiki created with the kit**, it does not update itself. Download this version and copy three things into your wiki: `scripts/lint.py`, the commands in `plantilla-en/.claude/commands/` (into your `.claude/commands/`) and the "Changes to existing pages" and "What is checked and how" sections of `plantilla-en/CLAUDE.md` (into your `CLAUDE.md`, without overwriting your own rules). Then run `python3 scripts/lint.py .`: any warnings that show up are pending tasks, not errors.
+
 ## What it is and the core idea
 
 Original gist: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
