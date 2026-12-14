@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
 caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
-tamaño de la wiki frente a sus fuentes y forma de las páginas (paso escéptico,
-confianza al final, nombres).
+tamaño de la wiki frente a sus fuentes, forma de las páginas (paso escéptico,
+confianza al final, nombres) y texto (pendientes promovibles, secciones, tablas).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -73,6 +73,8 @@ IDS_EN = {
     "sin_paso_esceptico": "no_skeptical_pass", "sin_confianza_final": "no_closing_confidence",
     "confianza_alta_fuente_unica": "high_confidence_single_source",
     "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
+    "pendiente_promovible": "pending_promotable", "seccion_inexistente": "missing_section",
+    "tabla_descuadrada": "uneven_table",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -120,6 +122,9 @@ TEXTOS = {
         "nombre_no_kebab": "el nombre no es kebab-case sin acentos (minúsculas, números y guiones)",
         "raw_sin_fecha": "el nombre no empieza por la fecha de entrada AAAA-MM-DD-; lo renombra el usuario, "
                          "antes de ingerirla",
+        "pendiente_promovible": "[[{enlace}]] ya tiene página ({pagina}): puede promoverse a enlace",
+        "seccion_inexistente": "[[{enlace}]] apunta a una sección que no existe en {pagina}",
+        "tabla_descuadrada": "tabla con una fila de {n} celdas bajo un encabezado de {m}: «{fila}»",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -165,6 +170,9 @@ TEXTOS = {
         "nombre_no_kebab": "the name is not kebab-case without accents (lowercase, digits and hyphens)",
         "raw_sin_fecha": "the name does not start with the entry date YYYY-MM-DD-; the user renames it, "
                          "before ingesting it",
+        "pendiente_promovible": "[[{enlace}]] already has a page ({pagina}): it can be promoted to a link",
+        "seccion_inexistente": "[[{enlace}]] points to a section that does not exist in {pagina}",
+        "tabla_descuadrada": "table with a row of {n} cells under a header of {m}: \"{fila}\"",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -180,6 +188,9 @@ RE_CODIGO = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.S)
 # Se aceptan las dos formas en cualquier idioma: una página copiada de un vault
 # del otro idioma no debe llenarse de enlaces rotos falsos.
 PREFIJOS_PENDIENTE = ("pendiente:", "pending:")
+RE_TITULO = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
+RE_SEPARADOR_TABLA = re.compile(r"\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?")
+RE_BARRA = re.compile(r"(?<!\\)\|")
 RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
 
@@ -322,6 +333,70 @@ def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma
     return meta
 
 
+def plegar(texto: str) -> str:
+    return " ".join(texto.split()).casefold()
+
+
+def celdas(fila: str) -> int:
+    fila = fila.strip()
+    fila = fila[1:] if fila.startswith("|") else fila
+    fila = fila[:-1] if fila.endswith("|") and not fila.endswith("\\|") else fila
+    return len(RE_BARRA.split(fila))
+
+
+def tablas_descuadradas(cuerpo: str) -> list:
+    """(celdas de la fila, celdas del encabezado, fila) por cada fila que no cuadra con su encabezado."""
+    lineas = cuerpo.splitlines()
+    malas, i = [], 0
+    while i < len(lineas) - 1:
+        if "|" in lineas[i] and RE_SEPARADOR_TABLA.fullmatch(lineas[i + 1].strip()) and "|" in lineas[i + 1]:
+            ancho = celdas(lineas[i])
+            j = i + 2
+            while j < len(lineas) and lineas[j].strip() and "|" in lineas[j]:
+                if celdas(lineas[j]) != ancho:
+                    malas.append((celdas(lineas[j]), ancho, una_linea(lineas[j])[:60]))
+                j += 1
+            i = j
+        else:
+            i += 1
+    return malas
+
+
+def avisos_de_texto(cuerpos: dict, paginas: dict, idioma: str) -> list:
+    """Avisos que salen de leer el texto: pendientes que ya tienen página, enlaces a secciones
+    que no existen y tablas con filas de distinto ancho. `cuerpos` = {nombre: cuerpo sin código}."""
+    T = TEXTOS[idioma]
+    titulos = {nombre: {plegar(m.group(1)) for linea in cuerpo.splitlines() if (m := RE_TITULO.match(linea))}
+               for nombre, cuerpo in cuerpos.items()}
+    avisos = []
+
+    def aviso(tipo, nombre, **datos):
+        item = {"tipo": tipo, "archivo": paginas[nombre], "detalle": T[tipo].format(**datos)}
+        if item not in avisos:
+            avisos.append(item)
+
+    for nombre in sorted(cuerpos):
+        for crudo in RE_WIKILINK.findall(cuerpos[nombre]):
+            enlace = crudo.split("|", 1)[0].rstrip("\\").strip()
+            pendiente = next((p for p in PREFIJOS_PENDIENTE if enlace.startswith(p)), None)
+            if pendiente:
+                destino = enlace[len(pendiente):].split("#", 1)[0].strip()
+                if destino in paginas:
+                    aviso("pendiente_promovible", nombre, enlace=enlace, pagina=paginas[destino])
+                continue
+            destino, _, seccion = enlace.partition("#")
+            destino = destino.strip().rsplit("/", 1)[-1]
+            destino = destino[:-3] if destino.lower().endswith(".md") else destino
+            destino = destino or nombre  # [[#Sección]] apunta a la propia página
+            if not seccion or seccion.startswith("^") or destino not in titulos:
+                continue  # sin sección, referencia a bloque, o página que no existe (eso es enlace_roto)
+            if any(plegar(parte) not in titulos[destino] for parte in seccion.split("#") if parte.strip()):
+                aviso("seccion_inexistente", nombre, enlace=enlace, pagina=paginas[destino])
+        for n, m, fila in tablas_descuadradas(cuerpos[nombre]):
+            aviso("tabla_descuadrada", nombre, n=n, m=m, fila=fila)
+    return avisos
+
+
 def avisos_de_forma(meta: dict, cuerpo: str, nombre: str, rel: str, idioma: str) -> list:
     """Reglas de forma de una página que antes se revisaban a juicio. Son avisos: no cambian el resultado."""
     T = TEXTOS[idioma]
@@ -378,7 +453,7 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallos.append({"tipo": tipo, "archivo": archivo, "detalle": detalle})
 
     # 1) Páginas: todo .md de wiki/ salvo wiki/index.md y wiki/log.md.
-    paginas, salientes, forma = {}, {}, []
+    paginas, salientes, forma, cuerpos = {}, {}, [], {}
     tam_wiki = 0
     for ruta in sorted(wiki.rglob("*.md")):
         rel_wiki = ruta.relative_to(wiki)
@@ -388,7 +463,8 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
         tam_wiki += ruta.stat().st_size
         texto = ruta.read_text(encoding="utf-8-sig")
         bloque, cuerpo = separar_frontmatter(texto)
-        enlaces = destinos(RE_CODIGO.sub("", cuerpo))
+        cuerpos[ruta.stem] = RE_CODIGO.sub("", cuerpo)
+        enlaces = destinos(cuerpos[ruta.stem])
         if bloque is None:
             fallo("frontmatter", rel, T["sin_frontmatter"])
         else:
@@ -467,6 +543,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 7) Forma de las páginas y nombres: son avisos, no cambian el resultado.
     avisos += forma
+
+    # 8) Texto: pendientes que ya tienen página, secciones que no existen y tablas descuadradas.
+    avisos += avisos_de_texto(cuerpos, paginas, idioma)
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:

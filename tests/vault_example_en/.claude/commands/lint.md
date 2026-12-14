@@ -40,6 +40,7 @@ For each failure: explain what it means on that page and **propose the fix as a 
 The **warnings** (`raw_unhashed`) point to sources in `raw/` that have not been ingested yet: list them as candidates for `/ingest`.
 The `command_without_quadrant` warning flags a command in `.claude/commands/` without its `Quadrant:` line (MAESTRO rule 11): propose adding it as a diff.
 The shape warnings are fixed like any failure, with a diff and an OK: `no_skeptical_pass` (add the section to the source page), `no_closing_confidence` (add the last line `**Confidence:** X — reason`), `high_confidence_single_source` (lower the confidence, add a second source or write down the refutation attempt) and `name_not_kebab` (propose the right name; renaming a page is the user's decision, and its links must be updated). `raw_undated`: ask the user to rename the source **before** ingesting it; you do not touch `raw/`.
+The text warnings: `pending_promotable` (the page already exists: if the relation is verified, propose the normal link and its reciprocal), `missing_section` (fix the section name or drop the `#…`) and `uneven_table` (a row with more or fewer cells than its header: usually an unescaped `|` or a lost cell; compare the row with the source before fixing it).
 The `wiki_larger_than_raw` warning (only with ≥ 100 KB in `raw/`) flags a wiki that weighs more than its sources: find the pages that copy their source and propose summarizing them.
 
 ## 3. Judgment review (not programmatic)

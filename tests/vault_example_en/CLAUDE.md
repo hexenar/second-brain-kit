@@ -155,4 +155,7 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 | Confidence > 0.7 with a single source (rule 4) | `scripts/lint.py` → warning `high_confidence_single_source` |
 | Kebab-case names without accents (rule 7) | `scripts/lint.py` → warning `name_not_kebab` |
 | Date prefix in raw/ | `scripts/lint.py` → warning `raw_undated` |
-| Citations, contradictions, pending links | judgment review by `/lint` |
+| `[[pending:x]]` when `x` already has a page | `scripts/lint.py` → warning `pending_promotable` |
+| `[[x#Section]]` to a section that does not exist | `scripts/lint.py` → warning `missing_section` |
+| Tables with rows of a different width | `scripts/lint.py` → warning `uneven_table` |
+| Citations, contradictions, pending links that can now be verified | judgment review by `/lint` |

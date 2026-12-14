@@ -311,9 +311,9 @@ Dr. Jorge Montoya · Cardiólogo. Licencia MIT (ver LICENSE).
 | `init_vault.py` | 5595 | `4e8edc2bcbc401ae891f8617f22566ee6100fb30cfc8bae81f3895b059cd6a79` |
 | `plantilla-en/.claude/commands/consolidate.md` | 3093 | `10a536c5871908686a529362fdacfcdd9ac9986c3391d25066b3c5db9cba8dd6` |
 | `plantilla-en/.claude/commands/ingest.md` | 3607 | `f456c1cea3584bf5b93dff022e57746d7df07a51446ca8d805fa1e82e4487414` |
-| `plantilla-en/.claude/commands/lint.md` | 4076 | `002baffc74cac541b10f2e6d86a405fd686ced4bf2f954f04375de7d2e95badd` |
+| `plantilla-en/.claude/commands/lint.md` | 4436 | `4049fce92f868729e569ac4a34fdaabce0a7ea2bea117104e47c96d863e14619` |
 | `plantilla-en/.claude/commands/query.md` | 1604 | `9875fd63998433b754ea50bb1fff5dc3932dbe2724900b1b5419d8068fcfe1b8` |
-| `plantilla-en/CLAUDE.md` | 9161 | `f2d6b05fe7fbcaa5a4e7a0ba902c43a8838f8acc8456909fb777da399bd71fbf` |
+| `plantilla-en/CLAUDE.md` | 9479 | `9dd7fcc3289e34c031f114b2758974e8db019761953edc676ebfd4d3856b4d14` |
 | `plantilla-en/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla-en/wiki/concepts/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla-en/wiki/entities/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
@@ -322,33 +322,33 @@ Dr. Jorge Montoya · Cardiólogo. Licencia MIT (ver LICENSE).
 | `plantilla-en/wiki/sources/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/.claude/commands/consolidar.md` | 3147 | `7bae2f1af95249f7f0f99d5c0b84e477f81588c53201b5bfa75baa0ab24579e4` |
 | `plantilla/.claude/commands/ingest.md` | 3670 | `2545bb5cad8b87e385215c544d4f773d7f6bfbfcef2fd63d20e683690490e863` |
-| `plantilla/.claude/commands/lint.md` | 4155 | `86aae6345141a17ee7de09ef2dacbec8e5b99cb92ad4b27f4c91f76f2a2bdbf2` |
+| `plantilla/.claude/commands/lint.md` | 4561 | `babf52aaa015e15dd2729baa844fde9ad9917b071b0ca7b38fbc620b53ef2ad8` |
 | `plantilla/.claude/commands/query.md` | 1650 | `42f1ac1d1f74bf694e8a9b53488e2e9e4ef7c6c4fdcc16b0c777f2585c7a9fc1` |
-| `plantilla/CLAUDE.md` | 9538 | `1778b5869850a7e30b9fff275897d193960f508cb21abe35609962b79c2fb71b` |
+| `plantilla/CLAUDE.md` | 9859 | `529dbbf5899eb9ca982509fdda7e21be819a827253909a00969cc7fbedc440bd` |
 | `plantilla/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/conceptos/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/entidades/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/fuentes/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/index.md` | 276 | `1b802101283be7d64eadae606184d062858be335132e3574d1975033797a85e8` |
 | `plantilla/wiki/log.md` | 279 | `d6a2a7310c96988b5a6bac0d1bed16455b1ddcaab259eb4f1fa3420a9b458165` |
-| `scripts/lint.py` | 27413 | `709e3b59b0bbfc042ff81b2ac90b355f5e3bdad09a46f45874a82eada7dd1c11` |
+| `scripts/lint.py` | 31610 | `27c1f90228e88705629b06b68b99845eeff75d2844ccbc9bab8d4a2b9e701db5` |
 | `scripts/log.py` | 6152 | `ba0d2f9869dde7c2d828e8fd68a317523854124b0e12855f50f76aa95a42036e` |
 | `tests/test_empaquetar.py` | 6544 | `b71cb0ae7e7aeffad9ad76561bf6db0ef75ed95cf79db21119fe827758649e4a` |
-| `tests/test_idioma.py` | 18230 | `81e0de3ca9bf48f11762a03c2ef7fba716c8a5f4b110044e7712aee5c77f2c5a` |
+| `tests/test_idioma.py` | 18741 | `97c0691ce4e4ef0761ef073b7696a9b1581a91a80fa73cff580d0789cbcbb494` |
 | `tests/test_init_vault.py` | 6784 | `8c7ad2be8c96c29aa36db551daaca885dbdcfa31b7b6796c2cdad2f22a9ab806` |
-| `tests/test_lint.py` | 18533 | `9229739e1af0305b29a8f5fe5f3be71c4a2287775498634633f6024da2e6bfcc` |
+| `tests/test_lint.py` | 20006 | `1c79bbf5ef22a0bc9ef81e18e39c405eec359355dfc8594a8f65595d4fe8cd69` |
 | `tests/test_log.py` | 3400 | `3802e2e392ae24bf0019ce96ed3737af387c7ee638595297de9eff6d6d2125ea` |
 | `tests/vault_ejemplo/.claude/commands/consolidar.md` | 3147 | `7bae2f1af95249f7f0f99d5c0b84e477f81588c53201b5bfa75baa0ab24579e4` |
 | `tests/vault_ejemplo/.claude/commands/ingest.md` | 3670 | `2545bb5cad8b87e385215c544d4f773d7f6bfbfcef2fd63d20e683690490e863` |
-| `tests/vault_ejemplo/.claude/commands/lint.md` | 4155 | `86aae6345141a17ee7de09ef2dacbec8e5b99cb92ad4b27f4c91f76f2a2bdbf2` |
+| `tests/vault_ejemplo/.claude/commands/lint.md` | 4561 | `babf52aaa015e15dd2729baa844fde9ad9917b071b0ca7b38fbc620b53ef2ad8` |
 | `tests/vault_ejemplo/.claude/commands/query.md` | 1650 | `42f1ac1d1f74bf694e8a9b53488e2e9e4ef7c6c4fdcc16b0c777f2585c7a9fc1` |
 | `tests/vault_ejemplo/.second-brain.json` | 15 | `bcee4e1f1409c260ca68215afebcba8531ccc19f63b18a181cf6be8b287fe09e` |
-| `tests/vault_ejemplo/CLAUDE.md` | 9544 | `a167f5954c3507c56d98f7734d3b275f1b4569fa4f2c9b4870793565f5bb876d` |
+| `tests/vault_ejemplo/CLAUDE.md` | 9865 | `d5e6114bca5052d89dd53cb5040bbeb4587c1f7fe171494bdb60c6080729cfce` |
 | `tests/vault_ejemplo/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `tests/vault_ejemplo/raw/.hashes.json` | 240 | `001f75e1d6ed573eb120c7fb38644cec88dcfc4cd058eba588f30a55035a40ca` |
 | `tests/vault_ejemplo/raw/2026-09-01-ejemplo-articulo-repaso-espaciado.md` | 1025 | `57cb3f29ce341a14402a136446727040b4bb6d329c13d283018dada24ad1bc8a` |
 | `tests/vault_ejemplo/raw/2026-09-02-ejemplo-notas-equipo.md` | 607 | `69a599dd17378f91d9f0e87ccebca1247c91cb84136ed5f158ccb1aa22d8810b` |
-| `tests/vault_ejemplo/scripts/lint.py` | 27413 | `709e3b59b0bbfc042ff81b2ac90b355f5e3bdad09a46f45874a82eada7dd1c11` |
+| `tests/vault_ejemplo/scripts/lint.py` | 31610 | `27c1f90228e88705629b06b68b99845eeff75d2844ccbc9bab8d4a2b9e701db5` |
 | `tests/vault_ejemplo/scripts/log.py` | 6152 | `ba0d2f9869dde7c2d828e8fd68a317523854124b0e12855f50f76aa95a42036e` |
 | `tests/vault_ejemplo/wiki/conceptos/repaso-espaciado.md` | 1389 | `e5e69d690d59464a97d2bf2abffd5ae45e5ace5d4dd4bbc35df144607c10cbb3` |
 | `tests/vault_ejemplo/wiki/entidades/equipo-ejemplo.md` | 983 | `dd5954757f703a00aeef738004f4632603d7852d8c393fd156171497cc69e363` |
@@ -357,15 +357,15 @@ Dr. Jorge Montoya · Cardiólogo. Licencia MIT (ver LICENSE).
 | `tests/vault_ejemplo/wiki/log.md` | 850 | `4be356013bb0e246d405bb669166f922037c9395393c4db34185aef3cb764803` |
 | `tests/vault_example_en/.claude/commands/consolidate.md` | 3093 | `10a536c5871908686a529362fdacfcdd9ac9986c3391d25066b3c5db9cba8dd6` |
 | `tests/vault_example_en/.claude/commands/ingest.md` | 3607 | `f456c1cea3584bf5b93dff022e57746d7df07a51446ca8d805fa1e82e4487414` |
-| `tests/vault_example_en/.claude/commands/lint.md` | 4076 | `002baffc74cac541b10f2e6d86a405fd686ced4bf2f954f04375de7d2e95badd` |
+| `tests/vault_example_en/.claude/commands/lint.md` | 4436 | `4049fce92f868729e569ac4a34fdaabce0a7ea2bea117104e47c96d863e14619` |
 | `tests/vault_example_en/.claude/commands/query.md` | 1604 | `9875fd63998433b754ea50bb1fff5dc3932dbe2724900b1b5419d8068fcfe1b8` |
 | `tests/vault_example_en/.second-brain.json` | 15 | `cba21574b04097a326513516b95c4d5f1e74ed963aa2bdf3de6145602d495d8e` |
-| `tests/vault_example_en/CLAUDE.md` | 9166 | `ef4d734261dc1d4c9232a9774726b4eaeb77a3d174b4d57a5299c5883d369725` |
+| `tests/vault_example_en/CLAUDE.md` | 9484 | `18977cd48b41bcf74e0986863b836fec8e9f1e90d806c053fb6794ff676e0eb6` |
 | `tests/vault_example_en/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `tests/vault_example_en/raw/.hashes.json` | 238 | `6d865a6f4c8eb3f61905309fec69e0c659fe3b1b0b8403368d2ce57b6c5976de` |
 | `tests/vault_example_en/raw/2026-09-01-example-article-spaced-repetition.md` | 950 | `a1352ec640bdaddfd34333288f4945df73a0e47e4ab175b0ccba236896c0cdba` |
 | `tests/vault_example_en/raw/2026-09-02-example-team-notes.md` | 563 | `8203a77845519c7428408946f2bea2cdb1f678b8c1ecd032df42bf489a802a77` |
-| `tests/vault_example_en/scripts/lint.py` | 27413 | `709e3b59b0bbfc042ff81b2ac90b355f5e3bdad09a46f45874a82eada7dd1c11` |
+| `tests/vault_example_en/scripts/lint.py` | 31610 | `27c1f90228e88705629b06b68b99845eeff75d2844ccbc9bab8d4a2b9e701db5` |
 | `tests/vault_example_en/scripts/log.py` | 6152 | `ba0d2f9869dde7c2d828e8fd68a317523854124b0e12855f50f76aa95a42036e` |
 | `tests/vault_example_en/wiki/concepts/spaced-repetition.md` | 1347 | `a792a7b7d5cfe17476b5e6b8e9c477626a32138e6ba29082f24ee78852880721` |
 | `tests/vault_example_en/wiki/entities/example-team.md` | 933 | `551720d595bb637ab52458a507293bd1d63466bf5e0e228530526a60246c81de` |
@@ -1590,6 +1590,7 @@ For each failure: explain what it means on that page and **propose the fix as a 
 The **warnings** (`raw_unhashed`) point to sources in `raw/` that have not been ingested yet: list them as candidates for `/ingest`.
 The `command_without_quadrant` warning flags a command in `.claude/commands/` without its `Quadrant:` line (MAESTRO rule 11): propose adding it as a diff.
 The shape warnings are fixed like any failure, with a diff and an OK: `no_skeptical_pass` (add the section to the source page), `no_closing_confidence` (add the last line `**Confidence:** X — reason`), `high_confidence_single_source` (lower the confidence, add a second source or write down the refutation attempt) and `name_not_kebab` (propose the right name; renaming a page is the user's decision, and its links must be updated). `raw_undated`: ask the user to rename the source **before** ingesting it; you do not touch `raw/`.
+The text warnings: `pending_promotable` (the page already exists: if the relation is verified, propose the normal link and its reciprocal), `missing_section` (fix the section name or drop the `#…`) and `uneven_table` (a row with more or fewer cells than its header: usually an unescaped `|` or a lost cell; compare the row with the source before fixing it).
 The `wiki_larger_than_raw` warning (only with ≥ 100 KB in `raw/`) flags a wiki that weighs more than its sources: find the pages that copy their source and propose summarizing them.
 
 ## 3. Judgment review (not programmatic)
@@ -1800,7 +1801,10 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 | Confidence > 0.7 with a single source (rule 4) | `scripts/lint.py` → warning `high_confidence_single_source` |
 | Kebab-case names without accents (rule 7) | `scripts/lint.py` → warning `name_not_kebab` |
 | Date prefix in raw/ | `scripts/lint.py` → warning `raw_undated` |
-| Citations, contradictions, pending links | judgment review by `/lint` |
+| `[[pending:x]]` when `x` already has a page | `scripts/lint.py` → warning `pending_promotable` |
+| `[[x#Section]]` to a section that does not exist | `scripts/lint.py` → warning `missing_section` |
+| Tables with rows of a different width | `scripts/lint.py` → warning `uneven_table` |
+| Citations, contradictions, pending links that can now be verified | judgment review by `/lint` |
 ````
 
 ### plantilla-en/raw/.gitkeep
@@ -2040,6 +2044,7 @@ Para cada fallo: explica qué significa en esa página y **propón el arreglo co
 Los **avisos** (`raw_sin_hash`) indican fuentes en `raw/` que aún no se han ingerido: lístalas como candidatas a `/ingest`.
 El aviso `comando_sin_cuadrante` señala un comando de `.claude/commands/` sin su línea `Cuadrante:` (regla MAESTRO 11): propón añadirla como diff.
 Los avisos de forma se arreglan como cualquier fallo, con diff y OK: `sin_paso_esceptico` (añadir la sección a la página de fuente), `sin_confianza_final` (añadir la última línea `**Confianza:** X — motivo`), `confianza_alta_fuente_unica` (bajar la confianza, sumar una segunda fuente o dejar escrito el intento de refutación) y `nombre_no_kebab` (proponer el nombre correcto; renombrar una página es decisión del usuario, y hay que actualizar sus enlaces). `raw_sin_fecha`: pide al usuario que renombre la fuente **antes** de ingerirla; tú no tocas `raw/`.
+Los avisos de texto: `pendiente_promovible` (la página ya existe: si la relación está verificada, proponer el enlace normal y su recíproco), `seccion_inexistente` (corregir el nombre de la sección o quitar el `#…`) y `tabla_descuadrada` (una fila con más o menos celdas que su encabezado: suele ser una barra `|` sin escapar o una celda perdida; compara la fila con la fuente antes de arreglarla).
 El aviso `wiki_mayor_que_raw` (solo con ≥ 100 KB en `raw/`) señala una wiki que pesa más que sus fuentes: busca las páginas que copian la fuente y propón resumirlas.
 
 ## 3. Revisión a juicio (no programática)
@@ -2250,7 +2255,10 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 | Confianza > 0.7 con una sola fuente (regla 4) | `scripts/lint.py` → aviso `confianza_alta_fuente_unica` |
 | Nombres kebab-case sin acentos (regla 7) | `scripts/lint.py` → aviso `nombre_no_kebab` |
 | Prefijo de fecha en raw/ | `scripts/lint.py` → aviso `raw_sin_fecha` |
-| Citas, contradicciones, pendientes | revisión a juicio de `/lint` |
+| `[[pendiente:x]]` cuando `x` ya tiene página | `scripts/lint.py` → aviso `pendiente_promovible` |
+| `[[x#Sección]]` a una sección que no existe | `scripts/lint.py` → aviso `seccion_inexistente` |
+| Tablas con filas de distinto ancho | `scripts/lint.py` → aviso `tabla_descuadrada` |
+| Citas, contradicciones, pendientes que ya se pueden verificar | revisión a juicio de `/lint` |
 ````
 
 ### plantilla/raw/.gitkeep
@@ -2306,8 +2314,8 @@ Formato de cada línea: `AAAA-MM-DD | OP | descripción`
 #!/usr/bin/env python3
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
 caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
-tamaño de la wiki frente a sus fuentes y forma de las páginas (paso escéptico,
-confianza al final, nombres).
+tamaño de la wiki frente a sus fuentes, forma de las páginas (paso escéptico,
+confianza al final, nombres) y texto (pendientes promovibles, secciones, tablas).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -2378,6 +2386,8 @@ IDS_EN = {
     "sin_paso_esceptico": "no_skeptical_pass", "sin_confianza_final": "no_closing_confidence",
     "confianza_alta_fuente_unica": "high_confidence_single_source",
     "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
+    "pendiente_promovible": "pending_promotable", "seccion_inexistente": "missing_section",
+    "tabla_descuadrada": "uneven_table",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -2425,6 +2435,9 @@ TEXTOS = {
         "nombre_no_kebab": "el nombre no es kebab-case sin acentos (minúsculas, números y guiones)",
         "raw_sin_fecha": "el nombre no empieza por la fecha de entrada AAAA-MM-DD-; lo renombra el usuario, "
                          "antes de ingerirla",
+        "pendiente_promovible": "[[{enlace}]] ya tiene página ({pagina}): puede promoverse a enlace",
+        "seccion_inexistente": "[[{enlace}]] apunta a una sección que no existe en {pagina}",
+        "tabla_descuadrada": "tabla con una fila de {n} celdas bajo un encabezado de {m}: «{fila}»",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -2470,6 +2483,9 @@ TEXTOS = {
         "nombre_no_kebab": "the name is not kebab-case without accents (lowercase, digits and hyphens)",
         "raw_sin_fecha": "the name does not start with the entry date YYYY-MM-DD-; the user renames it, "
                          "before ingesting it",
+        "pendiente_promovible": "[[{enlace}]] already has a page ({pagina}): it can be promoted to a link",
+        "seccion_inexistente": "[[{enlace}]] points to a section that does not exist in {pagina}",
+        "tabla_descuadrada": "table with a row of {n} cells under a header of {m}: \"{fila}\"",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -2485,6 +2501,9 @@ RE_CODIGO = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.S)
 # Se aceptan las dos formas en cualquier idioma: una página copiada de un vault
 # del otro idioma no debe llenarse de enlaces rotos falsos.
 PREFIJOS_PENDIENTE = ("pendiente:", "pending:")
+RE_TITULO = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
+RE_SEPARADOR_TABLA = re.compile(r"\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?")
+RE_BARRA = re.compile(r"(?<!\\)\|")
 RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
 
@@ -2627,6 +2646,70 @@ def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma
     return meta
 
 
+def plegar(texto: str) -> str:
+    return " ".join(texto.split()).casefold()
+
+
+def celdas(fila: str) -> int:
+    fila = fila.strip()
+    fila = fila[1:] if fila.startswith("|") else fila
+    fila = fila[:-1] if fila.endswith("|") and not fila.endswith("\\|") else fila
+    return len(RE_BARRA.split(fila))
+
+
+def tablas_descuadradas(cuerpo: str) -> list:
+    """(celdas de la fila, celdas del encabezado, fila) por cada fila que no cuadra con su encabezado."""
+    lineas = cuerpo.splitlines()
+    malas, i = [], 0
+    while i < len(lineas) - 1:
+        if "|" in lineas[i] and RE_SEPARADOR_TABLA.fullmatch(lineas[i + 1].strip()) and "|" in lineas[i + 1]:
+            ancho = celdas(lineas[i])
+            j = i + 2
+            while j < len(lineas) and lineas[j].strip() and "|" in lineas[j]:
+                if celdas(lineas[j]) != ancho:
+                    malas.append((celdas(lineas[j]), ancho, una_linea(lineas[j])[:60]))
+                j += 1
+            i = j
+        else:
+            i += 1
+    return malas
+
+
+def avisos_de_texto(cuerpos: dict, paginas: dict, idioma: str) -> list:
+    """Avisos que salen de leer el texto: pendientes que ya tienen página, enlaces a secciones
+    que no existen y tablas con filas de distinto ancho. `cuerpos` = {nombre: cuerpo sin código}."""
+    T = TEXTOS[idioma]
+    titulos = {nombre: {plegar(m.group(1)) for linea in cuerpo.splitlines() if (m := RE_TITULO.match(linea))}
+               for nombre, cuerpo in cuerpos.items()}
+    avisos = []
+
+    def aviso(tipo, nombre, **datos):
+        item = {"tipo": tipo, "archivo": paginas[nombre], "detalle": T[tipo].format(**datos)}
+        if item not in avisos:
+            avisos.append(item)
+
+    for nombre in sorted(cuerpos):
+        for crudo in RE_WIKILINK.findall(cuerpos[nombre]):
+            enlace = crudo.split("|", 1)[0].rstrip("\\").strip()
+            pendiente = next((p for p in PREFIJOS_PENDIENTE if enlace.startswith(p)), None)
+            if pendiente:
+                destino = enlace[len(pendiente):].split("#", 1)[0].strip()
+                if destino in paginas:
+                    aviso("pendiente_promovible", nombre, enlace=enlace, pagina=paginas[destino])
+                continue
+            destino, _, seccion = enlace.partition("#")
+            destino = destino.strip().rsplit("/", 1)[-1]
+            destino = destino[:-3] if destino.lower().endswith(".md") else destino
+            destino = destino or nombre  # [[#Sección]] apunta a la propia página
+            if not seccion or seccion.startswith("^") or destino not in titulos:
+                continue  # sin sección, referencia a bloque, o página que no existe (eso es enlace_roto)
+            if any(plegar(parte) not in titulos[destino] for parte in seccion.split("#") if parte.strip()):
+                aviso("seccion_inexistente", nombre, enlace=enlace, pagina=paginas[destino])
+        for n, m, fila in tablas_descuadradas(cuerpos[nombre]):
+            aviso("tabla_descuadrada", nombre, n=n, m=m, fila=fila)
+    return avisos
+
+
 def avisos_de_forma(meta: dict, cuerpo: str, nombre: str, rel: str, idioma: str) -> list:
     """Reglas de forma de una página que antes se revisaban a juicio. Son avisos: no cambian el resultado."""
     T = TEXTOS[idioma]
@@ -2683,7 +2766,7 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallos.append({"tipo": tipo, "archivo": archivo, "detalle": detalle})
 
     # 1) Páginas: todo .md de wiki/ salvo wiki/index.md y wiki/log.md.
-    paginas, salientes, forma = {}, {}, []
+    paginas, salientes, forma, cuerpos = {}, {}, [], {}
     tam_wiki = 0
     for ruta in sorted(wiki.rglob("*.md")):
         rel_wiki = ruta.relative_to(wiki)
@@ -2693,7 +2776,8 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
         tam_wiki += ruta.stat().st_size
         texto = ruta.read_text(encoding="utf-8-sig")
         bloque, cuerpo = separar_frontmatter(texto)
-        enlaces = destinos(RE_CODIGO.sub("", cuerpo))
+        cuerpos[ruta.stem] = RE_CODIGO.sub("", cuerpo)
+        enlaces = destinos(cuerpos[ruta.stem])
         if bloque is None:
             fallo("frontmatter", rel, T["sin_frontmatter"])
         else:
@@ -2772,6 +2856,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 7) Forma de las páginas y nombres: son avisos, no cambian el resultado.
     avisos += forma
+
+    # 8) Texto: pendientes que ya tienen página, secciones que no existen y tablas descuadradas.
+    avisos += avisos_de_texto(cuerpos, paginas, idioma)
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:
@@ -3511,6 +3598,15 @@ def test_en_avisos_de_forma(vault_en):
     ]
 
 
+def test_en_avisos_de_texto(vault_en):
+    escribir(vault_en, "wiki/concepts/alpha.md",
+             "# Alpha\n\nSee [[beta]], [[pending:beta]] and [[beta#Results]].\n\n| a | b |\n|---|---|\n| 1 |\n")
+    codigo, datos = lint(vault_en)
+    assert (codigo, datos["status"], datos["failures"]) == (0, "GREEN", [])
+    assert sorted(a["type"] for a in datos["warnings"]) == ["missing_section", "pending_promotable", "uneven_table"]
+    assert {a["file"] for a in datos["warnings"]} == {"wiki/concepts/alpha.md"}
+
+
 def test_vault_example_en_verde():
     r = correr(LINT, EJEMPLO_EN, "--hoy", HOY)
     assert r.returncode == 0, r.stdout
@@ -4218,6 +4314,45 @@ def test_raw_sin_prefijo_de_fecha(vault):
     assert avisos_de(datos, "raw/articulo.md") == ["raw_sin_fecha", "raw_sin_hash"]
 
 
+# --- Avisos de texto (no cambian el resultado) ------------------------------------------------
+
+def alfa_con(vault, texto):
+    escribir(vault, "wiki/conceptos/alfa.md", f"# Alfa\n\nVer [[beta]].\n\n{texto}\n")
+    codigo, datos = lint(vault)
+    assert (codigo, datos["fallos"]) == (0, [])
+    return avisos_de(datos, "wiki/conceptos/alfa.md")
+
+
+def test_pendiente_que_ya_tiene_pagina(vault):
+    assert alfa_con(vault, "Luego [[pendiente:beta]] y [[pendiente:gamma]].") == ["pendiente_promovible"]
+
+
+@pytest.mark.parametrize("enlace, esperado", [
+    ("[[beta#Paso escéptico]]", []),
+    ("[[beta#paso  ESCÉPTICO|alias]]", []),
+    ("[[beta#Resultados]]", ["seccion_inexistente"]),
+    ("[[#Alfa]]", []),
+    ("[[#Otra]]", ["seccion_inexistente"]),
+    ("[[beta#^bloque]]", []),
+    ("`[[beta#Resultados]]`", []),
+])
+def test_enlace_a_seccion(vault, enlace, esperado):
+    assert alfa_con(vault, f"Mira {enlace}.") == esperado
+
+
+@pytest.mark.parametrize("tabla, esperado", [
+    ("| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |", []),
+    ("| a | b |\n|---|---|\n| 1 | 2 | 3 |", ["tabla_descuadrada"]),
+    ("| a | b |\n|:--|--:|\n| 1 |", ["tabla_descuadrada"]),
+    ("| a | b |\n|---|---|\n| [[beta\\|alias]] | 2 |", []),
+    ("| a | b |\n|---|---|\n| `x|y` | 2 |", []),
+    ("a | b\n--- | ---\n1 | 2", []),
+    ("Texto con | una barra suelta.\n\nOtra línea.", []),
+])
+def test_tabla_descuadrada(vault, tabla, esperado):
+    assert alfa_con(vault, tabla) == esperado
+
+
 # --- Salida y exit codes --------------------------------------------------------------------
 
 def test_json_valido_y_estructura(vault):
@@ -4586,6 +4721,7 @@ Para cada fallo: explica qué significa en esa página y **propón el arreglo co
 Los **avisos** (`raw_sin_hash`) indican fuentes en `raw/` que aún no se han ingerido: lístalas como candidatas a `/ingest`.
 El aviso `comando_sin_cuadrante` señala un comando de `.claude/commands/` sin su línea `Cuadrante:` (regla MAESTRO 11): propón añadirla como diff.
 Los avisos de forma se arreglan como cualquier fallo, con diff y OK: `sin_paso_esceptico` (añadir la sección a la página de fuente), `sin_confianza_final` (añadir la última línea `**Confianza:** X — motivo`), `confianza_alta_fuente_unica` (bajar la confianza, sumar una segunda fuente o dejar escrito el intento de refutación) y `nombre_no_kebab` (proponer el nombre correcto; renombrar una página es decisión del usuario, y hay que actualizar sus enlaces). `raw_sin_fecha`: pide al usuario que renombre la fuente **antes** de ingerirla; tú no tocas `raw/`.
+Los avisos de texto: `pendiente_promovible` (la página ya existe: si la relación está verificada, proponer el enlace normal y su recíproco), `seccion_inexistente` (corregir el nombre de la sección o quitar el `#…`) y `tabla_descuadrada` (una fila con más o menos celdas que su encabezado: suele ser una barra `|` sin escapar o una celda perdida; compara la fila con la fuente antes de arreglarla).
 El aviso `wiki_mayor_que_raw` (solo con ≥ 100 KB en `raw/`) señala una wiki que pesa más que sus fuentes: busca las páginas que copian la fuente y propón resumirlas.
 
 ## 3. Revisión a juicio (no programática)
@@ -4802,7 +4938,10 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 | Confianza > 0.7 con una sola fuente (regla 4) | `scripts/lint.py` → aviso `confianza_alta_fuente_unica` |
 | Nombres kebab-case sin acentos (regla 7) | `scripts/lint.py` → aviso `nombre_no_kebab` |
 | Prefijo de fecha en raw/ | `scripts/lint.py` → aviso `raw_sin_fecha` |
-| Citas, contradicciones, pendientes | revisión a juicio de `/lint` |
+| `[[pendiente:x]]` cuando `x` ya tiene página | `scripts/lint.py` → aviso `pendiente_promovible` |
+| `[[x#Sección]]` a una sección que no existe | `scripts/lint.py` → aviso `seccion_inexistente` |
+| Tablas con filas de distinto ancho | `scripts/lint.py` → aviso `tabla_descuadrada` |
+| Citas, contradicciones, pendientes que ya se pueden verificar | revisión a juicio de `/lint` |
 ````
 
 ### tests/vault_ejemplo/raw/.gitkeep
@@ -4868,8 +5007,8 @@ Fecha de la reunión: 2026-09-02.
 #!/usr/bin/env python3
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
 caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
-tamaño de la wiki frente a sus fuentes y forma de las páginas (paso escéptico,
-confianza al final, nombres).
+tamaño de la wiki frente a sus fuentes, forma de las páginas (paso escéptico,
+confianza al final, nombres) y texto (pendientes promovibles, secciones, tablas).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -4940,6 +5079,8 @@ IDS_EN = {
     "sin_paso_esceptico": "no_skeptical_pass", "sin_confianza_final": "no_closing_confidence",
     "confianza_alta_fuente_unica": "high_confidence_single_source",
     "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
+    "pendiente_promovible": "pending_promotable", "seccion_inexistente": "missing_section",
+    "tabla_descuadrada": "uneven_table",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -4987,6 +5128,9 @@ TEXTOS = {
         "nombre_no_kebab": "el nombre no es kebab-case sin acentos (minúsculas, números y guiones)",
         "raw_sin_fecha": "el nombre no empieza por la fecha de entrada AAAA-MM-DD-; lo renombra el usuario, "
                          "antes de ingerirla",
+        "pendiente_promovible": "[[{enlace}]] ya tiene página ({pagina}): puede promoverse a enlace",
+        "seccion_inexistente": "[[{enlace}]] apunta a una sección que no existe en {pagina}",
+        "tabla_descuadrada": "tabla con una fila de {n} celdas bajo un encabezado de {m}: «{fila}»",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -5032,6 +5176,9 @@ TEXTOS = {
         "nombre_no_kebab": "the name is not kebab-case without accents (lowercase, digits and hyphens)",
         "raw_sin_fecha": "the name does not start with the entry date YYYY-MM-DD-; the user renames it, "
                          "before ingesting it",
+        "pendiente_promovible": "[[{enlace}]] already has a page ({pagina}): it can be promoted to a link",
+        "seccion_inexistente": "[[{enlace}]] points to a section that does not exist in {pagina}",
+        "tabla_descuadrada": "table with a row of {n} cells under a header of {m}: \"{fila}\"",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -5047,6 +5194,9 @@ RE_CODIGO = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.S)
 # Se aceptan las dos formas en cualquier idioma: una página copiada de un vault
 # del otro idioma no debe llenarse de enlaces rotos falsos.
 PREFIJOS_PENDIENTE = ("pendiente:", "pending:")
+RE_TITULO = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
+RE_SEPARADOR_TABLA = re.compile(r"\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?")
+RE_BARRA = re.compile(r"(?<!\\)\|")
 RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
 
@@ -5189,6 +5339,70 @@ def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma
     return meta
 
 
+def plegar(texto: str) -> str:
+    return " ".join(texto.split()).casefold()
+
+
+def celdas(fila: str) -> int:
+    fila = fila.strip()
+    fila = fila[1:] if fila.startswith("|") else fila
+    fila = fila[:-1] if fila.endswith("|") and not fila.endswith("\\|") else fila
+    return len(RE_BARRA.split(fila))
+
+
+def tablas_descuadradas(cuerpo: str) -> list:
+    """(celdas de la fila, celdas del encabezado, fila) por cada fila que no cuadra con su encabezado."""
+    lineas = cuerpo.splitlines()
+    malas, i = [], 0
+    while i < len(lineas) - 1:
+        if "|" in lineas[i] and RE_SEPARADOR_TABLA.fullmatch(lineas[i + 1].strip()) and "|" in lineas[i + 1]:
+            ancho = celdas(lineas[i])
+            j = i + 2
+            while j < len(lineas) and lineas[j].strip() and "|" in lineas[j]:
+                if celdas(lineas[j]) != ancho:
+                    malas.append((celdas(lineas[j]), ancho, una_linea(lineas[j])[:60]))
+                j += 1
+            i = j
+        else:
+            i += 1
+    return malas
+
+
+def avisos_de_texto(cuerpos: dict, paginas: dict, idioma: str) -> list:
+    """Avisos que salen de leer el texto: pendientes que ya tienen página, enlaces a secciones
+    que no existen y tablas con filas de distinto ancho. `cuerpos` = {nombre: cuerpo sin código}."""
+    T = TEXTOS[idioma]
+    titulos = {nombre: {plegar(m.group(1)) for linea in cuerpo.splitlines() if (m := RE_TITULO.match(linea))}
+               for nombre, cuerpo in cuerpos.items()}
+    avisos = []
+
+    def aviso(tipo, nombre, **datos):
+        item = {"tipo": tipo, "archivo": paginas[nombre], "detalle": T[tipo].format(**datos)}
+        if item not in avisos:
+            avisos.append(item)
+
+    for nombre in sorted(cuerpos):
+        for crudo in RE_WIKILINK.findall(cuerpos[nombre]):
+            enlace = crudo.split("|", 1)[0].rstrip("\\").strip()
+            pendiente = next((p for p in PREFIJOS_PENDIENTE if enlace.startswith(p)), None)
+            if pendiente:
+                destino = enlace[len(pendiente):].split("#", 1)[0].strip()
+                if destino in paginas:
+                    aviso("pendiente_promovible", nombre, enlace=enlace, pagina=paginas[destino])
+                continue
+            destino, _, seccion = enlace.partition("#")
+            destino = destino.strip().rsplit("/", 1)[-1]
+            destino = destino[:-3] if destino.lower().endswith(".md") else destino
+            destino = destino or nombre  # [[#Sección]] apunta a la propia página
+            if not seccion or seccion.startswith("^") or destino not in titulos:
+                continue  # sin sección, referencia a bloque, o página que no existe (eso es enlace_roto)
+            if any(plegar(parte) not in titulos[destino] for parte in seccion.split("#") if parte.strip()):
+                aviso("seccion_inexistente", nombre, enlace=enlace, pagina=paginas[destino])
+        for n, m, fila in tablas_descuadradas(cuerpos[nombre]):
+            aviso("tabla_descuadrada", nombre, n=n, m=m, fila=fila)
+    return avisos
+
+
 def avisos_de_forma(meta: dict, cuerpo: str, nombre: str, rel: str, idioma: str) -> list:
     """Reglas de forma de una página que antes se revisaban a juicio. Son avisos: no cambian el resultado."""
     T = TEXTOS[idioma]
@@ -5245,7 +5459,7 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallos.append({"tipo": tipo, "archivo": archivo, "detalle": detalle})
 
     # 1) Páginas: todo .md de wiki/ salvo wiki/index.md y wiki/log.md.
-    paginas, salientes, forma = {}, {}, []
+    paginas, salientes, forma, cuerpos = {}, {}, [], {}
     tam_wiki = 0
     for ruta in sorted(wiki.rglob("*.md")):
         rel_wiki = ruta.relative_to(wiki)
@@ -5255,7 +5469,8 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
         tam_wiki += ruta.stat().st_size
         texto = ruta.read_text(encoding="utf-8-sig")
         bloque, cuerpo = separar_frontmatter(texto)
-        enlaces = destinos(RE_CODIGO.sub("", cuerpo))
+        cuerpos[ruta.stem] = RE_CODIGO.sub("", cuerpo)
+        enlaces = destinos(cuerpos[ruta.stem])
         if bloque is None:
             fallo("frontmatter", rel, T["sin_frontmatter"])
         else:
@@ -5334,6 +5549,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 7) Forma de las páginas y nombres: son avisos, no cambian el resultado.
     avisos += forma
+
+    # 8) Texto: pendientes que ya tienen página, secciones que no existen y tablas descuadradas.
+    avisos += avisos_de_texto(cuerpos, paginas, idioma)
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:
@@ -5909,6 +6127,7 @@ For each failure: explain what it means on that page and **propose the fix as a 
 The **warnings** (`raw_unhashed`) point to sources in `raw/` that have not been ingested yet: list them as candidates for `/ingest`.
 The `command_without_quadrant` warning flags a command in `.claude/commands/` without its `Quadrant:` line (MAESTRO rule 11): propose adding it as a diff.
 The shape warnings are fixed like any failure, with a diff and an OK: `no_skeptical_pass` (add the section to the source page), `no_closing_confidence` (add the last line `**Confidence:** X — reason`), `high_confidence_single_source` (lower the confidence, add a second source or write down the refutation attempt) and `name_not_kebab` (propose the right name; renaming a page is the user's decision, and its links must be updated). `raw_undated`: ask the user to rename the source **before** ingesting it; you do not touch `raw/`.
+The text warnings: `pending_promotable` (the page already exists: if the relation is verified, propose the normal link and its reciprocal), `missing_section` (fix the section name or drop the `#…`) and `uneven_table` (a row with more or fewer cells than its header: usually an unescaped `|` or a lost cell; compare the row with the source before fixing it).
 The `wiki_larger_than_raw` warning (only with ≥ 100 KB in `raw/`) flags a wiki that weighs more than its sources: find the pages that copy their source and propose summarizing them.
 
 ## 3. Judgment review (not programmatic)
@@ -6125,7 +6344,10 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 | Confidence > 0.7 with a single source (rule 4) | `scripts/lint.py` → warning `high_confidence_single_source` |
 | Kebab-case names without accents (rule 7) | `scripts/lint.py` → warning `name_not_kebab` |
 | Date prefix in raw/ | `scripts/lint.py` → warning `raw_undated` |
-| Citations, contradictions, pending links | judgment review by `/lint` |
+| `[[pending:x]]` when `x` already has a page | `scripts/lint.py` → warning `pending_promotable` |
+| `[[x#Section]]` to a section that does not exist | `scripts/lint.py` → warning `missing_section` |
+| Tables with rows of a different width | `scripts/lint.py` → warning `uneven_table` |
+| Citations, contradictions, pending links that can now be verified | judgment review by `/lint` |
 ````
 
 ### tests/vault_example_en/raw/.gitkeep
@@ -6191,8 +6413,8 @@ Meeting date: 2026-09-02.
 #!/usr/bin/env python3
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
 caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
-tamaño de la wiki frente a sus fuentes y forma de las páginas (paso escéptico,
-confianza al final, nombres).
+tamaño de la wiki frente a sus fuentes, forma de las páginas (paso escéptico,
+confianza al final, nombres) y texto (pendientes promovibles, secciones, tablas).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -6263,6 +6485,8 @@ IDS_EN = {
     "sin_paso_esceptico": "no_skeptical_pass", "sin_confianza_final": "no_closing_confidence",
     "confianza_alta_fuente_unica": "high_confidence_single_source",
     "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
+    "pendiente_promovible": "pending_promotable", "seccion_inexistente": "missing_section",
+    "tabla_descuadrada": "uneven_table",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -6310,6 +6534,9 @@ TEXTOS = {
         "nombre_no_kebab": "el nombre no es kebab-case sin acentos (minúsculas, números y guiones)",
         "raw_sin_fecha": "el nombre no empieza por la fecha de entrada AAAA-MM-DD-; lo renombra el usuario, "
                          "antes de ingerirla",
+        "pendiente_promovible": "[[{enlace}]] ya tiene página ({pagina}): puede promoverse a enlace",
+        "seccion_inexistente": "[[{enlace}]] apunta a una sección que no existe en {pagina}",
+        "tabla_descuadrada": "tabla con una fila de {n} celdas bajo un encabezado de {m}: «{fila}»",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -6355,6 +6582,9 @@ TEXTOS = {
         "nombre_no_kebab": "the name is not kebab-case without accents (lowercase, digits and hyphens)",
         "raw_sin_fecha": "the name does not start with the entry date YYYY-MM-DD-; the user renames it, "
                          "before ingesting it",
+        "pendiente_promovible": "[[{enlace}]] already has a page ({pagina}): it can be promoted to a link",
+        "seccion_inexistente": "[[{enlace}]] points to a section that does not exist in {pagina}",
+        "tabla_descuadrada": "table with a row of {n} cells under a header of {m}: \"{fila}\"",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -6370,6 +6600,9 @@ RE_CODIGO = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.S)
 # Se aceptan las dos formas en cualquier idioma: una página copiada de un vault
 # del otro idioma no debe llenarse de enlaces rotos falsos.
 PREFIJOS_PENDIENTE = ("pendiente:", "pending:")
+RE_TITULO = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
+RE_SEPARADOR_TABLA = re.compile(r"\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?")
+RE_BARRA = re.compile(r"(?<!\\)\|")
 RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
 
@@ -6512,6 +6745,70 @@ def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma
     return meta
 
 
+def plegar(texto: str) -> str:
+    return " ".join(texto.split()).casefold()
+
+
+def celdas(fila: str) -> int:
+    fila = fila.strip()
+    fila = fila[1:] if fila.startswith("|") else fila
+    fila = fila[:-1] if fila.endswith("|") and not fila.endswith("\\|") else fila
+    return len(RE_BARRA.split(fila))
+
+
+def tablas_descuadradas(cuerpo: str) -> list:
+    """(celdas de la fila, celdas del encabezado, fila) por cada fila que no cuadra con su encabezado."""
+    lineas = cuerpo.splitlines()
+    malas, i = [], 0
+    while i < len(lineas) - 1:
+        if "|" in lineas[i] and RE_SEPARADOR_TABLA.fullmatch(lineas[i + 1].strip()) and "|" in lineas[i + 1]:
+            ancho = celdas(lineas[i])
+            j = i + 2
+            while j < len(lineas) and lineas[j].strip() and "|" in lineas[j]:
+                if celdas(lineas[j]) != ancho:
+                    malas.append((celdas(lineas[j]), ancho, una_linea(lineas[j])[:60]))
+                j += 1
+            i = j
+        else:
+            i += 1
+    return malas
+
+
+def avisos_de_texto(cuerpos: dict, paginas: dict, idioma: str) -> list:
+    """Avisos que salen de leer el texto: pendientes que ya tienen página, enlaces a secciones
+    que no existen y tablas con filas de distinto ancho. `cuerpos` = {nombre: cuerpo sin código}."""
+    T = TEXTOS[idioma]
+    titulos = {nombre: {plegar(m.group(1)) for linea in cuerpo.splitlines() if (m := RE_TITULO.match(linea))}
+               for nombre, cuerpo in cuerpos.items()}
+    avisos = []
+
+    def aviso(tipo, nombre, **datos):
+        item = {"tipo": tipo, "archivo": paginas[nombre], "detalle": T[tipo].format(**datos)}
+        if item not in avisos:
+            avisos.append(item)
+
+    for nombre in sorted(cuerpos):
+        for crudo in RE_WIKILINK.findall(cuerpos[nombre]):
+            enlace = crudo.split("|", 1)[0].rstrip("\\").strip()
+            pendiente = next((p for p in PREFIJOS_PENDIENTE if enlace.startswith(p)), None)
+            if pendiente:
+                destino = enlace[len(pendiente):].split("#", 1)[0].strip()
+                if destino in paginas:
+                    aviso("pendiente_promovible", nombre, enlace=enlace, pagina=paginas[destino])
+                continue
+            destino, _, seccion = enlace.partition("#")
+            destino = destino.strip().rsplit("/", 1)[-1]
+            destino = destino[:-3] if destino.lower().endswith(".md") else destino
+            destino = destino or nombre  # [[#Sección]] apunta a la propia página
+            if not seccion or seccion.startswith("^") or destino not in titulos:
+                continue  # sin sección, referencia a bloque, o página que no existe (eso es enlace_roto)
+            if any(plegar(parte) not in titulos[destino] for parte in seccion.split("#") if parte.strip()):
+                aviso("seccion_inexistente", nombre, enlace=enlace, pagina=paginas[destino])
+        for n, m, fila in tablas_descuadradas(cuerpos[nombre]):
+            aviso("tabla_descuadrada", nombre, n=n, m=m, fila=fila)
+    return avisos
+
+
 def avisos_de_forma(meta: dict, cuerpo: str, nombre: str, rel: str, idioma: str) -> list:
     """Reglas de forma de una página que antes se revisaban a juicio. Son avisos: no cambian el resultado."""
     T = TEXTOS[idioma]
@@ -6568,7 +6865,7 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallos.append({"tipo": tipo, "archivo": archivo, "detalle": detalle})
 
     # 1) Páginas: todo .md de wiki/ salvo wiki/index.md y wiki/log.md.
-    paginas, salientes, forma = {}, {}, []
+    paginas, salientes, forma, cuerpos = {}, {}, [], {}
     tam_wiki = 0
     for ruta in sorted(wiki.rglob("*.md")):
         rel_wiki = ruta.relative_to(wiki)
@@ -6578,7 +6875,8 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
         tam_wiki += ruta.stat().st_size
         texto = ruta.read_text(encoding="utf-8-sig")
         bloque, cuerpo = separar_frontmatter(texto)
-        enlaces = destinos(RE_CODIGO.sub("", cuerpo))
+        cuerpos[ruta.stem] = RE_CODIGO.sub("", cuerpo)
+        enlaces = destinos(cuerpos[ruta.stem])
         if bloque is None:
             fallo("frontmatter", rel, T["sin_frontmatter"])
         else:
@@ -6657,6 +6955,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 7) Forma de las páginas y nombres: son avisos, no cambian el resultado.
     avisos += forma
+
+    # 8) Texto: pendientes que ya tienen página, secciones que no existen y tablas descuadradas.
+    avisos += avisos_de_texto(cuerpos, paginas, idioma)
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:
