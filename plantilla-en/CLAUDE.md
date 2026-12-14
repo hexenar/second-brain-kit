@@ -114,6 +114,8 @@ The last line of each page states the confidence and its reason:
 
 Never edit an existing page without first showing the change as a **diff** and getting the user's OK.
 
+If you correct a figure or a claim that did not match its source, do not overwrite it silently: leave the trail in a `## Divergences` section of the page (before the confidence line), one line per correction: `- YYYY-MM-DD: it said "X"; the source says "Y" (raw/...)`.
+
 ## MAESTRO rules
 
 The user's own rules, added to Karpathy's pattern. They always apply.
@@ -148,4 +150,9 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 | Append-only log | `scripts/log.py` (only appends) |
 | Quadrant declared in every command (rule 11) | `scripts/lint.py` → warning `command_without_quadrant` |
 | The wiki distills, does not copy (with ≥ 100 KB in raw/) | `scripts/lint.py` → warning `wiki_larger_than_raw` |
-| Skeptical pass, citations, closing confidence, date prefix in raw/, kebab-case, contradictions, pending links | judgment review by `/lint` |
+| Skeptical pass in source pages | `scripts/lint.py` → warning `no_skeptical_pass` |
+| Closing confidence on every page (rule 3) | `scripts/lint.py` → warning `no_closing_confidence` |
+| Confidence > 0.7 with a single source (rule 4) | `scripts/lint.py` → warning `high_confidence_single_source` |
+| Kebab-case names without accents (rule 7) | `scripts/lint.py` → warning `name_not_kebab` |
+| Date prefix in raw/ | `scripts/lint.py` → warning `raw_undated` |
+| Citations, contradictions, pending links | judgment review by `/lint` |

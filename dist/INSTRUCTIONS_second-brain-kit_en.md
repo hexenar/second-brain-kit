@@ -63,7 +63,7 @@ One way to see it: Obsidian is the IDE, the LLM is the programmer, and the wiki 
 ### What this kit adds
 
 - Required YAML frontmatter (type, category from a closed list, sources, date, confidence, expiry).
-- `scripts/lint.py`: the programmatic part of LINT, with a GREEN/RED result.
+- `scripts/lint.py`: the programmatic part of LINT, with a GREEN/RED result, plus warnings that do not change it (sources not yet ingested, a missing skeptical pass or closing confidence, high confidence with a single source, names off the convention).
 - `scripts/log.py`: an append-only log and a sha256 record of every source in `raw/` (to detect whether anyone modified it).
 - The **MAESTRO rules** (their own section below), kept apart from what is Karpathy's.
 - `/consolidate [page or topic]`: re-reads the sources of the oldest pages, checks every claim and proposes corrections as a diff (weekly or monthly; not one of Karpathy's operations).
@@ -301,71 +301,71 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 |---|---|---|
 | `.gitignore` | 59 | `817f6f8d6fc45986f43837684ed624010c05a47886bc5dae4c52ac665490bb5c` |
 | `LICENSE` | 1085 | `3a1e5065f163182fb0092bc5728694615650b8d512b74c6d0d432af1bebcbe74` |
-| `README.en.md` | 17204 | `82c2adcf01d6df8aa9fbadf5f71ae007a9097dbaad79e7ffd9699a67b8a81121` |
-| `README.md` | 17792 | `41778caeb9eacf9294679bf1c5b6599c54a9087b95556d18d495cd5797a13a69` |
+| `README.en.md` | 17380 | `1ab9ebe8694f56103a85f2fdc1d443f4c3ba6742c9314370479c10cf0a0af012` |
+| `README.md` | 17961 | `7f52c551aa324bcddb343e966e14744ea5cd5797c64ca6bfd3de0a33fb478ed3` |
 | `docs/decision-rights.md` | 3702 | `c6970c2b721256ad106547ae7a69cdea819e77cf5d2d23b13b7d2918d140465c` |
 | `docs/derechos-de-decision.md` | 3857 | `e1d5afc79edc155cea46b26ed052b70dd3e173e53dec340b5f926808cd7ec585` |
-| `docs/lecciones-de-uso.md` | 1443 | `cc9ecf632375fec8b31c52d9c57eb952cab2a6e07741a25ab7c4a021d7cd2463` |
-| `docs/lessons.md` | 1421 | `8aa11fa8ca36fe2d258c3bc084c7c126e173ef1061557ac5698a5f462cbd3ee4` |
+| `docs/lecciones-de-uso.md` | 2524 | `5fc729437b7681872bbc6c6af30a716aeb97c61a098922166d2a1690a849bd95` |
+| `docs/lessons.md` | 2500 | `8389c7087bb5c39da54b7e267bf0e628fd2c7b67ced826740a59f75038fed9be` |
 | `empaquetar.py` | 8804 | `10a502213f570e993003619a269e3b1ba8157e6e2ed3f592fa06c299cc91b9ee` |
 | `init_vault.py` | 5595 | `4e8edc2bcbc401ae891f8617f22566ee6100fb30cfc8bae81f3895b059cd6a79` |
-| `plantilla-en/.claude/commands/consolidate.md` | 2851 | `d7efbe1d3526eda9bc0cfb95c5e51adcb73095bcbe232f924dd6776521164e4c` |
+| `plantilla-en/.claude/commands/consolidate.md` | 3093 | `10a536c5871908686a529362fdacfcdd9ac9986c3391d25066b3c5db9cba8dd6` |
 | `plantilla-en/.claude/commands/ingest.md` | 3607 | `f456c1cea3584bf5b93dff022e57746d7df07a51446ca8d805fa1e82e4487414` |
-| `plantilla-en/.claude/commands/lint.md` | 3588 | `abf214d1175031394f91a7f0081a774b4a21b2097d99eaaeb8b18b46be45634a` |
+| `plantilla-en/.claude/commands/lint.md` | 4076 | `002baffc74cac541b10f2e6d86a405fd686ced4bf2f954f04375de7d2e95badd` |
 | `plantilla-en/.claude/commands/query.md` | 1604 | `9875fd63998433b754ea50bb1fff5dc3932dbe2724900b1b5419d8068fcfe1b8` |
-| `plantilla-en/CLAUDE.md` | 8491 | `9e451491e828d571e895616e4a2072b43bfb4572721791e9c0796e836a64cdb5` |
+| `plantilla-en/CLAUDE.md` | 9161 | `f2d6b05fe7fbcaa5a4e7a0ba902c43a8838f8acc8456909fb777da399bd71fbf` |
 | `plantilla-en/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla-en/wiki/concepts/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla-en/wiki/entities/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla-en/wiki/index.md` | 261 | `fce2ae3f875edbb5471218e2bac47738ac8c95bde426fca82cc27e1fadedaac9` |
 | `plantilla-en/wiki/log.md` | 266 | `bb522fdc178b4ba466eb3d680bc689e0e55e862dff18f1c2d60d8e06ccfe9ca1` |
 | `plantilla-en/wiki/sources/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| `plantilla/.claude/commands/consolidar.md` | 2878 | `c83bb88e46c6be5d9bb34e8ea0ffba48b67eefd9c4eaa73a875036448d034b8e` |
+| `plantilla/.claude/commands/consolidar.md` | 3147 | `7bae2f1af95249f7f0f99d5c0b84e477f81588c53201b5bfa75baa0ab24579e4` |
 | `plantilla/.claude/commands/ingest.md` | 3670 | `2545bb5cad8b87e385215c544d4f773d7f6bfbfcef2fd63d20e683690490e863` |
-| `plantilla/.claude/commands/lint.md` | 3638 | `e90c82e7542cb7b2ff5844a2a950594c2e2fb93e76a465f93abc0591bdf0d1aa` |
+| `plantilla/.claude/commands/lint.md` | 4155 | `86aae6345141a17ee7de09ef2dacbec8e5b99cb92ad4b27f4c91f76f2a2bdbf2` |
 | `plantilla/.claude/commands/query.md` | 1650 | `42f1ac1d1f74bf694e8a9b53488e2e9e4ef7c6c4fdcc16b0c777f2585c7a9fc1` |
-| `plantilla/CLAUDE.md` | 8842 | `f9ea71862060c164401da7e735177ff8301e1ba51a376aeeaf1abcd1af5631da` |
+| `plantilla/CLAUDE.md` | 9538 | `1778b5869850a7e30b9fff275897d193960f508cb21abe35609962b79c2fb71b` |
 | `plantilla/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/conceptos/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/entidades/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/fuentes/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/index.md` | 276 | `1b802101283be7d64eadae606184d062858be335132e3574d1975033797a85e8` |
 | `plantilla/wiki/log.md` | 279 | `d6a2a7310c96988b5a6bac0d1bed16455b1ddcaab259eb4f1fa3420a9b458165` |
-| `scripts/lint.py` | 23308 | `6fc98cea8eadb805d478bb653df38400005aaebd7ba2a5965460a56b510f9f75` |
+| `scripts/lint.py` | 27413 | `709e3b59b0bbfc042ff81b2ac90b355f5e3bdad09a46f45874a82eada7dd1c11` |
 | `scripts/log.py` | 6152 | `ba0d2f9869dde7c2d828e8fd68a317523854124b0e12855f50f76aa95a42036e` |
 | `tests/test_empaquetar.py` | 6544 | `b71cb0ae7e7aeffad9ad76561bf6db0ef75ed95cf79db21119fe827758649e4a` |
-| `tests/test_idioma.py` | 16611 | `fdcb3ee0b33ea93fd0573451bdb1a06ac4a9ef7ce78aacf039bb4a0c1ce4fcf8` |
+| `tests/test_idioma.py` | 18230 | `81e0de3ca9bf48f11762a03c2ef7fba716c8a5f4b110044e7712aee5c77f2c5a` |
 | `tests/test_init_vault.py` | 6784 | `8c7ad2be8c96c29aa36db551daaca885dbdcfa31b7b6796c2cdad2f22a9ab806` |
-| `tests/test_lint.py` | 15718 | `026e8a39115f09b542f6d892990a946077569346fa7483e1edf2e0468ffadc1a` |
+| `tests/test_lint.py` | 18533 | `9229739e1af0305b29a8f5fe5f3be71c4a2287775498634633f6024da2e6bfcc` |
 | `tests/test_log.py` | 3400 | `3802e2e392ae24bf0019ce96ed3737af387c7ee638595297de9eff6d6d2125ea` |
-| `tests/vault_ejemplo/.claude/commands/consolidar.md` | 2878 | `c83bb88e46c6be5d9bb34e8ea0ffba48b67eefd9c4eaa73a875036448d034b8e` |
+| `tests/vault_ejemplo/.claude/commands/consolidar.md` | 3147 | `7bae2f1af95249f7f0f99d5c0b84e477f81588c53201b5bfa75baa0ab24579e4` |
 | `tests/vault_ejemplo/.claude/commands/ingest.md` | 3670 | `2545bb5cad8b87e385215c544d4f773d7f6bfbfcef2fd63d20e683690490e863` |
-| `tests/vault_ejemplo/.claude/commands/lint.md` | 3638 | `e90c82e7542cb7b2ff5844a2a950594c2e2fb93e76a465f93abc0591bdf0d1aa` |
+| `tests/vault_ejemplo/.claude/commands/lint.md` | 4155 | `86aae6345141a17ee7de09ef2dacbec8e5b99cb92ad4b27f4c91f76f2a2bdbf2` |
 | `tests/vault_ejemplo/.claude/commands/query.md` | 1650 | `42f1ac1d1f74bf694e8a9b53488e2e9e4ef7c6c4fdcc16b0c777f2585c7a9fc1` |
 | `tests/vault_ejemplo/.second-brain.json` | 15 | `bcee4e1f1409c260ca68215afebcba8531ccc19f63b18a181cf6be8b287fe09e` |
-| `tests/vault_ejemplo/CLAUDE.md` | 8848 | `d4cb793798eab7831cf2a5458c43abf9059d1076895ef9b553814ab7befff779` |
+| `tests/vault_ejemplo/CLAUDE.md` | 9544 | `a167f5954c3507c56d98f7734d3b275f1b4569fa4f2c9b4870793565f5bb876d` |
 | `tests/vault_ejemplo/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `tests/vault_ejemplo/raw/.hashes.json` | 240 | `001f75e1d6ed573eb120c7fb38644cec88dcfc4cd058eba588f30a55035a40ca` |
 | `tests/vault_ejemplo/raw/2026-09-01-ejemplo-articulo-repaso-espaciado.md` | 1025 | `57cb3f29ce341a14402a136446727040b4bb6d329c13d283018dada24ad1bc8a` |
 | `tests/vault_ejemplo/raw/2026-09-02-ejemplo-notas-equipo.md` | 607 | `69a599dd17378f91d9f0e87ccebca1247c91cb84136ed5f158ccb1aa22d8810b` |
-| `tests/vault_ejemplo/scripts/lint.py` | 23308 | `6fc98cea8eadb805d478bb653df38400005aaebd7ba2a5965460a56b510f9f75` |
+| `tests/vault_ejemplo/scripts/lint.py` | 27413 | `709e3b59b0bbfc042ff81b2ac90b355f5e3bdad09a46f45874a82eada7dd1c11` |
 | `tests/vault_ejemplo/scripts/log.py` | 6152 | `ba0d2f9869dde7c2d828e8fd68a317523854124b0e12855f50f76aa95a42036e` |
 | `tests/vault_ejemplo/wiki/conceptos/repaso-espaciado.md` | 1389 | `e5e69d690d59464a97d2bf2abffd5ae45e5ace5d4dd4bbc35df144607c10cbb3` |
 | `tests/vault_ejemplo/wiki/entidades/equipo-ejemplo.md` | 983 | `dd5954757f703a00aeef738004f4632603d7852d8c393fd156171497cc69e363` |
 | `tests/vault_ejemplo/wiki/fuentes/articulo-repaso-espaciado.md` | 1714 | `03182243eca8d7190cb55f47c1a91ff482b63fa7abb1365dc277d06a5ec62cdd` |
 | `tests/vault_ejemplo/wiki/index.md` | 600 | `d816d2abb4a23649b2376dc05e909325796bb42e6d31c7228875a002c8bbc83e` |
 | `tests/vault_ejemplo/wiki/log.md` | 850 | `4be356013bb0e246d405bb669166f922037c9395393c4db34185aef3cb764803` |
-| `tests/vault_example_en/.claude/commands/consolidate.md` | 2851 | `d7efbe1d3526eda9bc0cfb95c5e51adcb73095bcbe232f924dd6776521164e4c` |
+| `tests/vault_example_en/.claude/commands/consolidate.md` | 3093 | `10a536c5871908686a529362fdacfcdd9ac9986c3391d25066b3c5db9cba8dd6` |
 | `tests/vault_example_en/.claude/commands/ingest.md` | 3607 | `f456c1cea3584bf5b93dff022e57746d7df07a51446ca8d805fa1e82e4487414` |
-| `tests/vault_example_en/.claude/commands/lint.md` | 3588 | `abf214d1175031394f91a7f0081a774b4a21b2097d99eaaeb8b18b46be45634a` |
+| `tests/vault_example_en/.claude/commands/lint.md` | 4076 | `002baffc74cac541b10f2e6d86a405fd686ced4bf2f954f04375de7d2e95badd` |
 | `tests/vault_example_en/.claude/commands/query.md` | 1604 | `9875fd63998433b754ea50bb1fff5dc3932dbe2724900b1b5419d8068fcfe1b8` |
 | `tests/vault_example_en/.second-brain.json` | 15 | `cba21574b04097a326513516b95c4d5f1e74ed963aa2bdf3de6145602d495d8e` |
-| `tests/vault_example_en/CLAUDE.md` | 8496 | `10f8bb2c12e4b1173c264f68325ec69d94f55d20f4ab49accbcd11303386045b` |
+| `tests/vault_example_en/CLAUDE.md` | 9166 | `ef4d734261dc1d4c9232a9774726b4eaeb77a3d174b4d57a5299c5883d369725` |
 | `tests/vault_example_en/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `tests/vault_example_en/raw/.hashes.json` | 238 | `6d865a6f4c8eb3f61905309fec69e0c659fe3b1b0b8403368d2ce57b6c5976de` |
 | `tests/vault_example_en/raw/2026-09-01-example-article-spaced-repetition.md` | 950 | `a1352ec640bdaddfd34333288f4945df73a0e47e4ab175b0ccba236896c0cdba` |
 | `tests/vault_example_en/raw/2026-09-02-example-team-notes.md` | 563 | `8203a77845519c7428408946f2bea2cdb1f678b8c1ecd032df42bf489a802a77` |
-| `tests/vault_example_en/scripts/lint.py` | 23308 | `6fc98cea8eadb805d478bb653df38400005aaebd7ba2a5965460a56b510f9f75` |
+| `tests/vault_example_en/scripts/lint.py` | 27413 | `709e3b59b0bbfc042ff81b2ac90b355f5e3bdad09a46f45874a82eada7dd1c11` |
 | `tests/vault_example_en/scripts/log.py` | 6152 | `ba0d2f9869dde7c2d828e8fd68a317523854124b0e12855f50f76aa95a42036e` |
 | `tests/vault_example_en/wiki/concepts/spaced-repetition.md` | 1347 | `a792a7b7d5cfe17476b5e6b8e9c477626a32138e6ba29082f24ee78852880721` |
 | `tests/vault_example_en/wiki/entities/example-team.md` | 933 | `551720d595bb637ab52458a507293bd1d63466bf5e0e228530526a60246c81de` |
@@ -445,7 +445,7 @@ One way to see it: Obsidian is the IDE, the LLM is the programmer, and the wiki 
 ### What this kit adds
 
 - Required YAML frontmatter (type, category from a closed list, sources, date, confidence, expiry).
-- `scripts/lint.py`: the programmatic part of LINT, with a GREEN/RED result.
+- `scripts/lint.py`: the programmatic part of LINT, with a GREEN/RED result, plus warnings that do not change it (sources not yet ingested, a missing skeptical pass or closing confidence, high confidence with a single source, names off the convention).
 - `scripts/log.py`: an append-only log and a sha256 record of every source in `raw/` (to detect whether anyone modified it).
 - The **MAESTRO rules** (their own section below), kept apart from what is Karpathy's.
 - `/consolidate [page or topic]`: re-reads the sources of the oldest pages, checks every claim and proposes corrections as a diff (weekly or monthly; not one of Karpathy's operations).
@@ -709,7 +709,7 @@ Una forma de verlo: Obsidian es el IDE, el LLM es el programador y la wiki es el
 ### Lo que añade este kit
 
 - Frontmatter YAML obligatorio (tipo, categoría de lista cerrada, fuentes, fecha, confianza, caducidad).
-- `scripts/lint.py`: la parte programática del LINT, con resultado VERDE/ROJO.
+- `scripts/lint.py`: la parte programática del LINT, con resultado VERDE/ROJO, más avisos que no cambian el resultado (fuentes sin ingerir, paso escéptico o confianza final que faltan, confianza alta con una sola fuente, nombres fuera de norma).
 - `scripts/log.py`: log append-only y registro sha256 de cada fuente de `raw/` (para detectar si alguien la modificó).
 - Las **Reglas MAESTRO** (sección propia más abajo), separadas de lo que es de Karpathy.
 - `/consolidar [página o tema]`: relee las fuentes de las páginas más antiguas, contrasta cada afirmación y propone correcciones como diff (semanal o mensual; no es una operación de Karpathy).
@@ -1058,6 +1058,11 @@ Lo que se aprendió usando el kit a diario. No son reglas del vault (esas viven 
 7. **Un error que se repite se vuelve regla, y la regla nace con su chequeo** (regla MAESTRO 9).
 8. **Cierra cada sesión.** Antes de terminar: que actualice lo que cambió, registre en el log y te deje un prompt para retomar en una ventana nueva. La siguiente sesión arranca sin depender de la memoria.
 9. **Ubica cada operación en la matriz de decisiones** antes de automatizarla (ver `derechos-de-decision.md`).
+10. **El script propone, tú decides, el script aplica.** Un script que escribe corre primero en ensayo y enseña qué cambiaría; solo escribe con una opción explícita (p. ej. `--ejecutar`) y deja copia de lo que toca.
+11. **Coteja primero la identidad de la fuente, después la cifra.** Antes de comprobar un número, comprueba que el documento es el que dice ser (título y autor, o DOI). Una cifra exacta tomada del documento equivocado pasa cualquier revisión.
+12. **Los conteos se recuentan en disco.** Cuántas páginas, fuentes o pendientes hay se mide con un comando en el momento; no se toma de la memoria, del chat ni de un documento que lo decía ayer.
+13. **Una corrección deja rastro.** Cuando una cifra de la wiki no coincide con su fuente, se anota qué decía y qué dice la fuente (sección «Divergencias»); no se sobrescribe en silencio.
+14. **Las decisiones largas se contestan con opción múltiple.** Para validar una tabla larga: la tabla completa y pocas preguntas con opciones a/b/c, donde «a» deja todo como está. Un «ok» significa todo «a».
 ```
 
 ### docs/lessons.md
@@ -1076,6 +1081,11 @@ What daily use of the kit taught. These are not vault rules (those live in `CLAU
 7. **A repeated mistake becomes a rule, and the rule is born with its check** (MAESTRO rule 9).
 8. **Close every session.** Before stopping: have it update what changed, record it in the log and leave you a prompt to resume in a new window. The next session starts without relying on memory.
 9. **Place each operation on the decision matrix** before automating it (see `decision-rights.md`).
+10. **The script proposes, you decide, the script applies.** A script that writes runs as a dry run first and shows what would change; it only writes with an explicit option (e.g. `--execute`) and keeps a copy of what it touches.
+11. **Check the identity of the source first, then the figure.** Before checking a number, check that the document is the one it claims to be (title and author, or DOI). An exact figure taken from the wrong document passes any review.
+12. **Counts are recounted on disk.** How many pages, sources or pending items there are is measured with a command at that moment; it is not taken from memory, from the chat or from a document that said so yesterday.
+13. **A correction leaves a trail.** When a figure in the wiki does not match its source, write down what it said and what the source says (a "Divergences" section); do not overwrite it silently.
+14. **Long decisions are answered with multiple choice.** To validate a long table: the full table and a few questions with a/b/c options, where "a" leaves everything as it is. An "ok" means all "a".
 ```
 
 ### empaquetar.py
@@ -1430,6 +1440,7 @@ Per page, list what you find (or "nothing to correct"):
 ## 3. Propose corrections
 
 - Each correction goes as a **diff**, with the `(raw/...)` citation that justifies it. If the content changes, also update `date` and, if it applies, `confidence` and `expires`.
+- **Leave a trail of what changes**: every corrected figure or claim adds a line to the page's `## Divergences` section (before the confidence line): `- YYYY-MM-DD: it said "X"; the source says "Y" (raw/...)`. The line goes in the same diff.
 - **Apply nothing without the user's OK.** Apply only what was approved.
 
 ## 4. Lint
@@ -1578,6 +1589,7 @@ For each failure: explain what it means on that page and **propose the fix as a 
 
 The **warnings** (`raw_unhashed`) point to sources in `raw/` that have not been ingested yet: list them as candidates for `/ingest`.
 The `command_without_quadrant` warning flags a command in `.claude/commands/` without its `Quadrant:` line (MAESTRO rule 11): propose adding it as a diff.
+The shape warnings are fixed like any failure, with a diff and an OK: `no_skeptical_pass` (add the section to the source page), `no_closing_confidence` (add the last line `**Confidence:** X — reason`), `high_confidence_single_source` (lower the confidence, add a second source or write down the refutation attempt) and `name_not_kebab` (propose the right name; renaming a page is the user's decision, and its links must be updated). `raw_undated`: ask the user to rename the source **before** ingesting it; you do not touch `raw/`.
 The `wiki_larger_than_raw` warning (only with ≥ 100 KB in `raw/`) flags a wiki that weighs more than its sources: find the pages that copy their source and propose summarizing them.
 
 ## 3. Judgment review (not programmatic)
@@ -1587,7 +1599,7 @@ Review and report, with a concrete proposal for each finding:
 - **Contradictions** between pages (the same claim with different data): quote them side by side with their sources.
 - **Stale claims**: pages with an old `date` on fast-moving topics, or with an `expires` date coming up.
 - **Gaps**: `[[pending:x]]` links that could already be promoted (find them with `grep -rn "pending:" wiki/`); concepts or entities mentioned in several pages without a page of their own.
-- **Rules without an automatic check**: a "Skeptical pass" section in every source page; a `raw/` citation on each claim; a closing confidence line; claims > 0.7 without a refutation attempt; the `YYYY-MM-DD-` prefix in `raw/`; kebab-case names without accents.
+- **Rules without an automatic check**: a `raw/` citation on each claim; on pages with the `high_confidence_single_source` warning, whether the refutation attempt or the primary source is on record (MAESTRO rule 4).
 
 ## 4. Log
 
@@ -1747,6 +1759,8 @@ The last line of each page states the confidence and its reason:
 
 Never edit an existing page without first showing the change as a **diff** and getting the user's OK.
 
+If you correct a figure or a claim that did not match its source, do not overwrite it silently: leave the trail in a `## Divergences` section of the page (before the confidence line), one line per correction: `- YYYY-MM-DD: it said "X"; the source says "Y" (raw/...)`.
+
 ## MAESTRO rules
 
 The user's own rules, added to Karpathy's pattern. They always apply.
@@ -1781,7 +1795,12 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 | Append-only log | `scripts/log.py` (only appends) |
 | Quadrant declared in every command (rule 11) | `scripts/lint.py` → warning `command_without_quadrant` |
 | The wiki distills, does not copy (with ≥ 100 KB in raw/) | `scripts/lint.py` → warning `wiki_larger_than_raw` |
-| Skeptical pass, citations, closing confidence, date prefix in raw/, kebab-case, contradictions, pending links | judgment review by `/lint` |
+| Skeptical pass in source pages | `scripts/lint.py` → warning `no_skeptical_pass` |
+| Closing confidence on every page (rule 3) | `scripts/lint.py` → warning `no_closing_confidence` |
+| Confidence > 0.7 with a single source (rule 4) | `scripts/lint.py` → warning `high_confidence_single_source` |
+| Kebab-case names without accents (rule 7) | `scripts/lint.py` → warning `name_not_kebab` |
+| Date prefix in raw/ | `scripts/lint.py` → warning `raw_undated` |
+| Citations, contradictions, pending links | judgment review by `/lint` |
 ````
 
 ### plantilla-en/raw/.gitkeep
@@ -1871,6 +1890,7 @@ Por página, lista lo que encuentres (o «nada que corregir»):
 ## 3. Proponer correcciones
 
 - Cada corrección va como **diff**, con la cita `(raw/...)` que la justifica. Si cambia el contenido, actualiza también `fecha` y, si aplica, `confianza` y `caducidad`.
+- **Deja el rastro de lo que cambia**: cada cifra o afirmación corregida añade un renglón a la sección `## Divergencias` de la página (antes de la línea de confianza): `- AAAA-MM-DD: decía «X»; la fuente dice «Y» (raw/...)`. El renglón va en el mismo diff.
 - **No apliques nada sin el OK del usuario.** Aplica solo lo aprobado.
 
 ## 4. Lint
@@ -2019,6 +2039,7 @@ Para cada fallo: explica qué significa en esa página y **propón el arreglo co
 
 Los **avisos** (`raw_sin_hash`) indican fuentes en `raw/` que aún no se han ingerido: lístalas como candidatas a `/ingest`.
 El aviso `comando_sin_cuadrante` señala un comando de `.claude/commands/` sin su línea `Cuadrante:` (regla MAESTRO 11): propón añadirla como diff.
+Los avisos de forma se arreglan como cualquier fallo, con diff y OK: `sin_paso_esceptico` (añadir la sección a la página de fuente), `sin_confianza_final` (añadir la última línea `**Confianza:** X — motivo`), `confianza_alta_fuente_unica` (bajar la confianza, sumar una segunda fuente o dejar escrito el intento de refutación) y `nombre_no_kebab` (proponer el nombre correcto; renombrar una página es decisión del usuario, y hay que actualizar sus enlaces). `raw_sin_fecha`: pide al usuario que renombre la fuente **antes** de ingerirla; tú no tocas `raw/`.
 El aviso `wiki_mayor_que_raw` (solo con ≥ 100 KB en `raw/`) señala una wiki que pesa más que sus fuentes: busca las páginas que copian la fuente y propón resumirlas.
 
 ## 3. Revisión a juicio (no programática)
@@ -2028,7 +2049,7 @@ Revisa y reporta, con propuesta concreta para cada hallazgo:
 - **Contradicciones** entre páginas (misma afirmación con datos distintos): cítalas lado a lado con sus fuentes.
 - **Afirmaciones caducas**: páginas con `fecha` antigua en temas que cambian rápido, o con `caducidad` próxima.
 - **Huecos**: `[[pendiente:x]]` que ya podrían promoverse (búscalos con `grep -rn "pendiente:" wiki/`); conceptos o entidades mencionados en varias páginas sin página propia.
-- **Reglas sin chequeo automático**: sección «Paso escéptico» en cada página de fuente; cita `raw/` en las afirmaciones; línea final de confianza; claims > 0.7 sin intento de refutación; prefijo `AAAA-MM-DD-` en `raw/`; nombres kebab-case sin acentos.
+- **Reglas sin chequeo automático**: cita `raw/` en las afirmaciones; en las páginas con el aviso `confianza_alta_fuente_unica`, si consta el intento de refutación o la fuente primaria (regla MAESTRO 4).
 
 ## 4. Registrar
 
@@ -2188,6 +2209,8 @@ La última línea de cada página declara la confianza y su motivo:
 
 Nunca edites una página existente sin antes mostrar el cambio como **diff** y recibir el OK del usuario.
 
+Si corriges una cifra o una afirmación que no coincidía con su fuente, no la sobrescribas en silencio: deja el rastro en una sección `## Divergencias` de la página (antes de la línea de confianza), un renglón por corrección: `- AAAA-MM-DD: decía «X»; la fuente dice «Y» (raw/...)`.
+
 ## Reglas MAESTRO
 
 Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre.
@@ -2222,7 +2245,12 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 | Log append-only | `scripts/log.py` (solo añade) |
 | Cuadrante declarado en cada comando (regla 11) | `scripts/lint.py` → aviso `comando_sin_cuadrante` |
 | La wiki destila, no copia (con ≥ 100 KB en raw/) | `scripts/lint.py` → aviso `wiki_mayor_que_raw` |
-| Paso escéptico, citas, confianza al final, prefijo de fecha en raw/, kebab-case, contradicciones, pendientes | revisión a juicio de `/lint` |
+| Paso escéptico en las páginas de fuente | `scripts/lint.py` → aviso `sin_paso_esceptico` |
+| Confianza al final de cada página (regla 3) | `scripts/lint.py` → aviso `sin_confianza_final` |
+| Confianza > 0.7 con una sola fuente (regla 4) | `scripts/lint.py` → aviso `confianza_alta_fuente_unica` |
+| Nombres kebab-case sin acentos (regla 7) | `scripts/lint.py` → aviso `nombre_no_kebab` |
+| Prefijo de fecha en raw/ | `scripts/lint.py` → aviso `raw_sin_fecha` |
+| Citas, contradicciones, pendientes | revisión a juicio de `/lint` |
 ````
 
 ### plantilla/raw/.gitkeep
@@ -2277,8 +2305,9 @@ Formato de cada línea: `AAAA-MM-DD | OP | descripción`
 ```python
 #!/usr/bin/env python3
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
-caducidad, índice, integridad de raw/, cuadrante declarado en cada comando y
-tamaño de la wiki frente a sus fuentes.
+caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
+tamaño de la wiki frente a sus fuentes y forma de las páginas (paso escéptico,
+confianza al final, nombres).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -2324,6 +2353,9 @@ UMBRAL_TAMANO_WIKI = 1.0
 # Con menos de ~100 KB de fuentes la razón no informa: las páginas de concepto y
 # entidad agregan varias fuentes, así que una wiki pequeña suele pesar más que raw/.
 MINIMO_RAW_KB = 100
+# Regla MAESTRO 4: por encima de esta confianza, una página con una sola fuente
+# debe dejar constancia del intento de refutarla o de hallar la fuente primaria.
+CONFIANZA_ALTA = 0.7
 # -----------------------------------------------------------------------------
 
 IDIOMAS = ("es", "en")
@@ -2343,6 +2375,9 @@ IDS_EN = {
     "raw_modificado": "raw_modified", "raw_desaparecido": "raw_missing",
     "fuente_inexistente": "missing_source", "raw_sin_hash": "raw_unhashed",
     "comando_sin_cuadrante": "command_without_quadrant", "wiki_mayor_que_raw": "wiki_larger_than_raw",
+    "sin_paso_esceptico": "no_skeptical_pass", "sin_confianza_final": "no_closing_confidence",
+    "confianza_alta_fuente_unica": "high_confidence_single_source",
+    "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -2382,6 +2417,14 @@ TEXTOS = {
                          "(regla MAESTRO 11)",
         "wiki_mayor_que_raw": "la wiki pesa {wiki:.1f} KB y sus fuentes {raw:.1f} KB ({ratio:.2f}×): "
                               "una wiki debería destilar, no copiar; revisa páginas que repiten la fuente",
+        "tipo_fuente": "fuente", "seccion_esceptica": "Paso escéptico", "prefijo_confianza": "**Confianza:**",
+        "sin_paso_esceptico": "página de fuente sin la sección «## Paso escéptico»",
+        "sin_confianza_final": "la última línea no declara la confianza («**Confianza:** X — motivo»)",
+        "confianza_alta_fuente_unica": "confianza {valor} con una sola fuente: por encima de {umbral} debe constar "
+                                       "el intento de refutarla o la fuente primaria (regla MAESTRO 4)",
+        "nombre_no_kebab": "el nombre no es kebab-case sin acentos (minúsculas, números y guiones)",
+        "raw_sin_fecha": "el nombre no empieza por la fecha de entrada AAAA-MM-DD-; lo renombra el usuario, "
+                         "antes de ingerirla",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -2419,6 +2462,14 @@ TEXTOS = {
                          "(MAESTRO rule 11)",
         "wiki_mayor_que_raw": "the wiki weighs {wiki:.1f} KB and its sources {raw:.1f} KB ({ratio:.2f}×): "
                               "a wiki should distill, not copy; review pages that repeat their source",
+        "tipo_fuente": "source", "seccion_esceptica": "Skeptical pass", "prefijo_confianza": "**Confidence:**",
+        "sin_paso_esceptico": "source page without the \"## Skeptical pass\" section",
+        "sin_confianza_final": "the last line does not state the confidence (\"**Confidence:** X — reason\")",
+        "confianza_alta_fuente_unica": "confidence {valor} with a single source: above {umbral} the attempt to "
+                                       "refute it or the primary source must be on record (MAESTRO rule 4)",
+        "nombre_no_kebab": "the name is not kebab-case without accents (lowercase, digits and hyphens)",
+        "raw_sin_fecha": "the name does not start with the entry date YYYY-MM-DD-; the user renames it, "
+                         "before ingesting it",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -2434,6 +2485,8 @@ RE_CODIGO = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.S)
 # Se aceptan las dos formas en cualquier idioma: una página copiada de un vault
 # del otro idioma no debe llenarse de enlaces rotos falsos.
 PREFIJOS_PENDIENTE = ("pendiente:", "pending:")
+RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
 
 
 class ErrorLint(Exception):
@@ -2518,17 +2571,19 @@ def una_linea(texto) -> str:
     return " ".join(str(texto).split())
 
 
-def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma: str) -> None:
-    """Chequeos que dependen del frontmatter de una página, con los campos del idioma del vault."""
+def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma: str):
+    """Chequeos que dependen del frontmatter de una página, con los campos del idioma del vault.
+
+    Devuelve el frontmatter como dict, o None si no se pudo leer."""
     T = TEXTOS[idioma]
     try:
         meta = yaml.safe_load(bloque)
     except Exception as e:  # yaml.YAMLError, o ValueError por fechas imposibles
         fallo("frontmatter", rel, T["yaml_invalido"].format(e=una_linea(e)))
-        return
+        return None
     if not isinstance(meta, dict):
         fallo("frontmatter", rel, T["no_es_mapa"])
-        return
+        return None
 
     obligatorios = CAMPOS_OBLIGATORIOS[idioma]
     _, c_tipo, c_categoria, c_fuentes, c_fecha, c_confianza, c_caducidad = obligatorios
@@ -2569,6 +2624,29 @@ def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma
             for fuente in sorted({f.strip() for f in fuentes if isinstance(f, str)}):
                 if fuente.startswith("raw/") and not (vault / fuente).exists():
                     fallo("fuente_inexistente", rel, T["fuente_inexistente"].format(fuente=fuente))
+    return meta
+
+
+def avisos_de_forma(meta: dict, cuerpo: str, nombre: str, rel: str, idioma: str) -> list:
+    """Reglas de forma de una página que antes se revisaban a juicio. Son avisos: no cambian el resultado."""
+    T = TEXTOS[idioma]
+    _, c_tipo, _, c_fuentes, _, c_confianza, _ = CAMPOS_OBLIGATORIOS[idioma]
+    tipos = []
+    lineas = [linea.strip() for linea in RE_CODIGO.sub("", cuerpo).splitlines() if linea.strip()]
+    if meta.get(c_tipo) == T["tipo_fuente"]:
+        titulo = T["seccion_esceptica"].casefold()
+        if not any(l.startswith("##") and l.lstrip("#").strip().casefold() == titulo for l in lineas):
+            tipos.append(("sin_paso_esceptico", T["sin_paso_esceptico"]))
+    if not lineas or not lineas[-1].startswith(T["prefijo_confianza"]):
+        tipos.append(("sin_confianza_final", T["sin_confianza_final"]))
+    confianza, fuentes = meta.get(c_confianza), meta.get(c_fuentes)
+    if (isinstance(confianza, (int, float)) and not isinstance(confianza, bool) and confianza > CONFIANZA_ALTA
+            and isinstance(fuentes, list) and len(set(map(str, fuentes))) == 1):
+        tipos.append(("confianza_alta_fuente_unica",
+                      T["confianza_alta_fuente_unica"].format(valor=confianza, umbral=CONFIANZA_ALTA)))
+    if not RE_KEBAB.fullmatch(nombre):
+        tipos.append(("nombre_no_kebab", T["nombre_no_kebab"]))
+    return [{"tipo": tipo, "archivo": rel, "detalle": detalle} for tipo, detalle in tipos]
 
 
 def comandos_sin_cuadrante(vault: Path, idioma: str) -> list:
@@ -2605,7 +2683,7 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallos.append({"tipo": tipo, "archivo": archivo, "detalle": detalle})
 
     # 1) Páginas: todo .md de wiki/ salvo wiki/index.md y wiki/log.md.
-    paginas, salientes = {}, {}
+    paginas, salientes, forma = {}, {}, []
     tam_wiki = 0
     for ruta in sorted(wiki.rglob("*.md")):
         rel_wiki = ruta.relative_to(wiki)
@@ -2620,7 +2698,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallo("frontmatter", rel, T["sin_frontmatter"])
         else:
             enlaces |= destinos(bloque)  # los enlaces del frontmatter también cuentan
-            revisar_meta(bloque, rel, vault, hoy, fallo, idioma)
+            meta = revisar_meta(bloque, rel, vault, hoy, fallo, idioma)
+            if meta is not None:
+                forma += avisos_de_forma(meta, cuerpo, ruta.stem, rel, idioma)
         paginas[ruta.stem] = rel
         salientes[ruta.stem] = enlaces - {ruta.stem}
 
@@ -2678,6 +2758,8 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
                 rel = ruta.relative_to(vault).as_posix()
                 if rel not in hashes:
                     avisos.append({"tipo": "raw_sin_hash", "archivo": rel, "detalle": T["raw_sin_hash"]})
+                if not RE_PREFIJO_FECHA.match(ruta.name):
+                    forma.append({"tipo": "raw_sin_fecha", "archivo": rel, "detalle": T["raw_sin_fecha"]})
 
     # 5) Tamaño: es aviso, no cambia el resultado.
     if tam_raw >= MINIMO_RAW_KB * 1024 and tam_wiki / tam_raw > UMBRAL_TAMANO_WIKI:
@@ -2687,6 +2769,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 6) Cuadrante declarado en cada comando: es aviso, no cambia el resultado.
     avisos += comandos_sin_cuadrante(vault, idioma)
+
+    # 7) Forma de las páginas y nombres: son avisos, no cambian el resultado.
+    avisos += forma
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:
@@ -3152,7 +3237,12 @@ def escribir(vault: Path, rel: str, cuerpo: str, meta=None, **cambios) -> None:
     lineas = [f"{clave}: {valor}" for clave, valor in datos.items() if valor is not None]
     ruta = vault / rel
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text("---\n" + "\n".join(lineas) + "\n---\n\n" + cuerpo, encoding="utf-8")
+    en = "type" in datos
+    esceptico = ("\n## Skeptical pass\n\n- **Verified**: none detected.\n" if datos.get("type") == "source"
+                 else "\n## Paso escéptico\n\n- **Verificado**: ninguno detectado.\n" if datos.get("tipo") == "fuente"
+                 else "")
+    cierre = "\n**Confidence:** 0.5 — test.\n" if en else "\n**Confianza:** 0.5 — prueba.\n"
+    ruta.write_text("---\n" + "\n".join(lineas) + "\n---\n\n" + cuerpo + esceptico + cierre, encoding="utf-8")
 
 
 def indice(vault: Path, *nombres: str) -> None:
@@ -3399,6 +3489,27 @@ def test_en_aviso_wiki_larger_than_raw(vault_en):
 
 
 # --- vault de ejemplo en inglés -----------------------------------------------------------
+
+def test_en_avisos_de_forma(vault_en):
+    """Los cinco avisos de forma, con sus ids en inglés; no cambian el veredicto."""
+    fuente = vault_en / "wiki/sources/beta.md"
+    fuente.write_text(fuente.read_text(encoding="utf-8").split("\n## Skeptical pass")[0], encoding="utf-8")
+    escribir(vault_en, "wiki/concepts/alpha.md", "# Alpha\n\nSee [[beta]].\n", confidence="0.9")
+    (vault_en / "raw/article.md").write_text("x\n", encoding="utf-8")
+    escribir(vault_en, "wiki/concepts/Gamma_Page.md", "# Gamma\n\nSee [[alpha]].\n")
+    escribir(vault_en, "wiki/concepts/alpha.md", "# Alpha\n\nSee [[beta]] and [[Gamma_Page]].\n", confidence="0.9")
+    indice(vault_en, "alpha", "beta", "Gamma_Page")
+    codigo, datos = lint(vault_en)
+    assert (codigo, datos["status"], datos["failures"]) == (0, "GREEN", [])
+    assert sorted((a["type"], a["file"]) for a in datos["warnings"]) == [
+        ("high_confidence_single_source", "wiki/concepts/alpha.md"),
+        ("name_not_kebab", "wiki/concepts/Gamma_Page.md"),
+        ("no_closing_confidence", "wiki/sources/beta.md"),
+        ("no_skeptical_pass", "wiki/sources/beta.md"),
+        ("raw_undated", "raw/article.md"),
+        ("raw_unhashed", "raw/article.md"),
+    ]
+
 
 def test_vault_example_en_verde():
     r = correr(LINT, EJEMPLO_EN, "--hoy", HOY)
@@ -3698,7 +3809,7 @@ def test_vault_nuevo_trae_consolidar_con_su_cuadrante(tmp_path, lang, comando):
 
 ### tests/test_lint.py
 
-```python
+````python
 """Pruebas de scripts/lint.py: un caso por tipo de fallo, formatos de enlace,
 salida JSON/texto, exit codes y el vault de ejemplo."""
 import json
@@ -3736,7 +3847,13 @@ def escribir(vault: Path, rel: str, cuerpo: str, **cambios) -> None:
     lineas = [f"{clave}: {valor}" for clave, valor in meta.items() if valor is not None]
     ruta = vault / rel
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text("---\n" + "\n".join(lineas) + "\n---\n\n" + cuerpo, encoding="utf-8")
+    ruta.write_text("---\n" + "\n".join(lineas) + "\n---\n\n" + cuerpo + cierre(meta), encoding="utf-8")
+
+
+def cierre(meta: dict) -> str:
+    """Lo que pide la forma de una página: paso escéptico en las de fuente y confianza al final."""
+    esceptico = "\n## Paso escéptico\n\n- **Verificado**: ninguno detectado.\n" if meta.get("tipo") == "fuente" else ""
+    return esceptico + "\n**Confianza:** 0.5 — prueba.\n"
 
 
 def indice(vault: Path, *nombres: str) -> None:
@@ -4049,6 +4166,58 @@ def test_index_y_log_no_cuentan_para_el_tamano(vault):
     assert avisos_wiki(datos) == []
 
 
+# --- Avisos de forma (no cambian el resultado) ------------------------------------------------
+
+def avisos_de(datos, archivo) -> list:
+    return sorted(a["tipo"] for a in datos["avisos"] if a["archivo"] == archivo)
+
+
+def test_fuente_sin_paso_esceptico_y_sin_confianza_final(vault):
+    fuente = vault / "wiki/fuentes/beta.md"
+    texto = fuente.read_text(encoding="utf-8")
+    fuente.write_text(texto.split("\n## Paso escéptico")[0], encoding="utf-8")
+    codigo, datos = lint(vault)
+    assert (codigo, datos["estado"], datos["fallos"]) == (0, "VERDE", [])
+    assert avisos_de(datos, "wiki/fuentes/beta.md") == ["sin_confianza_final", "sin_paso_esceptico"]
+    assert avisos_de(datos, "wiki/conceptos/alfa.md") == []
+
+
+def test_paso_esceptico_dentro_de_codigo_no_cuenta(vault):
+    cambiar(vault / "wiki/fuentes/beta.md", "\n## Paso escéptico\n", "\n```\n## Paso escéptico\n```\n")
+    assert avisos_de(lint(vault)[1], "wiki/fuentes/beta.md") == ["sin_paso_esceptico"]
+
+
+@pytest.mark.parametrize("confianza, fuentes, esperado", [
+    ("0.8", f'\n  - "{RAW}"', ["confianza_alta_fuente_unica"]),
+    ("0.7", f'\n  - "{RAW}"', []),
+    ("0.8", f'\n  - "{RAW}"\n  - "raw/2026-01-02-otra.md"', []),
+])
+def test_confianza_alta_con_fuente_unica(vault, confianza, fuentes, esperado):
+    (vault / "raw/2026-01-02-otra.md").write_text("otra\n", encoding="utf-8")
+    assert correr(KIT / "scripts/log.py", vault, "INGEST", "otra", "--raw", "raw/2026-01-02-otra.md").returncode == 0
+    escribir(vault, "wiki/conceptos/alfa.md", "# Alfa\n\nVer [[beta]].\n", confianza=confianza, fuentes=fuentes)
+    codigo, datos = lint(vault)
+    assert codigo == 0
+    assert avisos_de(datos, "wiki/conceptos/alfa.md") == esperado
+
+
+@pytest.mark.parametrize("nombre", ["Repaso_Espaciado", "repaso-espaciádo", "repaso espaciado"])
+def test_nombre_no_kebab(vault, nombre):
+    escribir(vault, f"wiki/conceptos/{nombre}.md", "# Gamma\n\nVer [[alfa]].\n")
+    escribir(vault, "wiki/conceptos/alfa.md", f"# Alfa\n\nVer [[beta]] y [[{nombre}]].\n")
+    indice(vault, "alfa", "beta", nombre)
+    codigo, datos = lint(vault)
+    assert (codigo, datos["fallos"]) == (0, [])
+    assert avisos_de(datos, f"wiki/conceptos/{nombre}.md") == ["nombre_no_kebab"]
+
+
+def test_raw_sin_prefijo_de_fecha(vault):
+    (vault / "raw/articulo.md").write_text("x\n", encoding="utf-8")
+    codigo, datos = lint(vault)
+    assert codigo == 0
+    assert avisos_de(datos, "raw/articulo.md") == ["raw_sin_fecha", "raw_sin_hash"]
+
+
 # --- Salida y exit codes --------------------------------------------------------------------
 
 def test_json_valido_y_estructura(vault):
@@ -4121,7 +4290,7 @@ def test_vault_ejemplo_con_sus_3_defectos(tmp_path):
         "huerfana": "wiki/entidades/equipo-ejemplo.md",
         "caducada": "wiki/fuentes/articulo-repaso-espaciado.md",
     }
-```
+````
 
 ### tests/test_log.py
 
@@ -4267,6 +4436,7 @@ Por página, lista lo que encuentres (o «nada que corregir»):
 ## 3. Proponer correcciones
 
 - Cada corrección va como **diff**, con la cita `(raw/...)` que la justifica. Si cambia el contenido, actualiza también `fecha` y, si aplica, `confianza` y `caducidad`.
+- **Deja el rastro de lo que cambia**: cada cifra o afirmación corregida añade un renglón a la sección `## Divergencias` de la página (antes de la línea de confianza): `- AAAA-MM-DD: decía «X»; la fuente dice «Y» (raw/...)`. El renglón va en el mismo diff.
 - **No apliques nada sin el OK del usuario.** Aplica solo lo aprobado.
 
 ## 4. Lint
@@ -4415,6 +4585,7 @@ Para cada fallo: explica qué significa en esa página y **propón el arreglo co
 
 Los **avisos** (`raw_sin_hash`) indican fuentes en `raw/` que aún no se han ingerido: lístalas como candidatas a `/ingest`.
 El aviso `comando_sin_cuadrante` señala un comando de `.claude/commands/` sin su línea `Cuadrante:` (regla MAESTRO 11): propón añadirla como diff.
+Los avisos de forma se arreglan como cualquier fallo, con diff y OK: `sin_paso_esceptico` (añadir la sección a la página de fuente), `sin_confianza_final` (añadir la última línea `**Confianza:** X — motivo`), `confianza_alta_fuente_unica` (bajar la confianza, sumar una segunda fuente o dejar escrito el intento de refutación) y `nombre_no_kebab` (proponer el nombre correcto; renombrar una página es decisión del usuario, y hay que actualizar sus enlaces). `raw_sin_fecha`: pide al usuario que renombre la fuente **antes** de ingerirla; tú no tocas `raw/`.
 El aviso `wiki_mayor_que_raw` (solo con ≥ 100 KB en `raw/`) señala una wiki que pesa más que sus fuentes: busca las páginas que copian la fuente y propón resumirlas.
 
 ## 3. Revisión a juicio (no programática)
@@ -4424,7 +4595,7 @@ Revisa y reporta, con propuesta concreta para cada hallazgo:
 - **Contradicciones** entre páginas (misma afirmación con datos distintos): cítalas lado a lado con sus fuentes.
 - **Afirmaciones caducas**: páginas con `fecha` antigua en temas que cambian rápido, o con `caducidad` próxima.
 - **Huecos**: `[[pendiente:x]]` que ya podrían promoverse (búscalos con `grep -rn "pendiente:" wiki/`); conceptos o entidades mencionados en varias páginas sin página propia.
-- **Reglas sin chequeo automático**: sección «Paso escéptico» en cada página de fuente; cita `raw/` en las afirmaciones; línea final de confianza; claims > 0.7 sin intento de refutación; prefijo `AAAA-MM-DD-` en `raw/`; nombres kebab-case sin acentos.
+- **Reglas sin chequeo automático**: cita `raw/` en las afirmaciones; en las páginas con el aviso `confianza_alta_fuente_unica`, si consta el intento de refutación o la fuente primaria (regla MAESTRO 4).
 
 ## 4. Registrar
 
@@ -4590,6 +4761,8 @@ La última línea de cada página declara la confianza y su motivo:
 
 Nunca edites una página existente sin antes mostrar el cambio como **diff** y recibir el OK del usuario.
 
+Si corriges una cifra o una afirmación que no coincidía con su fuente, no la sobrescribas en silencio: deja el rastro en una sección `## Divergencias` de la página (antes de la línea de confianza), un renglón por corrección: `- AAAA-MM-DD: decía «X»; la fuente dice «Y» (raw/...)`.
+
 ## Reglas MAESTRO
 
 Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre.
@@ -4624,7 +4797,12 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 | Log append-only | `scripts/log.py` (solo añade) |
 | Cuadrante declarado en cada comando (regla 11) | `scripts/lint.py` → aviso `comando_sin_cuadrante` |
 | La wiki destila, no copia (con ≥ 100 KB en raw/) | `scripts/lint.py` → aviso `wiki_mayor_que_raw` |
-| Paso escéptico, citas, confianza al final, prefijo de fecha en raw/, kebab-case, contradicciones, pendientes | revisión a juicio de `/lint` |
+| Paso escéptico en las páginas de fuente | `scripts/lint.py` → aviso `sin_paso_esceptico` |
+| Confianza al final de cada página (regla 3) | `scripts/lint.py` → aviso `sin_confianza_final` |
+| Confianza > 0.7 con una sola fuente (regla 4) | `scripts/lint.py` → aviso `confianza_alta_fuente_unica` |
+| Nombres kebab-case sin acentos (regla 7) | `scripts/lint.py` → aviso `nombre_no_kebab` |
+| Prefijo de fecha en raw/ | `scripts/lint.py` → aviso `raw_sin_fecha` |
+| Citas, contradicciones, pendientes | revisión a juicio de `/lint` |
 ````
 
 ### tests/vault_ejemplo/raw/.gitkeep
@@ -4689,8 +4867,9 @@ Fecha de la reunión: 2026-09-02.
 ```python
 #!/usr/bin/env python3
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
-caducidad, índice, integridad de raw/, cuadrante declarado en cada comando y
-tamaño de la wiki frente a sus fuentes.
+caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
+tamaño de la wiki frente a sus fuentes y forma de las páginas (paso escéptico,
+confianza al final, nombres).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -4736,6 +4915,9 @@ UMBRAL_TAMANO_WIKI = 1.0
 # Con menos de ~100 KB de fuentes la razón no informa: las páginas de concepto y
 # entidad agregan varias fuentes, así que una wiki pequeña suele pesar más que raw/.
 MINIMO_RAW_KB = 100
+# Regla MAESTRO 4: por encima de esta confianza, una página con una sola fuente
+# debe dejar constancia del intento de refutarla o de hallar la fuente primaria.
+CONFIANZA_ALTA = 0.7
 # -----------------------------------------------------------------------------
 
 IDIOMAS = ("es", "en")
@@ -4755,6 +4937,9 @@ IDS_EN = {
     "raw_modificado": "raw_modified", "raw_desaparecido": "raw_missing",
     "fuente_inexistente": "missing_source", "raw_sin_hash": "raw_unhashed",
     "comando_sin_cuadrante": "command_without_quadrant", "wiki_mayor_que_raw": "wiki_larger_than_raw",
+    "sin_paso_esceptico": "no_skeptical_pass", "sin_confianza_final": "no_closing_confidence",
+    "confianza_alta_fuente_unica": "high_confidence_single_source",
+    "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -4794,6 +4979,14 @@ TEXTOS = {
                          "(regla MAESTRO 11)",
         "wiki_mayor_que_raw": "la wiki pesa {wiki:.1f} KB y sus fuentes {raw:.1f} KB ({ratio:.2f}×): "
                               "una wiki debería destilar, no copiar; revisa páginas que repiten la fuente",
+        "tipo_fuente": "fuente", "seccion_esceptica": "Paso escéptico", "prefijo_confianza": "**Confianza:**",
+        "sin_paso_esceptico": "página de fuente sin la sección «## Paso escéptico»",
+        "sin_confianza_final": "la última línea no declara la confianza («**Confianza:** X — motivo»)",
+        "confianza_alta_fuente_unica": "confianza {valor} con una sola fuente: por encima de {umbral} debe constar "
+                                       "el intento de refutarla o la fuente primaria (regla MAESTRO 4)",
+        "nombre_no_kebab": "el nombre no es kebab-case sin acentos (minúsculas, números y guiones)",
+        "raw_sin_fecha": "el nombre no empieza por la fecha de entrada AAAA-MM-DD-; lo renombra el usuario, "
+                         "antes de ingerirla",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -4831,6 +5024,14 @@ TEXTOS = {
                          "(MAESTRO rule 11)",
         "wiki_mayor_que_raw": "the wiki weighs {wiki:.1f} KB and its sources {raw:.1f} KB ({ratio:.2f}×): "
                               "a wiki should distill, not copy; review pages that repeat their source",
+        "tipo_fuente": "source", "seccion_esceptica": "Skeptical pass", "prefijo_confianza": "**Confidence:**",
+        "sin_paso_esceptico": "source page without the \"## Skeptical pass\" section",
+        "sin_confianza_final": "the last line does not state the confidence (\"**Confidence:** X — reason\")",
+        "confianza_alta_fuente_unica": "confidence {valor} with a single source: above {umbral} the attempt to "
+                                       "refute it or the primary source must be on record (MAESTRO rule 4)",
+        "nombre_no_kebab": "the name is not kebab-case without accents (lowercase, digits and hyphens)",
+        "raw_sin_fecha": "the name does not start with the entry date YYYY-MM-DD-; the user renames it, "
+                         "before ingesting it",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -4846,6 +5047,8 @@ RE_CODIGO = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.S)
 # Se aceptan las dos formas en cualquier idioma: una página copiada de un vault
 # del otro idioma no debe llenarse de enlaces rotos falsos.
 PREFIJOS_PENDIENTE = ("pendiente:", "pending:")
+RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
 
 
 class ErrorLint(Exception):
@@ -4930,17 +5133,19 @@ def una_linea(texto) -> str:
     return " ".join(str(texto).split())
 
 
-def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma: str) -> None:
-    """Chequeos que dependen del frontmatter de una página, con los campos del idioma del vault."""
+def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma: str):
+    """Chequeos que dependen del frontmatter de una página, con los campos del idioma del vault.
+
+    Devuelve el frontmatter como dict, o None si no se pudo leer."""
     T = TEXTOS[idioma]
     try:
         meta = yaml.safe_load(bloque)
     except Exception as e:  # yaml.YAMLError, o ValueError por fechas imposibles
         fallo("frontmatter", rel, T["yaml_invalido"].format(e=una_linea(e)))
-        return
+        return None
     if not isinstance(meta, dict):
         fallo("frontmatter", rel, T["no_es_mapa"])
-        return
+        return None
 
     obligatorios = CAMPOS_OBLIGATORIOS[idioma]
     _, c_tipo, c_categoria, c_fuentes, c_fecha, c_confianza, c_caducidad = obligatorios
@@ -4981,6 +5186,29 @@ def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma
             for fuente in sorted({f.strip() for f in fuentes if isinstance(f, str)}):
                 if fuente.startswith("raw/") and not (vault / fuente).exists():
                     fallo("fuente_inexistente", rel, T["fuente_inexistente"].format(fuente=fuente))
+    return meta
+
+
+def avisos_de_forma(meta: dict, cuerpo: str, nombre: str, rel: str, idioma: str) -> list:
+    """Reglas de forma de una página que antes se revisaban a juicio. Son avisos: no cambian el resultado."""
+    T = TEXTOS[idioma]
+    _, c_tipo, _, c_fuentes, _, c_confianza, _ = CAMPOS_OBLIGATORIOS[idioma]
+    tipos = []
+    lineas = [linea.strip() for linea in RE_CODIGO.sub("", cuerpo).splitlines() if linea.strip()]
+    if meta.get(c_tipo) == T["tipo_fuente"]:
+        titulo = T["seccion_esceptica"].casefold()
+        if not any(l.startswith("##") and l.lstrip("#").strip().casefold() == titulo for l in lineas):
+            tipos.append(("sin_paso_esceptico", T["sin_paso_esceptico"]))
+    if not lineas or not lineas[-1].startswith(T["prefijo_confianza"]):
+        tipos.append(("sin_confianza_final", T["sin_confianza_final"]))
+    confianza, fuentes = meta.get(c_confianza), meta.get(c_fuentes)
+    if (isinstance(confianza, (int, float)) and not isinstance(confianza, bool) and confianza > CONFIANZA_ALTA
+            and isinstance(fuentes, list) and len(set(map(str, fuentes))) == 1):
+        tipos.append(("confianza_alta_fuente_unica",
+                      T["confianza_alta_fuente_unica"].format(valor=confianza, umbral=CONFIANZA_ALTA)))
+    if not RE_KEBAB.fullmatch(nombre):
+        tipos.append(("nombre_no_kebab", T["nombre_no_kebab"]))
+    return [{"tipo": tipo, "archivo": rel, "detalle": detalle} for tipo, detalle in tipos]
 
 
 def comandos_sin_cuadrante(vault: Path, idioma: str) -> list:
@@ -5017,7 +5245,7 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallos.append({"tipo": tipo, "archivo": archivo, "detalle": detalle})
 
     # 1) Páginas: todo .md de wiki/ salvo wiki/index.md y wiki/log.md.
-    paginas, salientes = {}, {}
+    paginas, salientes, forma = {}, {}, []
     tam_wiki = 0
     for ruta in sorted(wiki.rglob("*.md")):
         rel_wiki = ruta.relative_to(wiki)
@@ -5032,7 +5260,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallo("frontmatter", rel, T["sin_frontmatter"])
         else:
             enlaces |= destinos(bloque)  # los enlaces del frontmatter también cuentan
-            revisar_meta(bloque, rel, vault, hoy, fallo, idioma)
+            meta = revisar_meta(bloque, rel, vault, hoy, fallo, idioma)
+            if meta is not None:
+                forma += avisos_de_forma(meta, cuerpo, ruta.stem, rel, idioma)
         paginas[ruta.stem] = rel
         salientes[ruta.stem] = enlaces - {ruta.stem}
 
@@ -5090,6 +5320,8 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
                 rel = ruta.relative_to(vault).as_posix()
                 if rel not in hashes:
                     avisos.append({"tipo": "raw_sin_hash", "archivo": rel, "detalle": T["raw_sin_hash"]})
+                if not RE_PREFIJO_FECHA.match(ruta.name):
+                    forma.append({"tipo": "raw_sin_fecha", "archivo": rel, "detalle": T["raw_sin_fecha"]})
 
     # 5) Tamaño: es aviso, no cambia el resultado.
     if tam_raw >= MINIMO_RAW_KB * 1024 and tam_wiki / tam_raw > UMBRAL_TAMANO_WIKI:
@@ -5099,6 +5331,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 6) Cuadrante declarado en cada comando: es aviso, no cambia el resultado.
     avisos += comandos_sin_cuadrante(vault, idioma)
+
+    # 7) Forma de las páginas y nombres: son avisos, no cambian el resultado.
+    avisos += forma
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:
@@ -5524,6 +5759,7 @@ Per page, list what you find (or "nothing to correct"):
 ## 3. Propose corrections
 
 - Each correction goes as a **diff**, with the `(raw/...)` citation that justifies it. If the content changes, also update `date` and, if it applies, `confidence` and `expires`.
+- **Leave a trail of what changes**: every corrected figure or claim adds a line to the page's `## Divergences` section (before the confidence line): `- YYYY-MM-DD: it said "X"; the source says "Y" (raw/...)`. The line goes in the same diff.
 - **Apply nothing without the user's OK.** Apply only what was approved.
 
 ## 4. Lint
@@ -5672,6 +5908,7 @@ For each failure: explain what it means on that page and **propose the fix as a 
 
 The **warnings** (`raw_unhashed`) point to sources in `raw/` that have not been ingested yet: list them as candidates for `/ingest`.
 The `command_without_quadrant` warning flags a command in `.claude/commands/` without its `Quadrant:` line (MAESTRO rule 11): propose adding it as a diff.
+The shape warnings are fixed like any failure, with a diff and an OK: `no_skeptical_pass` (add the section to the source page), `no_closing_confidence` (add the last line `**Confidence:** X — reason`), `high_confidence_single_source` (lower the confidence, add a second source or write down the refutation attempt) and `name_not_kebab` (propose the right name; renaming a page is the user's decision, and its links must be updated). `raw_undated`: ask the user to rename the source **before** ingesting it; you do not touch `raw/`.
 The `wiki_larger_than_raw` warning (only with ≥ 100 KB in `raw/`) flags a wiki that weighs more than its sources: find the pages that copy their source and propose summarizing them.
 
 ## 3. Judgment review (not programmatic)
@@ -5681,7 +5918,7 @@ Review and report, with a concrete proposal for each finding:
 - **Contradictions** between pages (the same claim with different data): quote them side by side with their sources.
 - **Stale claims**: pages with an old `date` on fast-moving topics, or with an `expires` date coming up.
 - **Gaps**: `[[pending:x]]` links that could already be promoted (find them with `grep -rn "pending:" wiki/`); concepts or entities mentioned in several pages without a page of their own.
-- **Rules without an automatic check**: a "Skeptical pass" section in every source page; a `raw/` citation on each claim; a closing confidence line; claims > 0.7 without a refutation attempt; the `YYYY-MM-DD-` prefix in `raw/`; kebab-case names without accents.
+- **Rules without an automatic check**: a `raw/` citation on each claim; on pages with the `high_confidence_single_source` warning, whether the refutation attempt or the primary source is on record (MAESTRO rule 4).
 
 ## 4. Log
 
@@ -5847,6 +6084,8 @@ The last line of each page states the confidence and its reason:
 
 Never edit an existing page without first showing the change as a **diff** and getting the user's OK.
 
+If you correct a figure or a claim that did not match its source, do not overwrite it silently: leave the trail in a `## Divergences` section of the page (before the confidence line), one line per correction: `- YYYY-MM-DD: it said "X"; the source says "Y" (raw/...)`.
+
 ## MAESTRO rules
 
 The user's own rules, added to Karpathy's pattern. They always apply.
@@ -5881,7 +6120,12 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 | Append-only log | `scripts/log.py` (only appends) |
 | Quadrant declared in every command (rule 11) | `scripts/lint.py` → warning `command_without_quadrant` |
 | The wiki distills, does not copy (with ≥ 100 KB in raw/) | `scripts/lint.py` → warning `wiki_larger_than_raw` |
-| Skeptical pass, citations, closing confidence, date prefix in raw/, kebab-case, contradictions, pending links | judgment review by `/lint` |
+| Skeptical pass in source pages | `scripts/lint.py` → warning `no_skeptical_pass` |
+| Closing confidence on every page (rule 3) | `scripts/lint.py` → warning `no_closing_confidence` |
+| Confidence > 0.7 with a single source (rule 4) | `scripts/lint.py` → warning `high_confidence_single_source` |
+| Kebab-case names without accents (rule 7) | `scripts/lint.py` → warning `name_not_kebab` |
+| Date prefix in raw/ | `scripts/lint.py` → warning `raw_undated` |
+| Citations, contradictions, pending links | judgment review by `/lint` |
 ````
 
 ### tests/vault_example_en/raw/.gitkeep
@@ -5946,8 +6190,9 @@ Meeting date: 2026-09-02.
 ```python
 #!/usr/bin/env python3
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
-caducidad, índice, integridad de raw/, cuadrante declarado en cada comando y
-tamaño de la wiki frente a sus fuentes.
+caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
+tamaño de la wiki frente a sus fuentes y forma de las páginas (paso escéptico,
+confianza al final, nombres).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -5993,6 +6238,9 @@ UMBRAL_TAMANO_WIKI = 1.0
 # Con menos de ~100 KB de fuentes la razón no informa: las páginas de concepto y
 # entidad agregan varias fuentes, así que una wiki pequeña suele pesar más que raw/.
 MINIMO_RAW_KB = 100
+# Regla MAESTRO 4: por encima de esta confianza, una página con una sola fuente
+# debe dejar constancia del intento de refutarla o de hallar la fuente primaria.
+CONFIANZA_ALTA = 0.7
 # -----------------------------------------------------------------------------
 
 IDIOMAS = ("es", "en")
@@ -6012,6 +6260,9 @@ IDS_EN = {
     "raw_modificado": "raw_modified", "raw_desaparecido": "raw_missing",
     "fuente_inexistente": "missing_source", "raw_sin_hash": "raw_unhashed",
     "comando_sin_cuadrante": "command_without_quadrant", "wiki_mayor_que_raw": "wiki_larger_than_raw",
+    "sin_paso_esceptico": "no_skeptical_pass", "sin_confianza_final": "no_closing_confidence",
+    "confianza_alta_fuente_unica": "high_confidence_single_source",
+    "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -6051,6 +6302,14 @@ TEXTOS = {
                          "(regla MAESTRO 11)",
         "wiki_mayor_que_raw": "la wiki pesa {wiki:.1f} KB y sus fuentes {raw:.1f} KB ({ratio:.2f}×): "
                               "una wiki debería destilar, no copiar; revisa páginas que repiten la fuente",
+        "tipo_fuente": "fuente", "seccion_esceptica": "Paso escéptico", "prefijo_confianza": "**Confianza:**",
+        "sin_paso_esceptico": "página de fuente sin la sección «## Paso escéptico»",
+        "sin_confianza_final": "la última línea no declara la confianza («**Confianza:** X — motivo»)",
+        "confianza_alta_fuente_unica": "confianza {valor} con una sola fuente: por encima de {umbral} debe constar "
+                                       "el intento de refutarla o la fuente primaria (regla MAESTRO 4)",
+        "nombre_no_kebab": "el nombre no es kebab-case sin acentos (minúsculas, números y guiones)",
+        "raw_sin_fecha": "el nombre no empieza por la fecha de entrada AAAA-MM-DD-; lo renombra el usuario, "
+                         "antes de ingerirla",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -6088,6 +6347,14 @@ TEXTOS = {
                          "(MAESTRO rule 11)",
         "wiki_mayor_que_raw": "the wiki weighs {wiki:.1f} KB and its sources {raw:.1f} KB ({ratio:.2f}×): "
                               "a wiki should distill, not copy; review pages that repeat their source",
+        "tipo_fuente": "source", "seccion_esceptica": "Skeptical pass", "prefijo_confianza": "**Confidence:**",
+        "sin_paso_esceptico": "source page without the \"## Skeptical pass\" section",
+        "sin_confianza_final": "the last line does not state the confidence (\"**Confidence:** X — reason\")",
+        "confianza_alta_fuente_unica": "confidence {valor} with a single source: above {umbral} the attempt to "
+                                       "refute it or the primary source must be on record (MAESTRO rule 4)",
+        "nombre_no_kebab": "the name is not kebab-case without accents (lowercase, digits and hyphens)",
+        "raw_sin_fecha": "the name does not start with the entry date YYYY-MM-DD-; the user renames it, "
+                         "before ingesting it",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -6103,6 +6370,8 @@ RE_CODIGO = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.S)
 # Se aceptan las dos formas en cualquier idioma: una página copiada de un vault
 # del otro idioma no debe llenarse de enlaces rotos falsos.
 PREFIJOS_PENDIENTE = ("pendiente:", "pending:")
+RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
 
 
 class ErrorLint(Exception):
@@ -6187,17 +6456,19 @@ def una_linea(texto) -> str:
     return " ".join(str(texto).split())
 
 
-def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma: str) -> None:
-    """Chequeos que dependen del frontmatter de una página, con los campos del idioma del vault."""
+def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma: str):
+    """Chequeos que dependen del frontmatter de una página, con los campos del idioma del vault.
+
+    Devuelve el frontmatter como dict, o None si no se pudo leer."""
     T = TEXTOS[idioma]
     try:
         meta = yaml.safe_load(bloque)
     except Exception as e:  # yaml.YAMLError, o ValueError por fechas imposibles
         fallo("frontmatter", rel, T["yaml_invalido"].format(e=una_linea(e)))
-        return
+        return None
     if not isinstance(meta, dict):
         fallo("frontmatter", rel, T["no_es_mapa"])
-        return
+        return None
 
     obligatorios = CAMPOS_OBLIGATORIOS[idioma]
     _, c_tipo, c_categoria, c_fuentes, c_fecha, c_confianza, c_caducidad = obligatorios
@@ -6238,6 +6509,29 @@ def revisar_meta(bloque: str, rel: str, vault: Path, hoy: dt.date, fallo, idioma
             for fuente in sorted({f.strip() for f in fuentes if isinstance(f, str)}):
                 if fuente.startswith("raw/") and not (vault / fuente).exists():
                     fallo("fuente_inexistente", rel, T["fuente_inexistente"].format(fuente=fuente))
+    return meta
+
+
+def avisos_de_forma(meta: dict, cuerpo: str, nombre: str, rel: str, idioma: str) -> list:
+    """Reglas de forma de una página que antes se revisaban a juicio. Son avisos: no cambian el resultado."""
+    T = TEXTOS[idioma]
+    _, c_tipo, _, c_fuentes, _, c_confianza, _ = CAMPOS_OBLIGATORIOS[idioma]
+    tipos = []
+    lineas = [linea.strip() for linea in RE_CODIGO.sub("", cuerpo).splitlines() if linea.strip()]
+    if meta.get(c_tipo) == T["tipo_fuente"]:
+        titulo = T["seccion_esceptica"].casefold()
+        if not any(l.startswith("##") and l.lstrip("#").strip().casefold() == titulo for l in lineas):
+            tipos.append(("sin_paso_esceptico", T["sin_paso_esceptico"]))
+    if not lineas or not lineas[-1].startswith(T["prefijo_confianza"]):
+        tipos.append(("sin_confianza_final", T["sin_confianza_final"]))
+    confianza, fuentes = meta.get(c_confianza), meta.get(c_fuentes)
+    if (isinstance(confianza, (int, float)) and not isinstance(confianza, bool) and confianza > CONFIANZA_ALTA
+            and isinstance(fuentes, list) and len(set(map(str, fuentes))) == 1):
+        tipos.append(("confianza_alta_fuente_unica",
+                      T["confianza_alta_fuente_unica"].format(valor=confianza, umbral=CONFIANZA_ALTA)))
+    if not RE_KEBAB.fullmatch(nombre):
+        tipos.append(("nombre_no_kebab", T["nombre_no_kebab"]))
+    return [{"tipo": tipo, "archivo": rel, "detalle": detalle} for tipo, detalle in tipos]
 
 
 def comandos_sin_cuadrante(vault: Path, idioma: str) -> list:
@@ -6274,7 +6568,7 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallos.append({"tipo": tipo, "archivo": archivo, "detalle": detalle})
 
     # 1) Páginas: todo .md de wiki/ salvo wiki/index.md y wiki/log.md.
-    paginas, salientes = {}, {}
+    paginas, salientes, forma = {}, {}, []
     tam_wiki = 0
     for ruta in sorted(wiki.rglob("*.md")):
         rel_wiki = ruta.relative_to(wiki)
@@ -6289,7 +6583,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
             fallo("frontmatter", rel, T["sin_frontmatter"])
         else:
             enlaces |= destinos(bloque)  # los enlaces del frontmatter también cuentan
-            revisar_meta(bloque, rel, vault, hoy, fallo, idioma)
+            meta = revisar_meta(bloque, rel, vault, hoy, fallo, idioma)
+            if meta is not None:
+                forma += avisos_de_forma(meta, cuerpo, ruta.stem, rel, idioma)
         paginas[ruta.stem] = rel
         salientes[ruta.stem] = enlaces - {ruta.stem}
 
@@ -6347,6 +6643,8 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
                 rel = ruta.relative_to(vault).as_posix()
                 if rel not in hashes:
                     avisos.append({"tipo": "raw_sin_hash", "archivo": rel, "detalle": T["raw_sin_hash"]})
+                if not RE_PREFIJO_FECHA.match(ruta.name):
+                    forma.append({"tipo": "raw_sin_fecha", "archivo": rel, "detalle": T["raw_sin_fecha"]})
 
     # 5) Tamaño: es aviso, no cambia el resultado.
     if tam_raw >= MINIMO_RAW_KB * 1024 and tam_wiki / tam_raw > UMBRAL_TAMANO_WIKI:
@@ -6356,6 +6654,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 6) Cuadrante declarado en cada comando: es aviso, no cambia el resultado.
     avisos += comandos_sin_cuadrante(vault, idioma)
+
+    # 7) Forma de las páginas y nombres: son avisos, no cambian el resultado.
+    avisos += forma
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:

@@ -114,6 +114,8 @@ La última línea de cada página declara la confianza y su motivo:
 
 Nunca edites una página existente sin antes mostrar el cambio como **diff** y recibir el OK del usuario.
 
+Si corriges una cifra o una afirmación que no coincidía con su fuente, no la sobrescribas en silencio: deja el rastro en una sección `## Divergencias` de la página (antes de la línea de confianza), un renglón por corrección: `- AAAA-MM-DD: decía «X»; la fuente dice «Y» (raw/...)`.
+
 ## Reglas MAESTRO
 
 Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre.
@@ -148,4 +150,9 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 | Log append-only | `scripts/log.py` (solo añade) |
 | Cuadrante declarado en cada comando (regla 11) | `scripts/lint.py` → aviso `comando_sin_cuadrante` |
 | La wiki destila, no copia (con ≥ 100 KB en raw/) | `scripts/lint.py` → aviso `wiki_mayor_que_raw` |
-| Paso escéptico, citas, confianza al final, prefijo de fecha en raw/, kebab-case, contradicciones, pendientes | revisión a juicio de `/lint` |
+| Paso escéptico en las páginas de fuente | `scripts/lint.py` → aviso `sin_paso_esceptico` |
+| Confianza al final de cada página (regla 3) | `scripts/lint.py` → aviso `sin_confianza_final` |
+| Confianza > 0.7 con una sola fuente (regla 4) | `scripts/lint.py` → aviso `confianza_alta_fuente_unica` |
+| Nombres kebab-case sin acentos (regla 7) | `scripts/lint.py` → aviso `nombre_no_kebab` |
+| Prefijo de fecha en raw/ | `scripts/lint.py` → aviso `raw_sin_fecha` |
+| Citas, contradicciones, pendientes | revisión a juicio de `/lint` |

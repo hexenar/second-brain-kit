@@ -11,3 +11,8 @@ What daily use of the kit taught. These are not vault rules (those live in `CLAU
 7. **A repeated mistake becomes a rule, and the rule is born with its check** (MAESTRO rule 9).
 8. **Close every session.** Before stopping: have it update what changed, record it in the log and leave you a prompt to resume in a new window. The next session starts without relying on memory.
 9. **Place each operation on the decision matrix** before automating it (see `decision-rights.md`).
+10. **The script proposes, you decide, the script applies.** A script that writes runs as a dry run first and shows what would change; it only writes with an explicit option (e.g. `--execute`) and keeps a copy of what it touches.
+11. **Check the identity of the source first, then the figure.** Before checking a number, check that the document is the one it claims to be (title and author, or DOI). An exact figure taken from the wrong document passes any review.
+12. **Counts are recounted on disk.** How many pages, sources or pending items there are is measured with a command at that moment; it is not taken from memory, from the chat or from a document that said so yesterday.
+13. **A correction leaves a trail.** When a figure in the wiki does not match its source, write down what it said and what the source says (a "Divergences" section); do not overwrite it silently.
+14. **Long decisions are answered with multiple choice.** To validate a long table: the full table and a few questions with a/b/c options, where "a" leaves everything as it is. An "ok" means all "a".

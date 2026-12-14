@@ -39,6 +39,7 @@ For each failure: explain what it means on that page and **propose the fix as a 
 
 The **warnings** (`raw_unhashed`) point to sources in `raw/` that have not been ingested yet: list them as candidates for `/ingest`.
 The `command_without_quadrant` warning flags a command in `.claude/commands/` without its `Quadrant:` line (MAESTRO rule 11): propose adding it as a diff.
+The shape warnings are fixed like any failure, with a diff and an OK: `no_skeptical_pass` (add the section to the source page), `no_closing_confidence` (add the last line `**Confidence:** X — reason`), `high_confidence_single_source` (lower the confidence, add a second source or write down the refutation attempt) and `name_not_kebab` (propose the right name; renaming a page is the user's decision, and its links must be updated). `raw_undated`: ask the user to rename the source **before** ingesting it; you do not touch `raw/`.
 The `wiki_larger_than_raw` warning (only with ≥ 100 KB in `raw/`) flags a wiki that weighs more than its sources: find the pages that copy their source and propose summarizing them.
 
 ## 3. Judgment review (not programmatic)
@@ -48,7 +49,7 @@ Review and report, with a concrete proposal for each finding:
 - **Contradictions** between pages (the same claim with different data): quote them side by side with their sources.
 - **Stale claims**: pages with an old `date` on fast-moving topics, or with an `expires` date coming up.
 - **Gaps**: `[[pending:x]]` links that could already be promoted (find them with `grep -rn "pending:" wiki/`); concepts or entities mentioned in several pages without a page of their own.
-- **Rules without an automatic check**: a "Skeptical pass" section in every source page; a `raw/` citation on each claim; a closing confidence line; claims > 0.7 without a refutation attempt; the `YYYY-MM-DD-` prefix in `raw/`; kebab-case names without accents.
+- **Rules without an automatic check**: a `raw/` citation on each claim; on pages with the `high_confidence_single_source` warning, whether the refutation attempt or the primary source is on record (MAESTRO rule 4).
 
 ## 4. Log
 

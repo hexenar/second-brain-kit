@@ -30,7 +30,7 @@ Una forma de verlo: Obsidian es el IDE, el LLM es el programador y la wiki es el
 ### Lo que añade este kit
 
 - Frontmatter YAML obligatorio (tipo, categoría de lista cerrada, fuentes, fecha, confianza, caducidad).
-- `scripts/lint.py`: la parte programática del LINT, con resultado VERDE/ROJO.
+- `scripts/lint.py`: la parte programática del LINT, con resultado VERDE/ROJO, más avisos que no cambian el resultado (fuentes sin ingerir, paso escéptico o confianza final que faltan, confianza alta con una sola fuente, nombres fuera de norma).
 - `scripts/log.py`: log append-only y registro sha256 de cada fuente de `raw/` (para detectar si alguien la modificó).
 - Las **Reglas MAESTRO** (sección propia más abajo), separadas de lo que es de Karpathy.
 - `/consolidar [página o tema]`: relee las fuentes de las páginas más antiguas, contrasta cada afirmación y propone correcciones como diff (semanal o mensual; no es una operación de Karpathy).

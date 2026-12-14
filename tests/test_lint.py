@@ -35,7 +35,13 @@ def escribir(vault: Path, rel: str, cuerpo: str, **cambios) -> None:
     lineas = [f"{clave}: {valor}" for clave, valor in meta.items() if valor is not None]
     ruta = vault / rel
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text("---\n" + "\n".join(lineas) + "\n---\n\n" + cuerpo, encoding="utf-8")
+    ruta.write_text("---\n" + "\n".join(lineas) + "\n---\n\n" + cuerpo + cierre(meta), encoding="utf-8")
+
+
+def cierre(meta: dict) -> str:
+    """Lo que pide la forma de una página: paso escéptico en las de fuente y confianza al final."""
+    esceptico = "\n## Paso escéptico\n\n- **Verificado**: ninguno detectado.\n" if meta.get("tipo") == "fuente" else ""
+    return esceptico + "\n**Confianza:** 0.5 — prueba.\n"
 
 
 def indice(vault: Path, *nombres: str) -> None:
@@ -346,6 +352,58 @@ def test_index_y_log_no_cuentan_para_el_tamano(vault):
     codigo, datos = lint(vault)
     assert codigo == 0
     assert avisos_wiki(datos) == []
+
+
+# --- Avisos de forma (no cambian el resultado) ------------------------------------------------
+
+def avisos_de(datos, archivo) -> list:
+    return sorted(a["tipo"] for a in datos["avisos"] if a["archivo"] == archivo)
+
+
+def test_fuente_sin_paso_esceptico_y_sin_confianza_final(vault):
+    fuente = vault / "wiki/fuentes/beta.md"
+    texto = fuente.read_text(encoding="utf-8")
+    fuente.write_text(texto.split("\n## Paso escéptico")[0], encoding="utf-8")
+    codigo, datos = lint(vault)
+    assert (codigo, datos["estado"], datos["fallos"]) == (0, "VERDE", [])
+    assert avisos_de(datos, "wiki/fuentes/beta.md") == ["sin_confianza_final", "sin_paso_esceptico"]
+    assert avisos_de(datos, "wiki/conceptos/alfa.md") == []
+
+
+def test_paso_esceptico_dentro_de_codigo_no_cuenta(vault):
+    cambiar(vault / "wiki/fuentes/beta.md", "\n## Paso escéptico\n", "\n```\n## Paso escéptico\n```\n")
+    assert avisos_de(lint(vault)[1], "wiki/fuentes/beta.md") == ["sin_paso_esceptico"]
+
+
+@pytest.mark.parametrize("confianza, fuentes, esperado", [
+    ("0.8", f'\n  - "{RAW}"', ["confianza_alta_fuente_unica"]),
+    ("0.7", f'\n  - "{RAW}"', []),
+    ("0.8", f'\n  - "{RAW}"\n  - "raw/2026-01-02-otra.md"', []),
+])
+def test_confianza_alta_con_fuente_unica(vault, confianza, fuentes, esperado):
+    (vault / "raw/2026-01-02-otra.md").write_text("otra\n", encoding="utf-8")
+    assert correr(KIT / "scripts/log.py", vault, "INGEST", "otra", "--raw", "raw/2026-01-02-otra.md").returncode == 0
+    escribir(vault, "wiki/conceptos/alfa.md", "# Alfa\n\nVer [[beta]].\n", confianza=confianza, fuentes=fuentes)
+    codigo, datos = lint(vault)
+    assert codigo == 0
+    assert avisos_de(datos, "wiki/conceptos/alfa.md") == esperado
+
+
+@pytest.mark.parametrize("nombre", ["Repaso_Espaciado", "repaso-espaciádo", "repaso espaciado"])
+def test_nombre_no_kebab(vault, nombre):
+    escribir(vault, f"wiki/conceptos/{nombre}.md", "# Gamma\n\nVer [[alfa]].\n")
+    escribir(vault, "wiki/conceptos/alfa.md", f"# Alfa\n\nVer [[beta]] y [[{nombre}]].\n")
+    indice(vault, "alfa", "beta", nombre)
+    codigo, datos = lint(vault)
+    assert (codigo, datos["fallos"]) == (0, [])
+    assert avisos_de(datos, f"wiki/conceptos/{nombre}.md") == ["nombre_no_kebab"]
+
+
+def test_raw_sin_prefijo_de_fecha(vault):
+    (vault / "raw/articulo.md").write_text("x\n", encoding="utf-8")
+    codigo, datos = lint(vault)
+    assert codigo == 0
+    assert avisos_de(datos, "raw/articulo.md") == ["raw_sin_fecha", "raw_sin_hash"]
 
 
 # --- Salida y exit codes --------------------------------------------------------------------
