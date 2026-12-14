@@ -321,6 +321,15 @@ def test_en_avisos_de_forma(vault_en):
     ]
 
 
+def test_en_avisos_de_texto(vault_en):
+    escribir(vault_en, "wiki/concepts/alpha.md",
+             "# Alpha\n\nSee [[beta]], [[pending:beta]] and [[beta#Results]].\n\n| a | b |\n|---|---|\n| 1 |\n")
+    codigo, datos = lint(vault_en)
+    assert (codigo, datos["status"], datos["failures"]) == (0, "GREEN", [])
+    assert sorted(a["type"] for a in datos["warnings"]) == ["missing_section", "pending_promotable", "uneven_table"]
+    assert {a["file"] for a in datos["warnings"]} == {"wiki/concepts/alpha.md"}
+
+
 def test_vault_example_en_verde():
     r = correr(LINT, EJEMPLO_EN, "--hoy", HOY)
     assert r.returncode == 0, r.stdout

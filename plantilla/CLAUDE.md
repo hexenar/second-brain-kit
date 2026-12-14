@@ -155,4 +155,7 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 | Confianza > 0.7 con una sola fuente (regla 4) | `scripts/lint.py` → aviso `confianza_alta_fuente_unica` |
 | Nombres kebab-case sin acentos (regla 7) | `scripts/lint.py` → aviso `nombre_no_kebab` |
 | Prefijo de fecha en raw/ | `scripts/lint.py` → aviso `raw_sin_fecha` |
-| Citas, contradicciones, pendientes | revisión a juicio de `/lint` |
+| `[[pendiente:x]]` cuando `x` ya tiene página | `scripts/lint.py` → aviso `pendiente_promovible` |
+| `[[x#Sección]]` a una sección que no existe | `scripts/lint.py` → aviso `seccion_inexistente` |
+| Tablas con filas de distinto ancho | `scripts/lint.py` → aviso `tabla_descuadrada` |
+| Citas, contradicciones, pendientes que ya se pueden verificar | revisión a juicio de `/lint` |

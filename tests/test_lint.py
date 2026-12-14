@@ -406,6 +406,45 @@ def test_raw_sin_prefijo_de_fecha(vault):
     assert avisos_de(datos, "raw/articulo.md") == ["raw_sin_fecha", "raw_sin_hash"]
 
 
+# --- Avisos de texto (no cambian el resultado) ------------------------------------------------
+
+def alfa_con(vault, texto):
+    escribir(vault, "wiki/conceptos/alfa.md", f"# Alfa\n\nVer [[beta]].\n\n{texto}\n")
+    codigo, datos = lint(vault)
+    assert (codigo, datos["fallos"]) == (0, [])
+    return avisos_de(datos, "wiki/conceptos/alfa.md")
+
+
+def test_pendiente_que_ya_tiene_pagina(vault):
+    assert alfa_con(vault, "Luego [[pendiente:beta]] y [[pendiente:gamma]].") == ["pendiente_promovible"]
+
+
+@pytest.mark.parametrize("enlace, esperado", [
+    ("[[beta#Paso escéptico]]", []),
+    ("[[beta#paso  ESCÉPTICO|alias]]", []),
+    ("[[beta#Resultados]]", ["seccion_inexistente"]),
+    ("[[#Alfa]]", []),
+    ("[[#Otra]]", ["seccion_inexistente"]),
+    ("[[beta#^bloque]]", []),
+    ("`[[beta#Resultados]]`", []),
+])
+def test_enlace_a_seccion(vault, enlace, esperado):
+    assert alfa_con(vault, f"Mira {enlace}.") == esperado
+
+
+@pytest.mark.parametrize("tabla, esperado", [
+    ("| a | b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |", []),
+    ("| a | b |\n|---|---|\n| 1 | 2 | 3 |", ["tabla_descuadrada"]),
+    ("| a | b |\n|:--|--:|\n| 1 |", ["tabla_descuadrada"]),
+    ("| a | b |\n|---|---|\n| [[beta\\|alias]] | 2 |", []),
+    ("| a | b |\n|---|---|\n| `x|y` | 2 |", []),
+    ("a | b\n--- | ---\n1 | 2", []),
+    ("Texto con | una barra suelta.\n\nOtra línea.", []),
+])
+def test_tabla_descuadrada(vault, tabla, esperado):
+    assert alfa_con(vault, tabla) == esperado
+
+
 # --- Salida y exit codes --------------------------------------------------------------------
 
 def test_json_valido_y_estructura(vault):
