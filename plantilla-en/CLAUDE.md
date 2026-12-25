@@ -29,6 +29,8 @@ Language for everything you write here (pages, answers, log, commits): **English
 
 Added by this kit (not one of Karpathy's): **`/consolidate [page or topic]`** re-reads the sources of the oldest pages, checks claims and figures, and proposes corrections as a diff; it is declared and logged as LINT.
 
+For looking at things, also from the kit: **`/show`** (a page with the progress, a mockup or an explanation) and **`/style`** (creates or adjusts `DESIGN.md`). They are not wiki operations: they create no pages in `wiki/` and are not logged.
+
 Every operation ends by updating `wiki/index.md` (if any page changed) and logging itself with:
 
 ```bash
@@ -116,6 +118,13 @@ Never edit an existing page without first showing the change as a **diff** and g
 
 If you correct a figure or a claim that did not match its source, do not overwrite it silently: leave the trail in a `## Divergences` section of the page (before the confidence line), one line per correction: `- YYYY-MM-DD: it said "X"; the source says "Y" (raw/...)`.
 
+## Views and design language
+
+- `DESIGN.md` (root) is the design language: read it before making any HTML page and do not ask about what it already decides. Changes go as a diff, with an OK.
+- Pages go in `views/YYYY-MM-DD-name.html`, as a single file, with nothing from the internet and only the colors in `DESIGN.md`.
+- A view is a copy to look at: it is never a source and never cited. Publishing it off the machine needs an OK.
+- Before building something large or visible, offer a mockup with 2 or 3 variants; during long work, offer `/show progress` instead of a long summary in the chat.
+
 ## MAESTRO rules
 
 The user's own rules, added to Karpathy's pattern. They always apply.
@@ -136,6 +145,7 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 9. **Every new rule is born with its check** (in `scripts/lint.py` or as an item of the `/lint` review); without one, it is only a suggestion.
 10. **Never infer factual content from memory.** If it is not in the wiki or in `raw/`, say so; do not fill it in.
 11. Every operation declares its quadrant in the decision matrix (Exploratory, Strategic, Routine or Consequential) and who frames, acts and learns, in a `Quadrant:` line of its command. Check: the lint warns if a command in `.claude/commands/` lacks it. See the kit's `docs/decision-rights.md`.
+12. **Cross-check before writing.** Before writing a figure or a definition, find which pages already cover the same study or topic and compare them with the new source. Show what does not match and where each piece of data is; correct nothing until you have the OK.
 
 ## What is checked and how (rule 9)
 
@@ -147,6 +157,7 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 | Complete index | `scripts/lint.py` → `index_missing`, `index_extra` |
 | Expiry | `scripts/lint.py` → `expired` |
 | raw/ immutable | `scripts/lint.py` → `raw_modified`, `raw_missing`, `missing_source` |
+| No editing `raw/` or `wiki/log.md` | lock in `.claude/settings.json` (`permissions.deny`), on top of the check above |
 | Append-only log | `scripts/log.py` (only appends) |
 | Quadrant declared in every command (rule 11) | `scripts/lint.py` → warning `command_without_quadrant` |
 | The wiki distills, does not copy (with ≥ 100 KB in raw/) | `scripts/lint.py` → warning `wiki_larger_than_raw` |
@@ -158,4 +169,8 @@ The user's own rules, added to Karpathy's pattern. They always apply.
 | `[[pending:x]]` when `x` already has a page | `scripts/lint.py` → warning `pending_promotable` |
 | `[[x#Section]]` to a section that does not exist | `scripts/lint.py` → warning `missing_section` |
 | Tables with rows of a different width | `scripts/lint.py` → warning `uneven_table` |
+| Views with nothing from the internet | `scripts/lint.py` → warning `view_uses_network` |
+| Views only with colors from `DESIGN.md` | `scripts/lint.py` → warning `view_stray_color` |
+| Contrast of 4.5:1 or more in `DESIGN.md` | `scripts/lint.py` → warning `low_contrast` |
+| Cross-check before writing (rule 12) | cross-check table in `/ingest` and three pairs in `/lint` |
 | Citations, contradictions, pending links that can now be verified | judgment review by `/lint` |

@@ -16,3 +16,8 @@ Lo que se aprendió usando el kit a diario. No son reglas del vault (esas viven 
 12. **Los conteos se recuentan en disco.** Cuántas páginas, fuentes o pendientes hay se mide con un comando en el momento; no se toma de la memoria, del chat ni de un documento que lo decía ayer.
 13. **Una corrección deja rastro.** Cuando una cifra de la wiki no coincide con su fuente, se anota qué decía y qué dice la fuente (sección «Divergencias»); no se sobrescribe en silencio.
 14. **Las decisiones largas se contestan con opción múltiple.** Para validar una tabla larga: la tabla completa y pocas preguntas con opciones a/b/c, donde «a» deja todo como está. Un «ok» significa todo «a».
+15. **Lo que no debe romperse va en un candado, no en un texto.** Una regla escrita depende de que el modelo la recuerde; un permiso negado, no. Se puede esperar a un modelo mejor para lo que hoy hace a medias, pero no para una garantía.
+16. **El límite es quien revisa.** El trabajo se produce más rápido de lo que alguien lo decide. Poda la cola de pendientes cada cierto tiempo y no automatices algo que solo la alargue.
+17. **Pocas instrucciones, con su razón y sin gritos.** Repasa `CLAUDE.md` cada tanto: quita lo que ya no hace falta, las mayúsculas y las órdenes de delegar todo. Un cambio a la vez, con copia, para saber qué ayudó.
+18. **Mirar cuesta menos que leer.** Un boceto con 2 o 3 variantes antes de construir y una página de avance en un trabajo largo ahorran vueltas (`/mostrar`).
+19. **El diseño también se escribe una vez.** Colores, letra y lo que no se hace viven en `DESIGN.md`. Si corriges lo mismo en dos páginas, es una regla que falta ahí.

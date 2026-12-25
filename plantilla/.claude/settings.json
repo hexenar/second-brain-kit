@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/raw/**)",
+      "Edit(/wiki/log.md)"
+    ]
+  }
+}

@@ -16,3 +16,8 @@ What daily use of the kit taught. These are not vault rules (those live in `CLAU
 12. **Counts are recounted on disk.** How many pages, sources or pending items there are is measured with a command at that moment; it is not taken from memory, from the chat or from a document that said so yesterday.
 13. **A correction leaves a trail.** When a figure in the wiki does not match its source, write down what it said and what the source says (a "Divergences" section); do not overwrite it silently.
 14. **Long decisions are answered with multiple choice.** To validate a long table: the full table and a few questions with a/b/c options, where "a" leaves everything as it is. An "ok" means all "a".
+15. **What must not break goes in a lock, not in a text.** A written rule depends on the model remembering it; a denied permission does not. You can wait for a better model for what it half-does today, but not for a guarantee.
+16. **The limit is whoever reviews.** Work is produced faster than anyone can decide on it. Prune the pending queue every so often, and do not automate something that only makes it longer.
+17. **Few instructions, with their reason and no shouting.** Go over `CLAUDE.md` now and then: remove what is no longer needed, the capitals and the orders to delegate everything. One change at a time, with a copy, so you know what helped.
+18. **Looking costs less than reading.** A mockup with 2 or 3 variants before building and a progress page during long work save rounds (`/show`).
+19. **Design is also written once.** Colors, type and what is not done live in `DESIGN.md`. If you correct the same thing on two pages, a rule is missing there.

@@ -42,12 +42,13 @@ El aviso `comando_sin_cuadrante` señala un comando de `.claude/commands/` sin s
 Los avisos de forma se arreglan como cualquier fallo, con diff y OK: `sin_paso_esceptico` (añadir la sección a la página de fuente), `sin_confianza_final` (añadir la última línea `**Confianza:** X — motivo`), `confianza_alta_fuente_unica` (bajar la confianza, sumar una segunda fuente o dejar escrito el intento de refutación) y `nombre_no_kebab` (proponer el nombre correcto; renombrar una página es decisión del usuario, y hay que actualizar sus enlaces). `raw_sin_fecha`: pide al usuario que renombre la fuente **antes** de ingerirla; tú no tocas `raw/`.
 Los avisos de texto: `pendiente_promovible` (la página ya existe: si la relación está verificada, proponer el enlace normal y su recíproco), `seccion_inexistente` (corregir el nombre de la sección o quitar el `#…`) y `tabla_descuadrada` (una fila con más o menos celdas que su encabezado: suele ser una barra `|` sin escapar o una celda perdida; compara la fila con la fuente antes de arreglarla).
 El aviso `wiki_mayor_que_raw` (solo con ≥ 100 KB en `raw/`) señala una wiki que pesa más que sus fuentes: busca las páginas que copian la fuente y propón resumirlas.
+Los avisos de diseño: `vista_con_red` (quita lo que se carga de internet o mételo en el archivo), `vista_color_suelto` (usa las variables de `DESIGN.md`; si el color hace falta, propónlo ahí primero) y `contraste_bajo` (oscurece o aclara el color en `DESIGN.md`, como diff).
 
 ## 3. Revisión a juicio (no programática)
 
 Revisa y reporta, con propuesta concreta para cada hallazgo:
 
-- **Contradicciones** entre páginas (misma afirmación con datos distintos): cítalas lado a lado con sus fuentes.
+- **Contradicciones** entre páginas (misma afirmación con datos distintos): cítalas lado a lado con sus fuentes. Cruza al menos **tres pares** de páginas del mismo tema, uno de ellos elegido al azar, con la tabla de cruce de `/ingest` (regla MAESTRO 12), y anota en el log qué pares fueron.
 - **Afirmaciones caducas**: páginas con `fecha` antigua en temas que cambian rápido, o con `caducidad` próxima.
 - **Huecos**: `[[pendiente:x]]` que ya podrían promoverse (búscalos con `grep -rn "pendiente:" wiki/`); conceptos o entidades mencionados en varias páginas sin página propia.
 - **Reglas sin chequeo automático**: cita `raw/` en las afirmaciones; en las páginas con el aviso `confianza_alta_fuente_unica`, si consta el intento de refutación o la fuente primaria (regla MAESTRO 4).

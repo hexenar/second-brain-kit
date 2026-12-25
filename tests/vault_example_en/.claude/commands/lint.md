@@ -42,12 +42,13 @@ The `command_without_quadrant` warning flags a command in `.claude/commands/` wi
 The shape warnings are fixed like any failure, with a diff and an OK: `no_skeptical_pass` (add the section to the source page), `no_closing_confidence` (add the last line `**Confidence:** X — reason`), `high_confidence_single_source` (lower the confidence, add a second source or write down the refutation attempt) and `name_not_kebab` (propose the right name; renaming a page is the user's decision, and its links must be updated). `raw_undated`: ask the user to rename the source **before** ingesting it; you do not touch `raw/`.
 The text warnings: `pending_promotable` (the page already exists: if the relation is verified, propose the normal link and its reciprocal), `missing_section` (fix the section name or drop the `#…`) and `uneven_table` (a row with more or fewer cells than its header: usually an unescaped `|` or a lost cell; compare the row with the source before fixing it).
 The `wiki_larger_than_raw` warning (only with ≥ 100 KB in `raw/`) flags a wiki that weighs more than its sources: find the pages that copy their source and propose summarizing them.
+The design warnings: `view_uses_network` (remove what is loaded from the internet or put it inside the file), `view_stray_color` (use the variables in `DESIGN.md`; if the color is needed, propose it there first) and `low_contrast` (darken or lighten the color in `DESIGN.md`, as a diff).
 
 ## 3. Judgment review (not programmatic)
 
 Review and report, with a concrete proposal for each finding:
 
-- **Contradictions** between pages (the same claim with different data): quote them side by side with their sources.
+- **Contradictions** between pages (the same claim with different data): quote them side by side with their sources. Cross-check at least **three pairs** of pages on the same topic, one of them picked at random, with the cross-check table from `/ingest` (MAESTRO rule 12), and note in the log which pairs they were.
 - **Stale claims**: pages with an old `date` on fast-moving topics, or with an `expires` date coming up.
 - **Gaps**: `[[pending:x]]` links that could already be promoted (find them with `grep -rn "pending:" wiki/`); concepts or entities mentioned in several pages without a page of their own.
 - **Rules without an automatic check**: a `raw/` citation on each claim; on pages with the `high_confidence_single_source` warning, whether the refutation attempt or the primary source is on record (MAESTRO rule 4).

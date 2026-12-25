@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Avance · Vault de ejemplo</title>
+<style>
+:root {
+  --fondo: #F6F6F4;
+  --superficie: #FFFFFF;
+  --tinta: #1C1F23;
+  --tinta-suave: #575D66;
+  --linea: #D9DCE0;
+  --acento: #1F5FA8;
+  --sobre-acento: #FFFFFF;
+  --bien: #1E6B3F;
+  --atencion: #7A5200;
+  --alto: #9B2A20;
+  --letra: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radio: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #14171A;
+    --superficie: #1E2226;
+    --tinta: #ECEEF0;
+    --tinta-suave: #A9B0B8;
+    --linea: #353B42;
+    --acento: #8DB8EC;
+    --sobre-acento: #10233A;
+    --bien: #8FD3A8;
+    --atencion: #E6C36A;
+    --alto: #F0A199;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 var(--letra); }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 1.25rem; margin: 0 0 8px; }
+p { margin: 0 0 8px; }
+.suave { color: var(--tinta-suave); }
+section, details { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px; margin-top: 16px; }
+.decide { border: 2px solid var(--acento); }
+ul, ol { margin: 0 0 12px; padding-left: 20px; }
+section > :last-child, details > :last-child { margin-bottom: 0; }
+li + li { margin-top: 6px; }
+.bien { color: var(--bien); font-weight: 600; }
+.atencion { color: var(--atencion); font-weight: 600; }
+summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--acento); cursor: pointer; }
+summary::before { content: "+"; width: 24px; font-size: 1.25rem; }
+details[open] summary::before { content: "–"; }
+summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; }
+code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<h1>Vault de ejemplo</h1>
+<p class="suave">Avance al 18-sep-2026 · datos ficticios</p>
+
+<section class="decide">
+<h2>Necesita tu decisión</h2>
+<p>¿Buscamos una fuente primaria para la curva del olvido? Hoy solo la afirma el autor del artículo.</p>
+</section>
+
+<section>
+<h2>Hecho</h2>
+<ul>
+<li>2 fuentes ingeridas</li>
+<li>3 páginas: 1 concepto, 1 entidad y 1 fuente</li>
+<li>3 fallos corregidos</li>
+</ul>
+<p class="suave">Fuente: <code>wiki/log.md</code></p>
+</section>
+
+<section>
+<h2>Falta</h2>
+<ul>
+<li>Página «curva del olvido»: <span class="atencion">pendiente</span></li>
+<li>Otra fuente sobre eficacia: el 80 % es una cifra autorreportada</li>
+</ul>
+<p class="suave">Fuente: <code>wiki/conceptos/repaso-espaciado.md</code></p>
+</section>
+
+<section>
+<h2>Revisión</h2>
+<p><span class="bien">Lint en VERDE</span> · 0 fallos</p>
+</section>
+
+<details>
+<summary>Qué se corrigió</summary>
+<ul>
+<li>Un enlace roto pasó a pendiente</li>
+<li>Una página huérfana quedó enlazada</li>
+<li>Una página caducada se revisó hasta el 31-dic-2030</li>
+</ul>
+</details>
+</main>
+</body>
+</html>

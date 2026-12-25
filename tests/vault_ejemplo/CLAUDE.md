@@ -29,6 +29,8 @@ Idioma de todo lo que escribas aquí (páginas, respuestas, log, commits): **esp
 
 Añadido de este kit (no es de Karpathy): **`/consolidar [página o tema]`** relee las fuentes de las páginas más antiguas, contrasta afirmaciones y cifras, y propone correcciones como diff; se declara y registra como LINT.
 
+Para mirar, también del kit: **`/mostrar`** (página con el avance, un boceto o una explicación) y **`/estilo`** (crea o ajusta `DESIGN.md`). No son operaciones de la wiki: no crean páginas en `wiki/` ni se registran.
+
 Cada operación termina actualizando `wiki/index.md` (si cambió alguna página) y registrándose con:
 
 ```bash
@@ -116,6 +118,13 @@ Nunca edites una página existente sin antes mostrar el cambio como **diff** y r
 
 Si corriges una cifra o una afirmación que no coincidía con su fuente, no la sobrescribas en silencio: deja el rastro en una sección `## Divergencias` de la página (antes de la línea de confianza), un renglón por corrección: `- AAAA-MM-DD: decía «X»; la fuente dice «Y» (raw/...)`.
 
+## Vistas y lenguaje de diseño
+
+- `DESIGN.md` (raíz) es el lenguaje de diseño: léelo antes de hacer cualquier página HTML y no preguntes lo que ya decide. Los cambios van como diff, con OK.
+- Las páginas van en `vistas/AAAA-MM-DD-nombre.html`, en un solo archivo, sin nada de internet y solo con los colores de `DESIGN.md`.
+- Una vista es una copia para mirar: nunca es fuente ni se cita. Publicarla fuera de la máquina pide OK.
+- Antes de construir algo grande o visible, ofrece un boceto con 2 o 3 variantes; en un trabajo largo, ofrece `/mostrar avance` en vez de un resumen largo en el chat.
+
 ## Reglas MAESTRO
 
 Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre.
@@ -136,6 +145,7 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 9. **Toda regla nueva nace con su chequeo** (en `scripts/lint.py` o como ítem de la revisión de `/lint`); si no lo tiene, es solo una sugerencia.
 10. **Nunca inferir contenido factual de memoria.** Si no está en la wiki o en `raw/`, dilo así; no lo rellenes.
 11. Cada operación declara su cuadrante en la matriz de decisiones (Exploratorio, Estratégico, Rutina o Consecuencial) y quién define, actúa y aprende, en una línea `Cuadrante:` de su comando. Chequeo: el lint avisa si un comando de `.claude/commands/` no la tiene. Ver `docs/derechos-de-decision.md` del kit.
+12. **Cruzar antes de escribir.** Antes de escribir una cifra o una definición, busca qué páginas ya tratan el mismo estudio o tema y compáralas con la fuente nueva. Enseña lo que no coincide y dónde está cada dato; no corrijas nada hasta tener el OK.
 
 ## Qué se chequea y cómo (regla 9)
 
@@ -147,6 +157,7 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 | Índice completo | `scripts/lint.py` → `index_falta`, `index_sobra` |
 | Caducidad | `scripts/lint.py` → `caducada` |
 | raw/ inmutable | `scripts/lint.py` → `raw_modificado`, `raw_desaparecido`, `fuente_inexistente` |
+| No editar `raw/` ni `wiki/log.md` | candado en `.claude/settings.json` (`permissions.deny`), además del chequeo de arriba |
 | Log append-only | `scripts/log.py` (solo añade) |
 | Cuadrante declarado en cada comando (regla 11) | `scripts/lint.py` → aviso `comando_sin_cuadrante` |
 | La wiki destila, no copia (con ≥ 100 KB en raw/) | `scripts/lint.py` → aviso `wiki_mayor_que_raw` |
@@ -158,4 +169,8 @@ Reglas propias del usuario, añadidas al patrón de Karpathy. Se aplican siempre
 | `[[pendiente:x]]` cuando `x` ya tiene página | `scripts/lint.py` → aviso `pendiente_promovible` |
 | `[[x#Sección]]` a una sección que no existe | `scripts/lint.py` → aviso `seccion_inexistente` |
 | Tablas con filas de distinto ancho | `scripts/lint.py` → aviso `tabla_descuadrada` |
+| Vistas sin nada de internet | `scripts/lint.py` → aviso `vista_con_red` |
+| Vistas solo con colores de `DESIGN.md` | `scripts/lint.py` → aviso `vista_color_suelto` |
+| Contraste de 4.5:1 o más en `DESIGN.md` | `scripts/lint.py` → aviso `contraste_bajo` |
+| Cruzar antes de escribir (regla 12) | tabla de cruce en `/ingest` y tres pares en `/lint` |
 | Citas, contradicciones, pendientes que ya se pueden verificar | revisión a juicio de `/lint` |

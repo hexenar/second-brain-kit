@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Progress · Example vault</title>
+<style>
+:root {
+  --bg: #F6F6F4;
+  --surface: #FFFFFF;
+  --ink: #1C1F23;
+  --ink-soft: #575D66;
+  --line: #D9DCE0;
+  --accent: #1F5FA8;
+  --on-accent: #FFFFFF;
+  --good: #1E6B3F;
+  --caution: #7A5200;
+  --stop: #9B2A20;
+  --type: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171A;
+    --surface: #1E2226;
+    --ink: #ECEEF0;
+    --ink-soft: #A9B0B8;
+    --line: #353B42;
+    --accent: #8DB8EC;
+    --on-accent: #10233A;
+    --good: #8FD3A8;
+    --caution: #E6C36A;
+    --stop: #F0A199;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--type); }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 1.25rem; margin: 0 0 8px; }
+p { margin: 0 0 8px; }
+.soft { color: var(--ink-soft); }
+section, details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-top: 16px; }
+.decide { border: 2px solid var(--accent); }
+ul, ol { margin: 0 0 12px; padding-left: 20px; }
+section > :last-child, details > :last-child { margin-bottom: 0; }
+li + li { margin-top: 6px; }
+.good { color: var(--good); font-weight: 600; }
+.caution { color: var(--caution); font-weight: 600; }
+summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent); cursor: pointer; }
+summary::before { content: "+"; width: 24px; font-size: 1.25rem; }
+details[open] summary::before { content: "–"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<h1>Example vault</h1>
+<p class="soft">Progress as of 18 Sep 2026 · fictional data</p>
+
+<section class="decide">
+<h2>Needs your decision</h2>
+<p>Do we look for a primary source for the forgetting curve? Today only the article's author claims it.</p>
+</section>
+
+<section>
+<h2>Done</h2>
+<ul>
+<li>2 sources ingested</li>
+<li>3 pages: 1 concept, 1 entity and 1 source</li>
+<li>3 failures fixed</li>
+</ul>
+<p class="soft">Source: <code>wiki/log.md</code></p>
+</section>
+
+<section>
+<h2>Left</h2>
+<ul>
+<li>"Forgetting curve" page: <span class="caution">pending</span></li>
+<li>Another source on effectiveness: the 80% is a self-reported figure</li>
+</ul>
+<p class="soft">Source: <code>wiki/concepts/spaced-repetition.md</code></p>
+</section>
+
+<section>
+<h2>Check</h2>
+<p><span class="good">Lint GREEN</span> · 0 failures</p>
+</section>
+
+<details>
+<summary>What was fixed</summary>
+<ul>
+<li>A broken link became pending</li>
+<li>An orphan page was linked</li>
+<li>An expired page was reviewed until 31 Dec 2030</li>
+</ul>
+</details>
+</main>
+</body>
+</html>
