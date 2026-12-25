@@ -52,6 +52,8 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 - Se diseña a 390 px de ancho y luego se ensancha. Nada se sale de lado; una tabla ancha se desliza dentro de su marco.
 - Lo que se toca mide 44 px o más y se alcanza con el teclado, con el foco visible.
 - Primero lo esencial; el detalle se abre al pedirlo (`<details>`). Lo plegado se ve tocable: lleva su signo «+».
+- Una sección a la vez: una página con varias secciones abre en lo esencial y enseña cada una sola, con «Atrás» y el paso a la siguiente. Una página corta no se parte.
+- Una colección larga (imágenes, plantillas, muestras) va en miniaturas con solo su nombre. Al tocar una se abre completa, y «Volver» regresa al mismo lugar de la lista.
 - Claro y oscuro, los dos revisados.
 - Movimiento solo donde explica algo, y quieto con `prefers-reduced-motion`.
 
@@ -59,6 +61,8 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 
 - Poco. Frases cortas, un solo nombre para cada cosa.
 - Sin instrucciones de uso, sin «cómo se hizo» y sin repetir lo que la gráfica ya dice.
+- Títulos, rótulos y etiquetas se escriben normal: sin todo en mayúsculas y sin letra espaciada.
+- Etiqueta solo en la excepción: «Borrador» sí, «Activo» no. Los estados de la sección 2 no cuentan: llevan siempre su palabra.
 - El texto ya validado se copia tal cual; no se reescribe para que quepa.
 
 ## 5. Datos
@@ -84,3 +88,4 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 ## 8. Historial
 
 - Punto de partida del kit (v1.2.0).
+- 25-dic-2026 (v1.2.1): una sección a la vez y colecciones en miniaturas (sección 3); rótulos sin mayúsculas y etiqueta solo en la excepción (sección 4).

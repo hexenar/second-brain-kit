@@ -4,6 +4,12 @@ English: [README.en.md](README.en.md)
 
 Kit para montar un «second brain» con Claude Code y Obsidian siguiendo el patrón **LLM Wiki** de Andrej Karpathy, más un conjunto de reglas propias (**Reglas MAESTRO**) y dos scripts que las vigilan (`lint.py` y `log.py`).
 
+## Novedades · v1.2.1 (25-dic-2026)
+
+Cuatro reglas nuevas en `DESIGN.md`: una sección a la vez, colecciones en miniaturas, rótulos sin mayúsculas y etiqueta solo en la excepción.
+
+**Para actualizar una wiki que ya tenías:** copia esas cuatro líneas de `plantilla/DESIGN.md` (secciones 3 y 4) a tu `DESIGN.md`. No reemplaces el archivo si ya lo adaptaste con `/estilo`.
+
 ## Novedades · v1.2.0 (24-dic-2026)
 
 - **Candado para lo que no se toca.** Cada wiki nueva trae `.claude/settings.json`, que le niega a Claude editar `raw/` y `wiki/log.md`. Antes solo lo decía el texto.

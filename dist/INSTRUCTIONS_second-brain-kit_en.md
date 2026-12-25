@@ -37,6 +37,12 @@ Español: [README.md](README.md)
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
 
+## What's new · v1.2.1 (2026-12-25)
+
+Four new rules in `DESIGN.md`: one section at a time, collections as thumbnails, no all-caps labels, and tags only for the exception.
+
+**To update a wiki you already had:** copy those four lines from `plantilla-en/DESIGN.md` (sections 3 and 4) into your `DESIGN.md`. Do not replace the file if you already adapted it with `/style`.
+
 ## What's new · v1.2.0 (2026-12-24)
 
 - **A lock on what must not be touched.** Every new wiki ships with `.claude/settings.json`, which denies Claude any edit to `raw/` and `wiki/log.md`. Before, only the text said so.
@@ -353,8 +359,8 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 |---|---|---|
 | `.gitignore` | 59 | `817f6f8d6fc45986f43837684ed624010c05a47886bc5dae4c52ac665490bb5c` |
 | `LICENSE` | 1085 | `3a1e5065f163182fb0092bc5728694615650b8d512b74c6d0d432af1bebcbe74` |
-| `README.en.md` | 23287 | `fd15c3b3b39e2255e034830a28b5ec256a7bf129830dab08c83e59e0c1642724` |
-| `README.md` | 23826 | `e872bab396252cb5d411b11a456cca33af5bc53af765e4ce7b23f91a54f071d9` |
+| `README.en.md` | 23658 | `9466644a02ac3667c7cd0e8fce2249e8fb1da8f0fa646c1bf70307ab640bf2dd` |
+| `README.md` | 24203 | `dae045c4566d75dd35de0429d9b7879c3be3e3097787ab61e56694bd31bbfa58` |
 | `docs/decision-rights.md` | 4156 | `92544a7aa2943c68ee75feca191fe5805a436bfe0ab5cb4b8906da2f1d39ec83` |
 | `docs/derechos-de-decision.md` | 4310 | `ca69e1b0e371488e16faac10f99dabe5cf1c255382d9b0c89d2afc3898c2f803` |
 | `docs/lecciones-de-uso.md` | 3506 | `556f9af4636e6145b73573ae78e386560e619d6fc82d78d847328310507abff4` |
@@ -369,7 +375,7 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 | `plantilla-en/.claude/commands/style.md` | 1892 | `1d1e06a2621bbde19015cabacd8ba047351db65e39b49cefe6e46e7bd701ec9f` |
 | `plantilla-en/.claude/settings.json` | 97 | `9e1b14e1893babed5c324c8197f3f6d5f8eb8ddd80eccfa5f2b4b3d6d59da32b` |
 | `plantilla-en/CLAUDE.md` | 11087 | `ef818af1c44a9ee8354396683acdb7b6b2674b4875383b8079059f1e08ef0ede` |
-| `plantilla-en/DESIGN.md` | 3042 | `effbf122fc26598639460b61d8d007178f3a78a504be8d3879f8f44de15913fd` |
+| `plantilla-en/DESIGN.md` | 3745 | `4bbc5bced3c4aa954fa8a805a5fc0f333428249336beec5b6d2e5e9c8cd38e90` |
 | `plantilla-en/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla-en/views/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla-en/wiki/concepts/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
@@ -385,7 +391,7 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 | `plantilla/.claude/commands/query.md` | 1650 | `42f1ac1d1f74bf694e8a9b53488e2e9e4ef7c6c4fdcc16b0c777f2585c7a9fc1` |
 | `plantilla/.claude/settings.json` | 97 | `9e1b14e1893babed5c324c8197f3f6d5f8eb8ddd80eccfa5f2b4b3d6d59da32b` |
 | `plantilla/CLAUDE.md` | 11429 | `168f87ceef72f683427f1ad3fe2fe408a7091bb6e3f24fc6dbef994eb60814f9` |
-| `plantilla/DESIGN.md` | 3043 | `5908e6506b4ea8e43b947af0398ee23cf0d73f9540191b10a301d9a960cbf58c` |
+| `plantilla/DESIGN.md` | 3787 | `e9c7a92cea464ac7157e848d769946f78f85b07952bc427094415147aaa6bc32` |
 | `plantilla/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/vistas/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `plantilla/wiki/conceptos/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
@@ -410,7 +416,7 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 | `tests/vault_ejemplo/.claude/settings.json` | 97 | `9e1b14e1893babed5c324c8197f3f6d5f8eb8ddd80eccfa5f2b4b3d6d59da32b` |
 | `tests/vault_ejemplo/.second-brain.json` | 15 | `bcee4e1f1409c260ca68215afebcba8531ccc19f63b18a181cf6be8b287fe09e` |
 | `tests/vault_ejemplo/CLAUDE.md` | 11435 | `12b4b7497c7c73773b1d1e1c48276f63b3cc88e10277b2d56b2cfedac127a3d8` |
-| `tests/vault_ejemplo/DESIGN.md` | 3043 | `5908e6506b4ea8e43b947af0398ee23cf0d73f9540191b10a301d9a960cbf58c` |
+| `tests/vault_ejemplo/DESIGN.md` | 3787 | `e9c7a92cea464ac7157e848d769946f78f85b07952bc427094415147aaa6bc32` |
 | `tests/vault_ejemplo/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `tests/vault_ejemplo/raw/.hashes.json` | 240 | `001f75e1d6ed573eb120c7fb38644cec88dcfc4cd058eba588f30a55035a40ca` |
 | `tests/vault_ejemplo/raw/2026-09-01-ejemplo-articulo-repaso-espaciado.md` | 1025 | `57cb3f29ce341a14402a136446727040b4bb6d329c13d283018dada24ad1bc8a` |
@@ -432,7 +438,7 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 | `tests/vault_example_en/.claude/settings.json` | 97 | `9e1b14e1893babed5c324c8197f3f6d5f8eb8ddd80eccfa5f2b4b3d6d59da32b` |
 | `tests/vault_example_en/.second-brain.json` | 15 | `cba21574b04097a326513516b95c4d5f1e74ed963aa2bdf3de6145602d495d8e` |
 | `tests/vault_example_en/CLAUDE.md` | 11092 | `e1abef9721bc00b49eff659cd741f3620eab98a960361af69b10a8d9299e1d2e` |
-| `tests/vault_example_en/DESIGN.md` | 3042 | `effbf122fc26598639460b61d8d007178f3a78a504be8d3879f8f44de15913fd` |
+| `tests/vault_example_en/DESIGN.md` | 3745 | `4bbc5bced3c4aa954fa8a805a5fc0f333428249336beec5b6d2e5e9c8cd38e90` |
 | `tests/vault_example_en/raw/.gitkeep` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `tests/vault_example_en/raw/.hashes.json` | 238 | `6d865a6f4c8eb3f61905309fec69e0c659fe3b1b0b8403368d2ce57b6c5976de` |
 | `tests/vault_example_en/raw/2026-09-01-example-article-spaced-repetition.md` | 950 | `a1352ec640bdaddfd34333288f4945df73a0e47e4ab175b0ccba236896c0cdba` |
@@ -491,6 +497,12 @@ Español: [README.md](README.md)
 # Second brain kit
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
+
+## What's new · v1.2.1 (2026-12-25)
+
+Four new rules in `DESIGN.md`: one section at a time, collections as thumbnails, no all-caps labels, and tags only for the exception.
+
+**To update a wiki you already had:** copy those four lines from `plantilla-en/DESIGN.md` (sections 3 and 4) into your `DESIGN.md`. Do not replace the file if you already adapted it with `/style`.
 
 ## What's new · v1.2.0 (2026-12-24)
 
@@ -807,6 +819,12 @@ English: [README.en.md](README.en.md)
 # Second brain kit
 
 Kit para montar un «second brain» con Claude Code y Obsidian siguiendo el patrón **LLM Wiki** de Andrej Karpathy, más un conjunto de reglas propias (**Reglas MAESTRO**) y dos scripts que las vigilan (`lint.py` y `log.py`).
+
+## Novedades · v1.2.1 (25-dic-2026)
+
+Cuatro reglas nuevas en `DESIGN.md`: una sección a la vez, colecciones en miniaturas, rótulos sin mayúsculas y etiqueta solo en la excepción.
+
+**Para actualizar una wiki que ya tenías:** copia esas cuatro líneas de `plantilla/DESIGN.md` (secciones 3 y 4) a tu `DESIGN.md`. No reemplaces el archivo si ya lo adaptaste con `/estilo`.
 
 ## Novedades · v1.2.0 (24-dic-2026)
 
@@ -2200,6 +2218,8 @@ This block is the only source of colors: every view copies it as is into its `<s
 - Designed at 390 px wide, then widened. Nothing overflows sideways; a wide table scrolls inside its own frame.
 - Anything tappable is 44 px or more and reachable with the keyboard, with a visible focus.
 - Essentials first; detail opens on request (`<details>`). Folded content looks tappable: it carries its "+" sign.
+- One section at a time: a page with several sections opens on the essentials and shows each one alone, with "Back" and a step to the next. A short page is not split.
+- A long collection (images, templates, samples) is shown as thumbnails with only their names. Tapping one opens it in full, and "Back" returns to the same place in the list.
 - Light and dark, both checked.
 - Motion only where it explains something, and still under `prefers-reduced-motion`.
 
@@ -2207,6 +2227,8 @@ This block is the only source of colors: every view copies it as is into its `<s
 
 - Little of it. Short sentences, one name for each thing.
 - No usage instructions, no "how it was made" and no repeating what the chart already says.
+- Headings and labels are written normally: no all caps and no spaced-out letters.
+- A tag only for the exception: "Draft" yes, "Active" no. The states in section 2 do not count: they always carry their word.
 - Text that is already validated is copied as is; it is not rewritten to make it fit.
 
 ## 5. Data
@@ -2232,6 +2254,7 @@ This block is the only source of colors: every view copies it as is into its `<s
 ## 8. History
 
 - Starting point from the kit (v1.2.0).
+- 2026-12-25 (v1.2.1): one section at a time and collections as thumbnails (section 3); no all-caps labels and tags only for the exception (section 4).
 ````
 
 ### plantilla-en/raw/.gitkeep
@@ -2889,6 +2912,8 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 - Se diseña a 390 px de ancho y luego se ensancha. Nada se sale de lado; una tabla ancha se desliza dentro de su marco.
 - Lo que se toca mide 44 px o más y se alcanza con el teclado, con el foco visible.
 - Primero lo esencial; el detalle se abre al pedirlo (`<details>`). Lo plegado se ve tocable: lleva su signo «+».
+- Una sección a la vez: una página con varias secciones abre en lo esencial y enseña cada una sola, con «Atrás» y el paso a la siguiente. Una página corta no se parte.
+- Una colección larga (imágenes, plantillas, muestras) va en miniaturas con solo su nombre. Al tocar una se abre completa, y «Volver» regresa al mismo lugar de la lista.
 - Claro y oscuro, los dos revisados.
 - Movimiento solo donde explica algo, y quieto con `prefers-reduced-motion`.
 
@@ -2896,6 +2921,8 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 
 - Poco. Frases cortas, un solo nombre para cada cosa.
 - Sin instrucciones de uso, sin «cómo se hizo» y sin repetir lo que la gráfica ya dice.
+- Títulos, rótulos y etiquetas se escriben normal: sin todo en mayúsculas y sin letra espaciada.
+- Etiqueta solo en la excepción: «Borrador» sí, «Activo» no. Los estados de la sección 2 no cuentan: llevan siempre su palabra.
 - El texto ya validado se copia tal cual; no se reescribe para que quepa.
 
 ## 5. Datos
@@ -2921,6 +2948,7 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 ## 8. Historial
 
 - Punto de partida del kit (v1.2.0).
+- 25-dic-2026 (v1.2.1): una sección a la vez y colecciones en miniaturas (sección 3); rótulos sin mayúsculas y etiqueta solo en la excepción (sección 4).
 ````
 
 ### plantilla/raw/.gitkeep
@@ -6073,6 +6101,8 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 - Se diseña a 390 px de ancho y luego se ensancha. Nada se sale de lado; una tabla ancha se desliza dentro de su marco.
 - Lo que se toca mide 44 px o más y se alcanza con el teclado, con el foco visible.
 - Primero lo esencial; el detalle se abre al pedirlo (`<details>`). Lo plegado se ve tocable: lleva su signo «+».
+- Una sección a la vez: una página con varias secciones abre en lo esencial y enseña cada una sola, con «Atrás» y el paso a la siguiente. Una página corta no se parte.
+- Una colección larga (imágenes, plantillas, muestras) va en miniaturas con solo su nombre. Al tocar una se abre completa, y «Volver» regresa al mismo lugar de la lista.
 - Claro y oscuro, los dos revisados.
 - Movimiento solo donde explica algo, y quieto con `prefers-reduced-motion`.
 
@@ -6080,6 +6110,8 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 
 - Poco. Frases cortas, un solo nombre para cada cosa.
 - Sin instrucciones de uso, sin «cómo se hizo» y sin repetir lo que la gráfica ya dice.
+- Títulos, rótulos y etiquetas se escriben normal: sin todo en mayúsculas y sin letra espaciada.
+- Etiqueta solo en la excepción: «Borrador» sí, «Activo» no. Los estados de la sección 2 no cuentan: llevan siempre su palabra.
 - El texto ya validado se copia tal cual; no se reescribe para que quepa.
 
 ## 5. Datos
@@ -6105,6 +6137,7 @@ Este bloque es la única fuente de colores: cada vista lo copia tal cual en su `
 ## 8. Historial
 
 - Punto de partida del kit (v1.2.0).
+- 25-dic-2026 (v1.2.1): una sección a la vez y colecciones en miniaturas (sección 3); rótulos sin mayúsculas y etiqueta solo en la excepción (sección 4).
 ````
 
 ### tests/vault_ejemplo/raw/.gitkeep
@@ -7907,6 +7940,8 @@ This block is the only source of colors: every view copies it as is into its `<s
 - Designed at 390 px wide, then widened. Nothing overflows sideways; a wide table scrolls inside its own frame.
 - Anything tappable is 44 px or more and reachable with the keyboard, with a visible focus.
 - Essentials first; detail opens on request (`<details>`). Folded content looks tappable: it carries its "+" sign.
+- One section at a time: a page with several sections opens on the essentials and shows each one alone, with "Back" and a step to the next. A short page is not split.
+- A long collection (images, templates, samples) is shown as thumbnails with only their names. Tapping one opens it in full, and "Back" returns to the same place in the list.
 - Light and dark, both checked.
 - Motion only where it explains something, and still under `prefers-reduced-motion`.
 
@@ -7914,6 +7949,8 @@ This block is the only source of colors: every view copies it as is into its `<s
 
 - Little of it. Short sentences, one name for each thing.
 - No usage instructions, no "how it was made" and no repeating what the chart already says.
+- Headings and labels are written normally: no all caps and no spaced-out letters.
+- A tag only for the exception: "Draft" yes, "Active" no. The states in section 2 do not count: they always carry their word.
 - Text that is already validated is copied as is; it is not rewritten to make it fit.
 
 ## 5. Data
@@ -7939,6 +7976,7 @@ This block is the only source of colors: every view copies it as is into its `<s
 ## 8. History
 
 - Starting point from the kit (v1.2.0).
+- 2026-12-25 (v1.2.1): one section at a time and collections as thumbnails (section 3); no all-caps labels and tags only for the exception (section 4).
 ````
 
 ### tests/vault_example_en/raw/.gitkeep
