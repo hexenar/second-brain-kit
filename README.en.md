@@ -4,6 +4,16 @@ Español: [README.md](README.md)
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
 
+## What's new · v1.2.0 (2026-12-24)
+
+- **A lock on what must not be touched.** Every new wiki ships with `.claude/settings.json`, which denies Claude any edit to `raw/` and `wiki/log.md`. Before, only the text said so.
+- **A design language that lives in the wiki.** `DESIGN.md` holds colors, type and rules; `/style` adapts it to you with a few questions and a sample.
+- **Looking instead of reading.** `/show` makes an HTML page with the progress of the work, a mockup with variants or the explanation of a topic.
+- **Cross-check before writing** (MAESTRO rule 12). `/ingest` compares the new source with what the wiki already says and shows what does not match; `/lint` cross-checks three pairs of pages.
+- **Three new lint warnings** (a view that loads something from the internet, a color outside `DESIGN.md`, low contrast) and five lessons from use (15 to 19).
+
+**To update a wiki you already had:** copy `scripts/lint.py`, the commands in `plantilla-en/.claude/commands/`, `plantilla-en/.claude/settings.json` and `plantilla-en/DESIGN.md`. If you already have a `settings.json`, do not replace it: add the two lines of the new one to its `permissions.deny`. From `plantilla-en/CLAUDE.md`, bring into your `CLAUDE.md` the "Views and design language" section, rule 12 and the new rows of "What is checked and how".
+
 ## What's new · v1.1.0 (2026-12-14)
 
 - **The lint checks more on its own.** Eight new warnings, which do not change the GREEN/RED result: a source page without a "Skeptical pass", a page without a closing confidence line, confidence above 0.7 with a single source, a page name that is not kebab-case, a `raw/` source without a date, a `[[pending:x]]` when `x` already has a page, a link to a section that does not exist, and a table with rows of different widths.
@@ -41,6 +51,9 @@ One way to see it: Obsidian is the IDE, the LLM is the programmer, and the wiki 
 - `scripts/lint.py`: the programmatic part of LINT, with a GREEN/RED result, plus warnings that do not change it (sources not yet ingested, a missing skeptical pass or closing confidence, high confidence with a single source, names off the convention).
 - `scripts/log.py`: an append-only log and a sha256 record of every source in `raw/` (to detect whether anyone modified it).
 - The **MAESTRO rules** (their own section below), kept apart from what is Karpathy's.
+- `/show [progress | mockup | explain]`: an HTML page to see how the work is going, choose between variants or understand a topic. It stays in `views/` and does not count as a wiki page.
+- `/style`: creates or adjusts `DESIGN.md`, the design language of those pages.
+- A lock (`.claude/settings.json`) that denies Claude any edit to `raw/` and `wiki/log.md`.
 - `/consolidate [page or topic]`: re-reads the sources of the oldest pages, checks every claim and proposes corrections as a diff (weekly or monthly; not one of Karpathy's operations).
 - Two languages: Spanish (the default) and English. With `--lang en`, the vault comes from `plantilla-en/` (schema, commands and frontmatter fields in English) and the scripts answer in English.
 
@@ -132,11 +145,20 @@ The answer cites pages and sources, states its confidence and says what the wiki
 
 Or from the terminal: `python3 scripts/lint.py .`. Once a week or after several ingests is a good rhythm.
 
+### 7. See how it is going (optional)
+
+```text
+/style
+/show progress
+```
+
+`/style` asks you a few questions and leaves your design in `DESIGN.md`. `/show` creates a page in `views/` that opens in the browser, offline.
+
 ## What each script does
 
 | Script | Usage | What it does |
 |---|---|---|
-| `init_vault.py` | `python3 init_vault.py <path> [--name X] [--lang es\|en] [--force] [--git]` | Creates a vault from `plantilla-en/` (with `--lang en`; `plantilla/` otherwise), copies the scripts and writes `.second-brain.json` with the language. `--nombre` is a synonym of `--name`. `--force` allows a non-empty folder: it overwrites the template files (including `wiki/index.md` and `wiki/log.md`) without deleting anything else; use it with care. |
+| `init_vault.py` | `python3 init_vault.py <path> [--name X] [--lang es\|en] [--force] [--git]` | Creates a vault from `plantilla-en/` (with `--lang en`; `plantilla/` otherwise), copies the scripts and writes `.second-brain.json` with the language. `--nombre` is a synonym of `--name`. `--force` allows a non-empty folder: it overwrites the template files (including `wiki/index.md` and `wiki/log.md`) without deleting anything else, and keeps `.claude/settings.json` and `DESIGN.md` if they already exist; use it with care. |
 | `scripts/log.py` | `python3 scripts/log.py <vault> INGEST\|QUERY\|LINT "description" [--raw raw/file ...] [--fecha YYYY-MM-DD] [--lang es\|en]` | Appends `YYYY-MM-DD \| OP \| description` to the end of `wiki/log.md` (never rewrites). With `--raw`, stores the sha256 of each source the first time (never overwrites it). |
 | `scripts/lint.py` | `python3 scripts/lint.py [vault] [--json] [--hoy YYYY-MM-DD] [--lang es\|en]` | Programmatic review of the wiki. Exit 0 = GREEN, 1 = RED, 2 = error while running it. |
 | `empaquetar.py` | `python3 empaquetar.py [--lang es\|en]` | Generates the single file `dist/INSTRUCTIONS_second-brain-kit_en.md` (with `--lang en`; `dist/INSTRUCTIVO_second-brain-kit.md` otherwise). |
@@ -163,6 +185,21 @@ The first line is the verdict: `LINT: GREEN (0 failures)` or `LINT: RED (N failu
 | *warning* `raw_unhashed` | A source in `raw/` that is not registered (not ingested yet). | Ingest it with `/ingest`. |
 | *warning* `command_without_quadrant` | A command in `.claude/commands/` has no `Quadrant:` line (MAESTRO rule 11). | Add the line with the quadrant and who frames, acts and learns. |
 | *warning* `wiki_larger_than_raw` | With at least 100 KB of sources, the wiki (without `index.md` and `log.md`) weighs more than `raw/`: it is probably copying instead of distilling. | Summarize the pages that repeat their source. |
+| *warning* `no_skeptical_pass` | A source page without the "## Skeptical pass" section. | Add the section. |
+| *warning* `no_closing_confidence` | The last line does not state the confidence. | Add `**Confidence:** X — reason`. |
+| *warning* `high_confidence_single_source` | Confidence above 0.7 with a single source (MAESTRO rule 4). | Lower the confidence, add another source or write down the refutation attempt. |
+| *warning* `name_not_kebab` | The page name is not kebab-case without accents. | Rename it and update its links; that is your decision. |
+| *warning* `raw_undated` | A source in `raw/` does not start with its date. | Rename it yourself, before ingesting it. |
+| *warning* `pending_promotable` | `[[pending:x]]` when `x` already has a page. | Turn it into a normal link, with its reciprocal. |
+| *warning* `missing_section` | `[[x#Section]]` points to a section that does not exist. | Correct the name or drop the `#…`. |
+| *warning* `uneven_table` | A row has more or fewer cells than its header. | Compare with the source; usually an unescaped bar or a lost cell. |
+| *warning* `view_uses_network` | A page in `views/` loads something from the internet. | Remove it or put it inside the file. |
+| *warning* `view_stray_color` | A view uses a color that is not in `DESIGN.md`. | Use its variables, or propose the color there. |
+| *warning* `low_contrast` | Two colors in `DESIGN.md` give less than 4.5:1. | Darken or lighten one. |
+
+### What the lock stops and what it does not
+
+`.claude/settings.json` denies Claude's editing tools on `raw/` and `wiki/log.md`, and also the terminal commands that Claude Code recognizes as writes (for example, `echo … >> wiki/log.md`). `scripts/log.py` keeps working. It is not a complete barrier: a script that opens the file by itself can get through. That is why the lint still checks the sha256 of `raw/`, and why it is worth keeping the wiki in git (`--git`) to recover the log. It does not stop you: the lock is only for Claude. Details in the [permissions documentation](https://code.claude.com/docs/en/permissions).
 
 ## Optional tools
 
@@ -200,10 +237,11 @@ Rules of our own, **not part of Karpathy's pattern**. They live in full in `plan
 9. Every new rule is born with its check (script or lint item); otherwise it is only a suggestion.
 10. Never infer factual content from memory: if it is not in the wiki or in `raw/`, say so.
 11. Every operation declares its quadrant in the decision matrix and who frames, acts and learns, in a `Quadrant:` line of its command; the lint warns if it is missing.
+12. Cross-check before writing: the new source is compared with what the wiki already says about the same study or topic, and what does not match is shown before correcting it.
 
 ## Who decides what (AI decision matrix)
 
-Each operation of the kit is placed on the AI decision matrix by Sebastian, Weill, Haskamp and vom Brocke (MIT Sloan, 2026): `/query` is exploratory, `/lint` is routine (a script decides it, not a model), `/ingest` and `/consolidate` are consequential, and changes to `CLAUDE.md`, categories and rules are strategic. Each command declares it in its `Quadrant:` line (MAESTRO rule 11). The framework, the full split and how to place a new operation: [docs/decision-rights.md](docs/decision-rights.md).
+Each operation of the kit is placed on the AI decision matrix by Sebastian, Weill, Haskamp and vom Brocke (MIT Sloan, 2026): `/query` and `/show` are exploratory, `/lint` is routine (a script decides it, not a model), `/ingest` and `/consolidate` are consequential, and `/style` and changes to `CLAUDE.md`, categories and rules are strategic. Each command declares it in its `Quadrant:` line (MAESTRO rule 11). The framework, the full split and how to place a new operation: [docs/decision-rights.md](docs/decision-rights.md).
 
 ## Lessons from use
 
@@ -222,7 +260,10 @@ second-brain-kit/
 ├── plantilla/                Spanish template (the default)
 ├── plantilla-en/             what is copied to every new English vault
 │   ├── CLAUDE.md             wiki schema + MAESTRO rules
-│   ├── .claude/commands/     /ingest, /query, /lint, /consolidate
+│   ├── DESIGN.md             design language of the views
+│   ├── .claude/settings.json lock on raw/ and wiki/log.md
+│   ├── .claude/commands/     /ingest, /query, /lint, /consolidate, /show, /style
+│   ├── views/                HTML pages from /show
 │   ├── raw/                  raw sources (immutable)
 │   └── wiki/                 index.md, log.md, concepts/, entities/, sources/
 ├── scripts/                  lint.py and log.py (copied to every vault)
@@ -239,8 +280,11 @@ A vault created with `init_vault.py --lang en` looks like this:
 ```text
 my-wiki/
 ├── CLAUDE.md
+├── DESIGN.md                 design language
 ├── .second-brain.json        vault language: {"lang": "en"}
-├── .claude/commands/{ingest,query,lint,consolidate}.md
+├── .claude/settings.json     lock on raw/ and wiki/log.md
+├── .claude/commands/{ingest,query,lint,consolidate,show,style}.md
+├── views/                    YYYY-MM-DD-name.html
 ├── raw/                      .hashes.json + your sources YYYY-MM-DD-*.md
 ├── scripts/{lint,log}.py
 └── wiki/
@@ -250,7 +294,7 @@ my-wiki/
     └── sources/
 ```
 
-`tests/vault_example_en/` is a good model of the format: open it in Obsidian to see pages with frontmatter, a skeptical pass, reciprocal links and `[[pending:...]]`.
+`tests/vault_example_en/` is a good model of the format: open it in Obsidian to see pages with frontmatter, a skeptical pass, reciprocal links and `[[pending:...]]`. Its `views/` folder has a progress page made with `DESIGN.md`.
 
 ## Frequently asked questions
 

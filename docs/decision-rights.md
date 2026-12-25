@@ -31,12 +31,14 @@ Two axes sort decisions: **ambiguity** (is it clear what has to be decided?) and
 | `/lint` | Routine | **script** (fixed rules in `lint.py`) | **script** | **script** (GREEN/RED); the human only looks when it turns RED | The actor is a script, not a model |
 | `/ingest` | Consequential: everything else rests on the wiki | human with AI (5-step plan and a question) | human with AI (changes to existing pages arrive as a diff to approve) | human + script (lint GREEN and log) | More conservative, on purpose |
 | `/consolidate` (added by the kit) | Consequential: it corrects pages everything else rests on | human with AI (focus or the 5 oldest pages) | human with AI (the AI proposes corrections as a diff; the human approves) | human + script (lint GREEN and log) | More conservative, on purpose |
+| `/show` (added by the kit) | Exploratory: a view is thrown away and redone | human (what they want to see) | AI | human (looks, chooses and corrects) | None; publishing the view off the machine needs an OK |
+| `/style` (added by the kit) | Strategic: it decides how everything after it looks | human with AI | human with AI (change to `DESIGN.md` as a diff) | human | None |
 | `CLAUDE.md`, categories, new rules | Strategic | human with AI | human | human | None; rule 9 requires every rule to be born with its check |
 
 ## What the framework lacks and the kit adds
 
 1. **A fourth participant: the rule or the script.** When the result must come out the same every time and be auditable, a language model does not decide. In the kit, the lint and the sha256 register of `raw/` are code.
-2. **An exit lock.** Besides risk, what matters is whether something leaves or gets deleted: `raw/` is immutable, `wiki/log.md` only grows and pages are archived instead of deleted. None of that depends on the quadrant.
+2. **An exit lock.** Besides risk, what matters is whether something leaves or gets deleted: `raw/` is immutable, `wiki/log.md` only grows and pages are archived instead of deleted. None of that depends on the quadrant, and the first two also carry a denied permission in `.claude/settings.json`.
 3. **Every operation declares its quadrant.** Each command in `.claude/commands/` states in one line its quadrant and who frames, acts and learns. The split is written down and does not rely on anyone's memory. The lint warns when a command does not declare it (MAESTRO rule 11).
 
 ## How to use it when you add an operation

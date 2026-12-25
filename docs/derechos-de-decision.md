@@ -31,12 +31,14 @@ Dos ejes ordenan las decisiones: **ambigüedad** (¿está claro qué hay que dec
 | `/lint` | Rutina | **script** (reglas fijas en `lint.py`) | **script** | **script** (VERDE/ROJO); el humano solo mira si sale ROJO | El que actúa es un script, no un modelo |
 | `/ingest` | Consecuencial: todo lo demás se apoya en la wiki | humano con IA (plan de 5 pasos y pregunta) | humano con IA (los cambios a páginas existentes llegan como diff para aprobar) | humano + script (lint en VERDE y log) | Más conservador, a propósito |
 | `/consolidar` (añadido del kit) | Consecuencial: corrige páginas en las que se apoya todo lo demás | humano con IA (foco o las 5 páginas más antiguas) | humano con IA (la IA propone correcciones como diff; el humano aprueba) | humano + script (lint en VERDE y log) | Más conservador, a propósito |
+| `/mostrar` (añadido del kit) | Exploratorio: una vista se tira y se rehace | humano (qué quiere ver) | IA | humano (mira, elige y corrige) | Ninguna; publicar la vista fuera de la máquina pide OK |
+| `/estilo` (añadido del kit) | Estratégico: decide cómo se ve todo lo que sigue | humano con IA | humano con IA (cambio a `DESIGN.md` como diff) | humano | Ninguna |
 | `CLAUDE.md`, categorías, reglas nuevas | Estratégico | humano con IA | humano | humano | Ninguna; la regla 9 obliga a que cada regla nazca con su chequeo |
 
 ## Lo que el marco no trae y el kit añade
 
 1. **Un cuarto participante: la regla o el script.** Cuando el resultado tiene que salir igual cada vez y poder auditarse, no decide un modelo de lenguaje. En el kit, el lint y el registro sha256 de `raw/` son código.
-2. **Un candado de salida.** Además del riesgo cuenta si algo sale o se borra: `raw/` es inmutable, `wiki/log.md` solo crece y las páginas se archivan en vez de borrarse. Nada de eso depende del cuadrante.
+2. **Un candado de salida.** Además del riesgo cuenta si algo sale o se borra: `raw/` es inmutable, `wiki/log.md` solo crece y las páginas se archivan en vez de borrarse. Nada de eso depende del cuadrante, y los dos primeros llevan además un permiso negado en `.claude/settings.json`.
 3. **Cada operación declara su cuadrante.** Cada comando de `.claude/commands/` dice en una línea en qué cuadrante está y quién define, actúa y aprende. Así el reparto queda escrito y no depende de la memoria de nadie. El lint avisa si un comando no lo declara (regla MAESTRO 11).
 
 ## Cómo usarlo al crear una operación nueva

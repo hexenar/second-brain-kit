@@ -2,7 +2,8 @@
 """Lint de la wiki: frontmatter, categorías, enlaces, huérfanas, reciprocidad,
 caducidad, índice, integridad de raw/, cuadrante declarado en cada comando,
 tamaño de la wiki frente a sus fuentes, forma de las páginas (paso escéptico,
-confianza al final, nombres) y texto (pendientes promovibles, secciones, tablas).
+confianza al final, nombres), texto (pendientes promovibles, secciones, tablas) y
+vistas HTML frente a DESIGN.md (recursos de red, colores sueltos, contraste).
 
 Uso:    python3 scripts/lint.py [vault] [--json] [--hoy AAAA-MM-DD] [--lang es|en]
 Salida: exit 0 si VERDE (sin fallos), 1 si ROJO (hay fallos), 2 si error de uso.
@@ -51,6 +52,19 @@ MINIMO_RAW_KB = 100
 # Regla MAESTRO 4: por encima de esta confianza, una página con una sola fuente
 # debe dejar constancia del intento de refutarla o de hallar la fuente primaria.
 CONFIANZA_ALTA = 0.7
+# Lenguaje de diseño: DESIGN.md en la raíz del vault; las páginas HTML van en esta carpeta.
+ARCHIVO_DISENO = "DESIGN.md"
+CARPETA_VISTAS = {"es": "vistas", "en": "views"}
+# Texto sobre fondo que debe leerse: contraste mínimo 4.5:1 (WCAG 2, nivel AA).
+CONTRASTE_MINIMO = 4.5
+PARES_CONTRASTE = {
+    "es": [("tinta", "fondo"), ("tinta", "superficie"), ("tinta-suave", "fondo"), ("tinta-suave", "superficie"),
+           ("acento", "fondo"), ("acento", "superficie"), ("sobre-acento", "acento"),
+           ("bien", "superficie"), ("atencion", "superficie"), ("alto", "superficie")],
+    "en": [("ink", "bg"), ("ink", "surface"), ("ink-soft", "bg"), ("ink-soft", "surface"),
+           ("accent", "bg"), ("accent", "surface"), ("on-accent", "accent"),
+           ("good", "surface"), ("caution", "surface"), ("stop", "surface")],
+}
 # -----------------------------------------------------------------------------
 
 IDIOMAS = ("es", "en")
@@ -74,7 +88,8 @@ IDS_EN = {
     "confianza_alta_fuente_unica": "high_confidence_single_source",
     "nombre_no_kebab": "name_not_kebab", "raw_sin_fecha": "raw_undated",
     "pendiente_promovible": "pending_promotable", "seccion_inexistente": "missing_section",
-    "tabla_descuadrada": "uneven_table",
+    "tabla_descuadrada": "uneven_table", "vista_con_red": "view_uses_network",
+    "vista_color_suelto": "view_stray_color", "contraste_bajo": "low_contrast",
 }
 # Claves del JSON de un vault en inglés (en español se conservan las de siempre).
 CLAVES_EN = {"estado": "status", "fallos": "failures", "avisos": "warnings", "paginas": "pages",
@@ -125,6 +140,10 @@ TEXTOS = {
         "pendiente_promovible": "[[{enlace}]] ya tiene página ({pagina}): puede promoverse a enlace",
         "seccion_inexistente": "[[{enlace}]] apunta a una sección que no existe en {pagina}",
         "tabla_descuadrada": "tabla con una fila de {n} celdas bajo un encabezado de {m}: «{fila}»",
+        "vista_con_red": "carga algo de internet ({recurso}): una vista debe abrirse sin red y no avisar a nadie",
+        "vista_color_suelto": "colores que no están en DESIGN.md: {colores}",
+        "contraste_bajo": "--{texto} sobre --{fondo} da {valor:.2f}:1 en el bloque :root n.º {n} "
+                          "(mínimo {minimo}:1)",
         "sin_yaml": "error: falta PyYAML. Instálalo con: pip install pyyaml",
         "hoy_invalida": "argument --hoy: fecha inválida '{valor}' (usa AAAA-MM-DD)",
         "no_es_vault": "error: {vault} no parece un vault (no tiene carpeta wiki/)",
@@ -173,6 +192,10 @@ TEXTOS = {
         "pendiente_promovible": "[[{enlace}]] already has a page ({pagina}): it can be promoted to a link",
         "seccion_inexistente": "[[{enlace}]] points to a section that does not exist in {pagina}",
         "tabla_descuadrada": "table with a row of {n} cells under a header of {m}: \"{fila}\"",
+        "vista_con_red": "loads something from the internet ({recurso}): a view must open offline and notify nobody",
+        "vista_color_suelto": "colors that are not in DESIGN.md: {colores}",
+        "contraste_bajo": "--{texto} on --{fondo} gives {valor:.2f}:1 in :root block no. {n} "
+                          "(minimum {minimo}:1)",
         "sin_yaml": "error: PyYAML is missing. Install it with: pip install pyyaml",
         "hoy_invalida": "argument --hoy: invalid date '{valor}' (use YYYY-MM-DD)",
         "no_es_vault": "error: {vault} does not look like a vault (no wiki/ folder)",
@@ -193,6 +216,16 @@ RE_SEPARADOR_TABLA = re.compile(r"\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?")
 RE_BARRA = re.compile(r"(?<!\\)\|")
 RE_KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 RE_PREFIJO_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}-.")
+RE_HEX = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z_-])")
+# Solo donde un #abc es un color: <style>, style="…" y los atributos de color de SVG.
+RE_ESTILOS = re.compile(r"<style[^>]*>(.*?)</style>|\bstyle\s*=\s*\"([^\"]*)\"|\bstyle\s*=\s*'([^']*)'"
+                        r"|\b(?:fill|stroke|stop-color)\s*=\s*[\"']?(#[0-9a-fA-F]+)", re.S | re.I)
+# Un enlace <a href="https://…"> no carga nada; esto sí.
+RE_RED = re.compile(r"\b(?:src|srcset|poster)\s*=\s*[\"']?\s*(?:https?:)?//[^\s\"'>]+"
+                    r"|<link\b[^>]*\bhref\s*=\s*[\"']?(?:https?:)?//[^\s\"'>]+"
+                    r"|@import\s+[^;]+|url\(\s*[\"']?(?:https?:)?//[^)]+", re.I)
+RE_RAIZ_CSS = re.compile(r":root\s*\{([^}]*)\}")
+RE_VARIABLE = re.compile(r"--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*(?:;|$)")
 
 
 class ErrorLint(Exception):
@@ -436,6 +469,61 @@ def comandos_sin_cuadrante(vault: Path, idioma: str) -> list:
     return avisos
 
 
+def color_largo(color: str) -> str:
+    """#ABC → #aabbcc; en minúsculas y sin transparencia, para comparar."""
+    c = color.lstrip("#").lower()
+    if len(c) in (3, 4):
+        c = "".join(letra * 2 for letra in c)
+    return "#" + c[:6]
+
+
+def contraste(a: str, b: str) -> float:
+    """Razón de contraste de WCAG 2 entre dos colores hexadecimales."""
+    def luminancia(color):
+        canales = [int(color_largo(color)[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        lineales = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in canales]
+        return 0.2126 * lineales[0] + 0.7152 * lineales[1] + 0.0722 * lineales[2]
+    claro, oscuro = sorted((luminancia(a), luminancia(b)), reverse=True)
+    return (claro + 0.05) / (oscuro + 0.05)
+
+
+def avisos_de_diseno(vault: Path, idioma: str) -> list:
+    """Avisos sobre DESIGN.md (contraste) y las vistas HTML (red y colores fuera del lenguaje)."""
+    T = TEXTOS[idioma]
+    avisos = []
+    diseno = vault / ARCHIVO_DISENO
+    permitidos = None
+    if diseno.is_file():
+        texto = diseno.read_text(encoding="utf-8-sig")
+        permitidos = {color_largo(c) for c in RE_HEX.findall(texto)}
+        colores = {}
+        for n, bloque in enumerate(RE_RAIZ_CSS.findall(texto), 1):
+            colores = {**colores, **dict(RE_VARIABLE.findall(bloque))}  # el modo oscuro hereda lo que no redefine
+            for letra, fondo in PARES_CONTRASTE[idioma]:
+                if letra in colores and fondo in colores:
+                    valor = contraste(colores[letra], colores[fondo])
+                    if valor < CONTRASTE_MINIMO:
+                        avisos.append({"tipo": "contraste_bajo", "archivo": ARCHIVO_DISENO,
+                                       "detalle": T["contraste_bajo"].format(
+                                           texto=letra, fondo=fondo, valor=valor, n=n, minimo=CONTRASTE_MINIMO)})
+    carpeta = vault / CARPETA_VISTAS[idioma]
+    for ruta in sorted(carpeta.rglob("*.html")) if carpeta.is_dir() else []:
+        if not ruta.is_file() or oculto(ruta.relative_to(carpeta)):
+            continue
+        rel = ruta.relative_to(vault).as_posix()
+        html = ruta.read_text(encoding="utf-8-sig")
+        red = RE_RED.search(html)
+        if red:
+            avisos.append({"tipo": "vista_con_red", "archivo": rel,
+                           "detalle": T["vista_con_red"].format(recurso=una_linea(red.group(0))[:80])})
+        if permitidos is not None:
+            usados = {color_largo(c) for grupos in RE_ESTILOS.findall(html) for c in RE_HEX.findall(" ".join(grupos))}
+            if usados - permitidos:
+                avisos.append({"tipo": "vista_color_suelto", "archivo": rel, "detalle":
+                               T["vista_color_suelto"].format(colores=", ".join(sorted(usados - permitidos)))})
+    return avisos
+
+
 def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
     """Revisa el vault y devuelve {"estado", "fallos", "avisos", "paginas"}.
 
@@ -546,6 +634,9 @@ def lint(vault: Path, hoy: dt.date, idioma: str = "es") -> dict:
 
     # 8) Texto: pendientes que ya tienen página, secciones que no existen y tablas descuadradas.
     avisos += avisos_de_texto(cuerpos, paginas, idioma)
+
+    # 9) Lenguaje de diseño y vistas HTML: son avisos, no cambian el resultado.
+    avisos += avisos_de_diseno(vault, idioma)
 
     fallos.sort(key=lambda f: (TIPOS_FALLO.index(f["tipo"]), f["archivo"], f["detalle"]))
     for item in fallos + avisos:

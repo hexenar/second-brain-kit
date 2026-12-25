@@ -18,6 +18,8 @@ MARCADORES = {"es": "{{NOMBRE}}", "en": "{{NAME}}"}
 SCRIPTS = ["lint.py", "log.py"]
 CON_MARCADOR = {"CLAUDE.md", "wiki/index.md"}
 IGNORAR = {".DS_Store", "__pycache__"}
+# Con --force se conservan si ya existen: son decisiones del usuario, no texto del kit.
+CONSERVAR = {".claude/settings.json", "DESIGN.md"}
 # Lo leen lint.py y log.py para saber en qué idioma validar y responder.
 MARCADOR_IDIOMA = ".second-brain.json"
 
@@ -26,7 +28,8 @@ TEXTOS = {
         "no_carpeta": "error: {destino} existe y no es una carpeta",
         "no_vacia": "error: {destino} ya existe y no está vacía. No se tocó nada.\n"
                     "Usa otra ruta, o --force para sobrescribir los archivos de plantilla "
-                    "(incluidos wiki/index.md y wiki/log.md) sin borrar lo demás.",
+                    "(incluidos wiki/index.md y wiki/log.md) sin borrar lo demás. "
+                    "Se conservan .claude/settings.json y DESIGN.md si ya existen.",
         "creado": "Vault '{nombre}' creado en {destino} ({copiados} archivos).",
         "sin_git": "aviso: git no está instalado; se omitió git init (el vault quedó creado).",
         "git_ok": "Repositorio git inicializado.",
@@ -38,7 +41,8 @@ TEXTOS = {
         "no_carpeta": "error: {destino} exists and is not a folder",
         "no_vacia": "error: {destino} already exists and is not empty. Nothing was touched.\n"
                     "Use another path, or --force to overwrite the template files "
-                    "(including wiki/index.md and wiki/log.md) without deleting anything else.",
+                    "(including wiki/index.md and wiki/log.md) without deleting anything else. "
+                    ".claude/settings.json and DESIGN.md are kept if they already exist.",
         "creado": "Vault '{nombre}' created in {destino} ({copiados} files).",
         "sin_git": "warning: git is not installed; git init was skipped (the vault was created).",
         "git_ok": "Git repository initialized.",
@@ -84,6 +88,8 @@ def main() -> int:
     copiados = 0
     for rel in archivos_plantilla(plantilla):
         salida = destino / rel
+        if rel.as_posix() in CONSERVAR and salida.exists():
+            continue
         salida.parent.mkdir(parents=True, exist_ok=True)
         if rel.as_posix() in CON_MARCADOR:
             texto = (plantilla / rel).read_text(encoding="utf-8")
