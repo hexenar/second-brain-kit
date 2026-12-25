@@ -4,6 +4,12 @@ Español: [README.md](README.md)
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
 
+## What's new · v1.2.1 (2026-12-25)
+
+Four new rules in `DESIGN.md`: one section at a time, collections as thumbnails, no all-caps labels, and tags only for the exception.
+
+**To update a wiki you already had:** copy those four lines from `plantilla-en/DESIGN.md` (sections 3 and 4) into your `DESIGN.md`. Do not replace the file if you already adapted it with `/style`.
+
 ## What's new · v1.2.0 (2026-12-24)
 
 - **A lock on what must not be touched.** Every new wiki ships with `.claude/settings.json`, which denies Claude any edit to `raw/` and `wiki/log.md`. Before, only the text said so.

@@ -52,6 +52,8 @@ This block is the only source of colors: every view copies it as is into its `<s
 - Designed at 390 px wide, then widened. Nothing overflows sideways; a wide table scrolls inside its own frame.
 - Anything tappable is 44 px or more and reachable with the keyboard, with a visible focus.
 - Essentials first; detail opens on request (`<details>`). Folded content looks tappable: it carries its "+" sign.
+- One section at a time: a page with several sections opens on the essentials and shows each one alone, with "Back" and a step to the next. A short page is not split.
+- A long collection (images, templates, samples) is shown as thumbnails with only their names. Tapping one opens it in full, and "Back" returns to the same place in the list.
 - Light and dark, both checked.
 - Motion only where it explains something, and still under `prefers-reduced-motion`.
 
@@ -59,6 +61,8 @@ This block is the only source of colors: every view copies it as is into its `<s
 
 - Little of it. Short sentences, one name for each thing.
 - No usage instructions, no "how it was made" and no repeating what the chart already says.
+- Headings and labels are written normally: no all caps and no spaced-out letters.
+- A tag only for the exception: "Draft" yes, "Active" no. The states in section 2 do not count: they always carry their word.
 - Text that is already validated is copied as is; it is not rewritten to make it fit.
 
 ## 5. Data
@@ -84,3 +88,4 @@ This block is the only source of colors: every view copies it as is into its `<s
 ## 8. History
 
 - Starting point from the kit (v1.2.0).
+- 2026-12-25 (v1.2.1): one section at a time and collections as thumbnails (section 3); no all-caps labels and tags only for the exception (section 4).
