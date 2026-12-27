@@ -37,6 +37,15 @@ Español: [README.md](README.md)
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
 
+## What's new · v1.3.0 (2026-12-27)
+
+- **`/show` delivers with clear accounts.** A table with what Claude decided without asking you, the other options and why, plus one line with what was not checked.
+- **An explanation is tested before it is shown.** In `/show explain`, a new agent reads it as someone who does not know the topic and says where it gets lost.
+- **Four new lessons from use** (20 to 23) in `docs/lessons.md`.
+- **The tests run on their own** on GitHub with every change proposed to the kit.
+
+**To update a wiki you already had:** copy `plantilla-en/.claude/commands/show.md` into your `.claude/commands/`.
+
 ## What's new · v1.2.1 (2026-12-25)
 
 Four new rules in `DESIGN.md`: one section at a time, collections as thumbnails, no all-caps labels, and tags only for the exception.
@@ -359,19 +368,19 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 |---|---|---|
 | `.gitignore` | 59 | `817f6f8d6fc45986f43837684ed624010c05a47886bc5dae4c52ac665490bb5c` |
 | `LICENSE` | 1085 | `3a1e5065f163182fb0092bc5728694615650b8d512b74c6d0d432af1bebcbe74` |
-| `README.en.md` | 23658 | `9466644a02ac3667c7cd0e8fce2249e8fb1da8f0fa646c1bf70307ab640bf2dd` |
-| `README.md` | 24203 | `dae045c4566d75dd35de0429d9b7879c3be3e3097787ab61e56694bd31bbfa58` |
+| `README.en.md` | 24284 | `0543fbb8b867ef2ca19b1f9caa7a98958ab2d9a3ad8b2b395a7d53ee6786acf3` |
+| `README.md` | 24841 | `672a5bebffa9e7fdd8f193e0e50ec7ec091718951cbd1a62fcf3c26f72106cb0` |
 | `docs/decision-rights.md` | 4156 | `92544a7aa2943c68ee75feca191fe5805a436bfe0ab5cb4b8906da2f1d39ec83` |
 | `docs/derechos-de-decision.md` | 4310 | `ca69e1b0e371488e16faac10f99dabe5cf1c255382d9b0c89d2afc3898c2f803` |
-| `docs/lecciones-de-uso.md` | 3506 | `556f9af4636e6145b73573ae78e386560e619d6fc82d78d847328310507abff4` |
-| `docs/lessons.md` | 3464 | `cff2ce3e3628c393e6317d8e13a9a23c271e81f8b6e92c4754bd2701601b0647` |
-| `empaquetar.py` | 8804 | `10a502213f570e993003619a269e3b1ba8157e6e2ed3f592fa06c299cc91b9ee` |
+| `docs/lecciones-de-uso.md` | 4487 | `76f6d498974e67a04fd54bb18cd35874f67a9dfca0b0998578984b133fb07e6f` |
+| `docs/lessons.md` | 4450 | `56dd6398d0c33081399e91595afddc4a8e51a59c23bd127e6c19df8775242c65` |
+| `empaquetar.py` | 8815 | `ab46f937385db41b268d01d41ddbca3ee139dcddd6927d294dff5fe29ba1916d` |
 | `init_vault.py` | 5991 | `cfa7b4554fb88cd03211c9a6df5ae18689ed597cb6b5cd837b813b4fd1087500` |
 | `plantilla-en/.claude/commands/consolidate.md` | 3093 | `10a536c5871908686a529362fdacfcdd9ac9986c3391d25066b3c5db9cba8dd6` |
 | `plantilla-en/.claude/commands/ingest.md` | 4231 | `a8104162aebf3d57c3d1b7503ca8047a8d875c14707bc1defeb02d4b9785234e` |
 | `plantilla-en/.claude/commands/lint.md` | 4923 | `8bc76651a1ba106f320b61454e41bafcd8c58cbc589da66814d0c74e02fc3824` |
 | `plantilla-en/.claude/commands/query.md` | 1604 | `9875fd63998433b754ea50bb1fff5dc3932dbe2724900b1b5419d8068fcfe1b8` |
-| `plantilla-en/.claude/commands/show.md` | 2757 | `e78bb6c2ffd0bbf52567b4254babb950905a785cebefce839d2ae42d4b5b3f87` |
+| `plantilla-en/.claude/commands/show.md` | 3190 | `7ba8e2ca5a7fdbde15240f38fc910e0d7132d26d91124462899bf9dd1a8b3904` |
 | `plantilla-en/.claude/commands/style.md` | 1892 | `1d1e06a2621bbde19015cabacd8ba047351db65e39b49cefe6e46e7bd701ec9f` |
 | `plantilla-en/.claude/settings.json` | 97 | `9e1b14e1893babed5c324c8197f3f6d5f8eb8ddd80eccfa5f2b4b3d6d59da32b` |
 | `plantilla-en/CLAUDE.md` | 11087 | `ef818af1c44a9ee8354396683acdb7b6b2674b4875383b8079059f1e08ef0ede` |
@@ -387,7 +396,7 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 | `plantilla/.claude/commands/estilo.md` | 1962 | `e02d906a70603abb1c70c802df8ad06315bd4e74fee6dff69f7a51cc9ce3fb1e` |
 | `plantilla/.claude/commands/ingest.md` | 4280 | `490e91735ae5dbb4ea918dde46e8f1eef1c6cef55a4a239a4bfd4af27af82226` |
 | `plantilla/.claude/commands/lint.md` | 5020 | `3396f8c4240b9736931dc21f528acb3af58d86df2fecbd15700f1e9528df5811` |
-| `plantilla/.claude/commands/mostrar.md` | 2763 | `f96440e1eebff5e63a0c6a96a3f4c891ce1074837b3d82f0129a02a1bc91e75b` |
+| `plantilla/.claude/commands/mostrar.md` | 3206 | `b73ec6d9f921975cdebaa5794997e9d0e2ea0e0efc1c2f0a445f9d8ce649db51` |
 | `plantilla/.claude/commands/query.md` | 1650 | `42f1ac1d1f74bf694e8a9b53488e2e9e4ef7c6c4fdcc16b0c777f2585c7a9fc1` |
 | `plantilla/.claude/settings.json` | 97 | `9e1b14e1893babed5c324c8197f3f6d5f8eb8ddd80eccfa5f2b4b3d6d59da32b` |
 | `plantilla/CLAUDE.md` | 11429 | `168f87ceef72f683427f1ad3fe2fe408a7091bb6e3f24fc6dbef994eb60814f9` |
@@ -402,7 +411,7 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 | `scripts/lint.py` | 37103 | `35e213a86a9bfdbab6cd37d4799ff86844dfee92f41eae26a1f839e3acf405fd` |
 | `scripts/log.py` | 6152 | `ba0d2f9869dde7c2d828e8fd68a317523854124b0e12855f50f76aa95a42036e` |
 | `tests/test_diseno.py` | 6745 | `1f464fa47db6af82d3a59e8b8bf23de70a3c469309c6035606d7bee4ad120c1f` |
-| `tests/test_empaquetar.py` | 6544 | `b71cb0ae7e7aeffad9ad76561bf6db0ef75ed95cf79db21119fe827758649e4a` |
+| `tests/test_empaquetar.py` | 6555 | `c435e4cdf6359eaba2ea29be108c005d07ccdf9517bbe41e347be3a3f6faa1a1` |
 | `tests/test_idioma.py` | 18741 | `97c0691ce4e4ef0761ef073b7696a9b1581a91a80fa73cff580d0789cbcbb494` |
 | `tests/test_init_vault.py` | 7055 | `f14beacc76dcfa0135bf755eb09d00cf98eb53ef7b8fe0f598816fd853bc5e16` |
 | `tests/test_lint.py` | 20006 | `1c79bbf5ef22a0bc9ef81e18e39c405eec359355dfc8594a8f65595d4fe8cd69` |
@@ -411,7 +420,7 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 | `tests/vault_ejemplo/.claude/commands/estilo.md` | 1962 | `e02d906a70603abb1c70c802df8ad06315bd4e74fee6dff69f7a51cc9ce3fb1e` |
 | `tests/vault_ejemplo/.claude/commands/ingest.md` | 4280 | `490e91735ae5dbb4ea918dde46e8f1eef1c6cef55a4a239a4bfd4af27af82226` |
 | `tests/vault_ejemplo/.claude/commands/lint.md` | 5020 | `3396f8c4240b9736931dc21f528acb3af58d86df2fecbd15700f1e9528df5811` |
-| `tests/vault_ejemplo/.claude/commands/mostrar.md` | 2763 | `f96440e1eebff5e63a0c6a96a3f4c891ce1074837b3d82f0129a02a1bc91e75b` |
+| `tests/vault_ejemplo/.claude/commands/mostrar.md` | 3206 | `b73ec6d9f921975cdebaa5794997e9d0e2ea0e0efc1c2f0a445f9d8ce649db51` |
 | `tests/vault_ejemplo/.claude/commands/query.md` | 1650 | `42f1ac1d1f74bf694e8a9b53488e2e9e4ef7c6c4fdcc16b0c777f2585c7a9fc1` |
 | `tests/vault_ejemplo/.claude/settings.json` | 97 | `9e1b14e1893babed5c324c8197f3f6d5f8eb8ddd80eccfa5f2b4b3d6d59da32b` |
 | `tests/vault_ejemplo/.second-brain.json` | 15 | `bcee4e1f1409c260ca68215afebcba8531ccc19f63b18a181cf6be8b287fe09e` |
@@ -433,7 +442,7 @@ Dr. Jorge Montoya · Cardiologist. MIT License (see LICENSE).
 | `tests/vault_example_en/.claude/commands/ingest.md` | 4231 | `a8104162aebf3d57c3d1b7503ca8047a8d875c14707bc1defeb02d4b9785234e` |
 | `tests/vault_example_en/.claude/commands/lint.md` | 4923 | `8bc76651a1ba106f320b61454e41bafcd8c58cbc589da66814d0c74e02fc3824` |
 | `tests/vault_example_en/.claude/commands/query.md` | 1604 | `9875fd63998433b754ea50bb1fff5dc3932dbe2724900b1b5419d8068fcfe1b8` |
-| `tests/vault_example_en/.claude/commands/show.md` | 2757 | `e78bb6c2ffd0bbf52567b4254babb950905a785cebefce839d2ae42d4b5b3f87` |
+| `tests/vault_example_en/.claude/commands/show.md` | 3190 | `7ba8e2ca5a7fdbde15240f38fc910e0d7132d26d91124462899bf9dd1a8b3904` |
 | `tests/vault_example_en/.claude/commands/style.md` | 1892 | `1d1e06a2621bbde19015cabacd8ba047351db65e39b49cefe6e46e7bd701ec9f` |
 | `tests/vault_example_en/.claude/settings.json` | 97 | `9e1b14e1893babed5c324c8197f3f6d5f8eb8ddd80eccfa5f2b4b3d6d59da32b` |
 | `tests/vault_example_en/.second-brain.json` | 15 | `cba21574b04097a326513516b95c4d5f1e74ed963aa2bdf3de6145602d495d8e` |
@@ -497,6 +506,15 @@ Español: [README.md](README.md)
 # Second brain kit
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
+
+## What's new · v1.3.0 (2026-12-27)
+
+- **`/show` delivers with clear accounts.** A table with what Claude decided without asking you, the other options and why, plus one line with what was not checked.
+- **An explanation is tested before it is shown.** In `/show explain`, a new agent reads it as someone who does not know the topic and says where it gets lost.
+- **Four new lessons from use** (20 to 23) in `docs/lessons.md`.
+- **The tests run on their own** on GitHub with every change proposed to the kit.
+
+**To update a wiki you already had:** copy `plantilla-en/.claude/commands/show.md` into your `.claude/commands/`.
 
 ## What's new · v1.2.1 (2026-12-25)
 
@@ -819,6 +837,15 @@ English: [README.en.md](README.en.md)
 # Second brain kit
 
 Kit para montar un «second brain» con Claude Code y Obsidian siguiendo el patrón **LLM Wiki** de Andrej Karpathy, más un conjunto de reglas propias (**Reglas MAESTRO**) y dos scripts que las vigilan (`lint.py` y `log.py`).
+
+## Novedades · v1.3.0 (27-dic-2026)
+
+- **`/mostrar` entrega con cuentas claras.** Una tabla con lo que Claude decidió sin preguntarte, las otras opciones y por qué, más una línea con lo que no se comprobó.
+- **Una explicación se prueba antes de enseñarla.** En `/mostrar explica`, un agente nuevo la lee como quien no conoce el tema y dice dónde se pierde.
+- **Cuatro lecciones de uso nuevas** (20 a 23) en `docs/lecciones-de-uso.md`.
+- **Las pruebas corren solas** en GitHub con cada cambio propuesto al kit.
+
+**Para actualizar una wiki que ya tenías:** copia `plantilla/.claude/commands/mostrar.md` a tu `.claude/commands/`.
 
 ## Novedades · v1.2.1 (25-dic-2026)
 
@@ -1267,6 +1294,10 @@ Lo que se aprendió usando el kit a diario. No son reglas del vault (esas viven 
 17. **Pocas instrucciones, con su razón y sin gritos.** Repasa `CLAUDE.md` cada tanto: quita lo que ya no hace falta, las mayúsculas y las órdenes de delegar todo. Un cambio a la vez, con copia, para saber qué ayudó.
 18. **Mirar cuesta menos que leer.** Un boceto con 2 o 3 variantes antes de construir y una página de avance en un trabajo largo ahorran vueltas (`/mostrar`).
 19. **El diseño también se escribe una vez.** Colores, letra y lo que no se hace viven en `DESIGN.md`. Si corriges lo mismo en dos páginas, es una regla que falta ahí.
+20. **Aclara antes de construir.** Pide que te pregunte lo que cambiaría el resultado, una cosa a la vez y con su recomendación, hasta que lo demás ya no importe. Corregir una respuesta cuesta menos que rehacer una página.
+21. **Pide la lista de lo que decidió sin preguntarte.** Al entregar, una tabla corta: decisión, otras opciones y por qué. Así corriges un gusto antes de que se repita en todo lo demás. (Idea de Thariq Shihipar, https://x.com/trq212/status/2136923689232855137)
+22. **Pregunta qué no se comprobó.** Antes de revisar una entrega: qué sería más difícil de deshacer, qué se corrió para comprobarlo y qué quedó sin comprobar. Ahí conviene mirar primero. (Idea de Addy Osmani, https://x.com/addyosmani/article/2136723307953262903)
+23. **Una página que explica se prueba con alguien que no sabe.** Las pruebas miden si cabe y si funciona, no si se entiende. Pide que otro agente, sin contexto, la lea y diga qué entendió y dónde se perdió.
 ```
 
 ### docs/lessons.md
@@ -1295,6 +1326,10 @@ What daily use of the kit taught. These are not vault rules (those live in `CLAU
 17. **Few instructions, with their reason and no shouting.** Go over `CLAUDE.md` now and then: remove what is no longer needed, the capitals and the orders to delegate everything. One change at a time, with a copy, so you know what helped.
 18. **Looking costs less than reading.** A mockup with 2 or 3 variants before building and a progress page during long work save rounds (`/show`).
 19. **Design is also written once.** Colors, type and what is not done live in `DESIGN.md`. If you correct the same thing on two pages, a rule is missing there.
+20. **Clarify before building.** Have it ask you what would change the result, one thing at a time and with its recommendation, until the rest no longer matters. Correcting an answer costs less than redoing a page.
+21. **Ask for the list of what it decided without asking you.** On delivery, a short table: decision, other options and why. That way you correct a matter of taste before it spreads to everything else. (Idea from Thariq Shihipar, https://x.com/trq212/status/2136923689232855137)
+22. **Ask what was not checked.** Before reviewing a delivery: what would be hardest to undo, what was run to check it and what was left unchecked. That is where to look first. (Idea from Addy Osmani, https://x.com/addyosmani/article/2136723307953262903)
+23. **A page that explains is tested with someone who does not know.** Tests measure whether it fits and works, not whether it is understood. Have another agent, with no context, read it and say what it understood and where it got lost.
 ```
 
 ### empaquetar.py
@@ -1324,7 +1359,7 @@ KIT = Path(__file__).resolve().parent
 SALIDAS = {"es": KIT / "dist" / "INSTRUCTIVO_second-brain-kit.md",
            "en": KIT / "dist" / "INSTRUCTIONS_second-brain-kit_en.md"}
 READMES = {"es": "README.md", "en": "README.en.md"}
-EXCLUIR = {".venv", "__pycache__", ".pytest_cache", ".git", ".DS_Store"}
+EXCLUIR = {".venv", "__pycache__", ".pytest_cache", ".git", ".github", ".DS_Store"}
 LENGUAJES = {".py": "python", ".md": "markdown", ".json": "json", ".sh": "bash",
              ".yml": "yaml", ".yaml": "yaml", ".txt": "text"}
 
@@ -1910,6 +1945,8 @@ python3 scripts/lint.py .
 
 - Fix `view_uses_network`, `view_stray_color` and `low_contrast` before showing it.
 - Give the path of the file. If your environment can publish artifacts, offer it: **publishing takes the content off the machine, so wait for the OK**.
+- In `explain`, before showing it, ask a new subagent to read it as someone who does not know the topic: what it understood, which word came up unexplained and where it got lost. Fix that. If you cannot launch one, say so.
+- Deliver with a short table, "Decision · Other options · Why", of what you decided that was not in the request (6 rows at most), and one line with what was not checked. It goes in the chat, not on the page.
 - End with a single question: what to change or which variant goes on.
 
 ## 4. Afterwards
@@ -2623,6 +2660,8 @@ python3 scripts/lint.py .
 
 - Corrige `vista_con_red`, `vista_color_suelto` y `contraste_bajo` antes de enseñar.
 - Da la ruta del archivo. Si tu entorno puede publicar artifacts, ofrécelo: **publicar saca el contenido de la máquina, así que espera el OK**.
+- En `explica`, antes de enseñarla, pide a un subagente nuevo que la lea como quien no conoce el tema: qué entendió, qué palabra salió sin explicarse y dónde se perdió. Corrige eso. Si no puedes lanzar uno, dilo.
+- Entrega con una tabla corta, «Decisión · Otras opciones · Por qué», de lo que decidiste y no venía en el pedido (6 renglones como máximo), y una línea con lo que no se comprobó. Va en el chat, no en la página.
 - Termina con una sola pregunta: qué cambiar o qué variante sigue.
 
 ## 4. Después
@@ -4070,7 +4109,7 @@ from pathlib import Path
 import pytest
 
 KIT = Path(__file__).resolve().parents[1]
-EXCLUIR = {".venv", "__pycache__", ".pytest_cache", ".git", ".DS_Store"}
+EXCLUIR = {".venv", "__pycache__", ".pytest_cache", ".git", ".github", ".DS_Store"}
 
 
 def esperados(raiz: Path) -> list:
@@ -5806,6 +5845,8 @@ python3 scripts/lint.py .
 
 - Corrige `vista_con_red`, `vista_color_suelto` y `contraste_bajo` antes de enseñar.
 - Da la ruta del archivo. Si tu entorno puede publicar artifacts, ofrécelo: **publicar saca el contenido de la máquina, así que espera el OK**.
+- En `explica`, antes de enseñarla, pide a un subagente nuevo que la lea como quien no conoce el tema: qué entendió, qué palabra salió sin explicarse y dónde se perdió. Corrige eso. Si no puedes lanzar uno, dilo.
+- Entrega con una tabla corta, «Decisión · Otras opciones · Por qué», de lo que decidiste y no venía en el pedido (6 renglones como máximo), y una línea con lo que no se comprobó. Va en el chat, no en la página.
 - Termina con una sola pregunta: qué cambiar o qué variante sigue.
 
 ## 4. Después
@@ -7626,6 +7667,8 @@ python3 scripts/lint.py .
 
 - Fix `view_uses_network`, `view_stray_color` and `low_contrast` before showing it.
 - Give the path of the file. If your environment can publish artifacts, offer it: **publishing takes the content off the machine, so wait for the OK**.
+- In `explain`, before showing it, ask a new subagent to read it as someone who does not know the topic: what it understood, which word came up unexplained and where it got lost. Fix that. If you cannot launch one, say so.
+- Deliver with a short table, "Decision · Other options · Why", of what you decided that was not in the request (6 rows at most), and one line with what was not checked. It goes in the chat, not on the page.
 - End with a single question: what to change or which variant goes on.
 
 ## 4. Afterwards

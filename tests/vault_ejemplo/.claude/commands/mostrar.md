@@ -39,6 +39,8 @@ python3 scripts/lint.py .
 
 - Corrige `vista_con_red`, `vista_color_suelto` y `contraste_bajo` antes de enseñar.
 - Da la ruta del archivo. Si tu entorno puede publicar artifacts, ofrécelo: **publicar saca el contenido de la máquina, así que espera el OK**.
+- En `explica`, antes de enseñarla, pide a un subagente nuevo que la lea como quien no conoce el tema: qué entendió, qué palabra salió sin explicarse y dónde se perdió. Corrige eso. Si no puedes lanzar uno, dilo.
+- Entrega con una tabla corta, «Decisión · Otras opciones · Por qué», de lo que decidiste y no venía en el pedido (6 renglones como máximo), y una línea con lo que no se comprobó. Va en el chat, no en la página.
 - Termina con una sola pregunta: qué cambiar o qué variante sigue.
 
 ## 4. Después
