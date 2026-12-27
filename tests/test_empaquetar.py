@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 KIT = Path(__file__).resolve().parents[1]
-EXCLUIR = {".venv", "__pycache__", ".pytest_cache", ".git", ".DS_Store"}
+EXCLUIR = {".venv", "__pycache__", ".pytest_cache", ".git", ".github", ".DS_Store"}
 
 
 def esperados(raiz: Path) -> list:

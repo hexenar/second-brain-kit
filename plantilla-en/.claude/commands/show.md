@@ -39,6 +39,8 @@ python3 scripts/lint.py .
 
 - Fix `view_uses_network`, `view_stray_color` and `low_contrast` before showing it.
 - Give the path of the file. If your environment can publish artifacts, offer it: **publishing takes the content off the machine, so wait for the OK**.
+- In `explain`, before showing it, ask a new subagent to read it as someone who does not know the topic: what it understood, which word came up unexplained and where it got lost. Fix that. If you cannot launch one, say so.
+- Deliver with a short table, "Decision · Other options · Why", of what you decided that was not in the request (6 rows at most), and one line with what was not checked. It goes in the chat, not on the page.
 - End with a single question: what to change or which variant goes on.
 
 ## 4. Afterwards

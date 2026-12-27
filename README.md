@@ -4,6 +4,15 @@ English: [README.en.md](README.en.md)
 
 Kit para montar un «second brain» con Claude Code y Obsidian siguiendo el patrón **LLM Wiki** de Andrej Karpathy, más un conjunto de reglas propias (**Reglas MAESTRO**) y dos scripts que las vigilan (`lint.py` y `log.py`).
 
+## Novedades · v1.3.0 (27-dic-2026)
+
+- **`/mostrar` entrega con cuentas claras.** Una tabla con lo que Claude decidió sin preguntarte, las otras opciones y por qué, más una línea con lo que no se comprobó.
+- **Una explicación se prueba antes de enseñarla.** En `/mostrar explica`, un agente nuevo la lee como quien no conoce el tema y dice dónde se pierde.
+- **Cuatro lecciones de uso nuevas** (20 a 23) en `docs/lecciones-de-uso.md`.
+- **Las pruebas corren solas** en GitHub con cada cambio propuesto al kit.
+
+**Para actualizar una wiki que ya tenías:** copia `plantilla/.claude/commands/mostrar.md` a tu `.claude/commands/`.
+
 ## Novedades · v1.2.1 (25-dic-2026)
 
 Cuatro reglas nuevas en `DESIGN.md`: una sección a la vez, colecciones en miniaturas, rótulos sin mayúsculas y etiqueta solo en la excepción.

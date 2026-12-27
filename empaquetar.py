@@ -22,7 +22,7 @@ KIT = Path(__file__).resolve().parent
 SALIDAS = {"es": KIT / "dist" / "INSTRUCTIVO_second-brain-kit.md",
            "en": KIT / "dist" / "INSTRUCTIONS_second-brain-kit_en.md"}
 READMES = {"es": "README.md", "en": "README.en.md"}
-EXCLUIR = {".venv", "__pycache__", ".pytest_cache", ".git", ".DS_Store"}
+EXCLUIR = {".venv", "__pycache__", ".pytest_cache", ".git", ".github", ".DS_Store"}
 LENGUAJES = {".py": "python", ".md": "markdown", ".json": "json", ".sh": "bash",
              ".yml": "yaml", ".yaml": "yaml", ".txt": "text"}
 

@@ -4,6 +4,15 @@ Español: [README.md](README.md)
 
 A kit for building a "second brain" with Claude Code and Obsidian, following Andrej Karpathy's **LLM Wiki** pattern, plus a set of rules of our own (the **MAESTRO rules**) and two scripts that enforce them (`lint.py` and `log.py`).
 
+## What's new · v1.3.0 (2026-12-27)
+
+- **`/show` delivers with clear accounts.** A table with what Claude decided without asking you, the other options and why, plus one line with what was not checked.
+- **An explanation is tested before it is shown.** In `/show explain`, a new agent reads it as someone who does not know the topic and says where it gets lost.
+- **Four new lessons from use** (20 to 23) in `docs/lessons.md`.
+- **The tests run on their own** on GitHub with every change proposed to the kit.
+
+**To update a wiki you already had:** copy `plantilla-en/.claude/commands/show.md` into your `.claude/commands/`.
+
 ## What's new · v1.2.1 (2026-12-25)
 
 Four new rules in `DESIGN.md`: one section at a time, collections as thumbnails, no all-caps labels, and tags only for the exception.
